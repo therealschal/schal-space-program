@@ -144,6 +144,7 @@ Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter
 ### Fraktionslogos
 
 - **SOLAR FRONT:** Das Logo zeigt eine Sonne als zentrales Symbol.
+- **NOVA LEGION:** Das Logo zeigt eine Supernova als zentrales Symbol.
 - **THE OUTER RING:** Das Logo zeigt einen Planeten mit deutlich sichtbaren Ringen – angelehnt an einen Saturn.
 
 Weitere Fraktionslogos werden festgelegt, sobald ihre Designs entschieden sind.
