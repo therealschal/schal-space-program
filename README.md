@@ -86,6 +86,12 @@ Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
 
 LUNARIA ist die große futuristische Metropole auf dem Mond. Sie soll als bedeutender bewohnter Standort mit Wohnkuppeln, Stadtvierteln, Forschungszentren, Bergbauanlagen und einem eigenen Raumhafen entstehen. Die Stadt ist in das Raumverkehrsnetz zwischen Overworld und ASTRA SPACE HUB eingebunden.
 
+### Offizielle Stadtlogos
+
+- **ZENITHPOLIS:** Das Logo zeigt eine futuristische Skyline mit einem besonders hohen zentralen Wolkenkratzer. Die Farbgestaltung verwendet Blau, Silber und Gold und unterstreicht den modernen, bedeutenden Charakter der großen Overworld-Metropole.
+- **LUNARIA:** Das Logo zeigt eine Mondsichel über einer futuristischen Kuppelstadt. Silber und Hellblau prägen das Design und stellen den Bezug zur Mondstadt her.
+
+
 Eine eigene Mondwelt mit:
 
 - Grauem Mondstaub und Regolith.
