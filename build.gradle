@@ -14,6 +14,7 @@ repositories {
 
 loom {
     splitEnvironmentSourceSets()
+    accessWidenerPath = file("src/main/resources/schal_space_program.accesswidener")
     mods {
         "schal_space_program" {
             sourceSet sourceSets.main
