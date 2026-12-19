@@ -29,7 +29,7 @@ The passenger network is documented in [`docs/passenger-transport-and-tickets.md
 
 ## Crew management and ship assignments
 
-The crew-management plan is documented in [`docs/crew-management-and-assignments.md`](docs/crew-management-and-assignments.md). It adds a Crew Management Terminal for hiring and dismissing NPCs, persistent crew rosters, ship and role assignments, shift planning, wages, promotions, team presets and departure-readiness checks. The role catalogue includes command, navigation, engineering, mechanics, refueling, turret operation, security, cargo, passenger service, trade, medical, rescue, exploration, ATC and station operations. Players can be Commander or work qualified crew stations such as Turret Operator; the Captain remains an NPC who pilots the ship. This is planned, not implemented yet.
+The crew-management plan is documented in [`docs/crew-management-and-assignments.md`](docs/crew-management-and-assignments.md). It adds a Crew Management Terminal for hiring and dismissing NPCs, persistent crew rosters, ship and role assignments, shift planning, wages, promotions, team presets and departure-readiness checks. The role catalogue includes command, navigation, engineering, mechanics, refueling, turret operation, security, cargo, passenger service, trade, medical, rescue, exploration, ATC and station operations. Every profession and crew role is available to players and NPCs except Captain / Ship Pilot, which is NPC-only. Players can therefore be Commander, Turret Operator, Mechanic, Medic, Navigator, ATC Controller, Trader and any other supported role; only the Captain must be an NPC. This is planned, not implemented yet.
 
 ## Axo career and passenger exterior camera
 
@@ -53,7 +53,7 @@ The crew and ship-systems plan is documented in [`docs/crew-life-and-ship-system
 
 ## Operations, emergencies and living civilization
 
-The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals and The Sky Armada. Professions such as ATC Controller, Refueler, Medic and Rescue Worker are designed for both players and NPCs; ship pilots remain NPC-only. Dimensional Rifts are not part of the project.
+The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals and The Sky Armada. All professions are designed for both players and NPCs except Captain / Ship Pilot, which remains NPC-only. Dimensional Rifts are not part of the project.
 
 ## Build
 
