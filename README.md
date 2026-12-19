@@ -11,6 +11,22 @@ Minecraft Java 1.21.1 Fabric mod project.
 
 The citizen records are currently data-only. Visible NPC entities, navigation, dialogue and crew behavior are planned for the next implementation steps.
 
+## Development goal: implement the complete feature set first
+
+The main development goal is to implement **all features planned for SCHAL SPACE PROGRAM** before treating the project as ready for its first full gameplay test. The features will be developed in smaller, connected modules, built and checked as we go, rather than added all at once.
+
+Planned implementation order:
+
+1. **Core systems:** persistent player data, credits, professions, contracts, rewards and the foundations of the NPC economy.
+2. **NPC civilization and Axo:** visible NPC citizens, schedules, interactions, relationships, jobs, crew behavior and the Axo companion.
+3. **Spacecraft and crews:** NPC-controlled ships, ship classes, walkable interiors, crew stations, ship systems, animations and passenger exterior camera.
+4. **Space infrastructure:** Earth spaceports, elevator hangars, the orbital station, Moon bases, docking and ATC operations.
+5. **Careers and transport:** player/NPC professions, refueling, cargo, trade, passenger services, tickets, ship ownership and fleet management.
+6. **Emergencies and events:** crashes and wrecks, distress calls, rescue and medical operations, repairs, salvage, meteor showers, station blackouts, festivals and The Sky Armada.
+7. **Multiplayer and optimization:** connect the systems, verify shared server state, control simulation budgets and improve performance.
+
+This roadmap is a development target, **not a statement that these features are already implemented**. Each module must be added to the actual mod code and pass the build checks. The first complete gameplay test is intended after the planned feature set has been implemented and integrated. Smaller technical checks and development tests may still happen along the way.
+
 ## Walkable ships and performance
 
 The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
