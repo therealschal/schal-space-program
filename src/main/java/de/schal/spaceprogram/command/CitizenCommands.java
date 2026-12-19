@@ -126,6 +126,10 @@ public final class CitizenCommands {
                 source.sendFeedback(() -> Text.literal(
                         citizen.name() + " | " + citizen.profession() + " | " +
                                 citizen.personality() + " | Level " + citizen.level() +
+                                " | Sozial " + citizen.sociability() +
+                                " | Neugier " + citizen.curiosity() +
+                                " | Ehrgeiz " + citizen.ambition() +
+                                " | Hilfsbereitschaft " + citizen.helpfulness() +
                                 " | " + citizen.activity()
                 ), false)
         );
