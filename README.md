@@ -15,6 +15,10 @@ The citizen records are currently data-only. Visible NPC entities, navigation, d
 
 The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
 
+## Ship ownership, fleets and elevator hangars
+
+The planned ship ownership and hangar system is documented in [`docs/ship-ownership-and-elevator-hangars.md`](docs/ship-ownership-and-elevator-hangars.md). Players will be able to own ships, manage a fleet, assign NPC pilots and crew, and store ships in underground hangars. Large elevator platforms raise ships from below the surface; the platform, hangar doors and safety locks animate in sequence. ATC clearance is still required before departure. This is planned, not implemented yet.
+
 ## Ship animations
 
 The planned ship animation system is documented in [`docs/ship-animations.md`](docs/ship-animations.md). Every ship class will have state-driven animations for landing gear, doors and cargo bay doors/ramps. Animation states are synchronized for multiplayer, while visual interpolation runs client-side to keep server load low. This is planned, not implemented yet.
