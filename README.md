@@ -88,6 +88,56 @@ Eine eigene Mondwelt mit:
 
 Mondbasen sollen Handel, Forschung, Reparaturen, Versorgung und Expeditionen unterstützen.
 
+## 1.3.1 Fraktionen, Kriege und Einsatzgebiete
+
+Im Universum gibt es sechs große Fraktionen, die eigene NPC-Mitglieder, Interessen, Rufwerte, Fahrzeuge, Schiffe und Beziehungen zueinander besitzen:
+
+- **THE FIRST EXPANSE**
+- **NOVA LEGION**
+- **BLUE HORIZON**
+- **SOLAR FRONT**
+- **STARWARDEN**
+- **THE OUTER RING**
+
+Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter ausgearbeitet. Fraktionen können miteinander konkurrieren, Bündnisse eingehen, kooperieren oder in besonderen dynamischen Kriegsereignissen gegeneinander kämpfen.
+
+### Dynamische Fraktionskriege
+
+- Kriege können als besondere Welt-Events beginnen und auch ohne direkte Beteiligung des Spielers stattfinden.
+- NPC-Fraktionen stellen eigenständig passende Einheiten, Besatzungen und Flotten zusammen.
+- Konflikte können auf der Overworld, auf dem Mond und im Weltraum stattfinden.
+- Umkämpfte Ziele können beispielsweise Minenstandorte, Rohstoffvorkommen, Außenposten, Raumhäfen und strategische Einrichtungen sein.
+- Kontrollpunkte und Einrichtungen können im Verlauf eines Konflikts den Besitzer wechseln.
+- Spieler können sich an den Events beteiligen und unterschiedliche verfügbare Berufe und Crew-Rollen übernehmen.
+- Nach Konflikten können Fraktionen Anlagen reparieren, Vorräte auffüllen und beschädigte Einrichtungen wiederaufbauen.
+- Kriege können durch Waffenstillstände und Friedensverhandlungen enden.
+- Fraktionsruf und die Beziehungen zwischen Organisationen reagieren auf tatsächliche Ereignisse und Entscheidungen.
+
+### Einsatzgebiete und Fahrzeugklassen
+
+Fahrzeuge werden passend zu ihrem Einsatzgebiet eingesetzt. Normale Flugzeuge sind für die Overworld vorgesehen und werden nicht als Flugzeuge im Weltraum oder auf dem Mond verwendet.
+
+**Overworld – Atmosphäre und Boden:**
+- Kampfflugzeuge und Bomber-Flugzeuge.
+- Transportflugzeuge und Helikopter.
+- Kampfpanzer und Transportpanzer.
+- Aufklärungs-, Unterstützungs- und weitere Bodenfahrzeuge.
+
+**Mond – Bodenfahrzeuge:**
+- Mondpanzer und andere gepanzerte Bodenfahrzeuge.
+- Truppentransporter und Versorgungsfahrzeuge.
+- Aufklärungsfahrzeuge und Rover.
+- Artillerie- und Reparaturfahrzeuge.
+- Medizinische und Bergungsfahrzeuge.
+
+**Weltraum – Raumschiffe statt Flugzeuge:**
+- Raumjäger und Bomber-Raumschiffe.
+- Gunships und Dropships.
+- Trägerschiffe und Schlachtschiffe.
+- Patrouillen-, Transport- und Unterstützungsschiffe.
+
+Alle genannten Militärfahrzeuge und militärischen Raumschiffklassen können in Fraktionskriegen und passenden Konflikt-Events eingesetzt werden. Die Auswahl richtet sich nach dem Einsatzgebiet: Flugzeuge in der Atmosphäre der Overworld, Bodenfahrzeuge auf dem Mond und Raumschiffe im Weltraum.
+
 ## 1.4 Raumverkehrsnetz
 
 Ein dauerhaftes Verkehrsnetz verbindet:
