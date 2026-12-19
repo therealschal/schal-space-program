@@ -19,6 +19,10 @@ The ship-interior architecture is documented in [`docs/ship-interiors-performanc
 
 The planned ship animation system is documented in [`docs/ship-animations.md`](docs/ship-animations.md). Every ship class will have state-driven animations for landing gear, doors and cargo bay doors/ramps. Animation states are synchronized for multiplayer, while visual interpolation runs client-side to keep server load low. This is planned, not implemented yet.
 
+## Passenger transport and tickets
+
+The passenger network is documented in [`docs/passenger-transport-and-tickets.md`](docs/passenger-transport-and-tickets.md). It covers scheduled NPC-piloted services between spaceports, the orbital station, Moon bases and outposts; passenger terminals and departure boards; tickets paid with credits; boarding and seat capacity; onboard travel; delays, cancellations and refunds. Players can travel as passengers or work as crew, but cannot pilot ships. This is planned, not implemented yet.
+
 ## Axo career and passenger exterior camera
 
 The planned Axo career system and passenger third-person exterior camera are documented in [`docs/axo-career-and-passenger-camera.md`](docs/axo-career-and-passenger-camera.md). Axo will be able to receive a job from the player or find one himself, earn credits from completed work, and use either a shared or personal account. Passengers will be able to switch from the ship's interior view to a rotating, zoomable exterior view while seated. These features are planned and not implemented yet.
