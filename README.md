@@ -56,6 +56,10 @@ NPCs sollen Raumhäfen selbstständig aufbauen, erweitern und weiterentwickeln k
 
 ## 1.2 Permanente Raumstation
 
+**Name: ASTRA SPACE HUB**
+
+Die dauerhaft bewohnte Haupt-Raumstation trägt den Namen **ASTRA SPACE HUB**. Ihr offizielles Logo ist das festgelegte weiße geometrische A mit Orbit-Ring und kleinem Stern. Das Logo bleibt weiß und hebt sich von der metallgrauen und silbernen Stationshülle ab; es kann unter anderem an Terminals, Hangareingängen und Raumschiffen angebracht werden.
+
 Eine große, dauerhaft bewohnte Raumstation mit:
 
 - Mehreren Hangars, Andockplätzen und Lande-/Anlegebereichen.
@@ -71,6 +75,10 @@ Eine große, dauerhaft bewohnte Raumstation mit:
 - ATC und Docking-Kontrolle.
 
 Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
+
+### Zenithpolis – die große Overworld-Stadt
+
+**ZENITHPOLIS** ist die große futuristische Metropole auf der Overworld. Sie ist ein bedeutender urbaner Standort im SCHAL SPACE PROGRAM und besitzt eine Verbindung zur Raumfahrt-Infrastruktur und zum Raumverkehrsnetz. Weitere Stadtviertel, Einrichtungen und Details werden im Verlauf der Planung ausgearbeitet.
 
 ## 1.3 Minecraft-Mond
 
