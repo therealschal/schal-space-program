@@ -790,7 +790,6 @@ Für Performance werden nur wenige wichtige Teile als echte bewegliche Objekte s
 - Notrufe von NPCs.
 - Ausfälle von Hangars oder Raumhafen-Systemen.
 
-**Dimensional Rifts gehören ausdrücklich nicht zum Projekt.**
 
 ---
 
