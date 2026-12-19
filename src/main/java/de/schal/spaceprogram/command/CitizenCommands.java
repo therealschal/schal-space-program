@@ -3,18 +3,32 @@ package de.schal.spaceprogram.command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import de.schal.spaceprogram.data.CitizenState;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 
 import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 
+/**
+ * Administrative tools for creating and inspecting persistent space-program citizens.
+ * Spawned citizens currently use the vanilla villager as their visible, pathfinding body.
+ */
 public final class CitizenCommands {
     private static final Set<String> PROFESSIONS = Set.of(
-            "cargo", "mechanic", "medic", "security", "pilot", "explorer"
+            "commander", "first_officer", "navigator", "communications",
+            "engineer", "mechanic", "systems_operator", "refueler",
+            "turret_operator", "security", "tactical",
+            "cargo", "quartermaster", "passenger_attendant", "trader",
+            "medic", "rescue_worker", "search_operator",
+            "atc", "dock_worker", "station_operator", "explorer",
+            "pilot"
     );
 
     private CitizenCommands() {}
@@ -24,9 +38,17 @@ public final class CitizenCommands {
                 dispatcher.register(literal("spp")
                         .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                                 .then(literal("create")
-                                        .then(argument("name", StringArgumentType.word())
+                                        .then(argument("name", StringArgumentType.string())
                                                 .then(argument("profession", StringArgumentType.word())
-                                                        .executes(context -> create(
+                                                        .executes(context -> createRecord(
+                                                                context.getSource(),
+                                                                StringArgumentType.getString(context, "name"),
+                                                                StringArgumentType.getString(context, "profession")
+                                                        )))))
+                                .then(literal("spawn")
+                                        .then(argument("name", StringArgumentType.string())
+                                                .then(argument("profession", StringArgumentType.word())
+                                                        .executes(context -> spawnCitizen(
                                                                 context.getSource(),
                                                                 StringArgumentType.getString(context, "name"),
                                                                 StringArgumentType.getString(context, "profession")
@@ -36,15 +58,64 @@ public final class CitizenCommands {
         );
     }
 
-    private static int create(ServerCommandSource source, String name, String rawProfession) {
-        String profession = rawProfession.toLowerCase(Locale.ROOT);
-        if (!PROFESSIONS.contains(profession)) {
-            source.sendError(Text.literal("Unbekannter Beruf. Erlaubt: cargo, mechanic, medic, security, pilot, explorer."));
+    private static String normalizeProfession(String rawProfession) {
+        return rawProfession.toLowerCase(Locale.ROOT);
+    }
+
+    private static boolean isValidProfession(ServerCommandSource source, String profession) {
+        if (PROFESSIONS.contains(profession)) return true;
+        source.sendError(Text.literal(
+                "Unbekannter Beruf. Erlaubt: " + String.join(", ", PROFESSIONS) + "."
+        ));
+        return false;
+    }
+
+    private static int createRecord(ServerCommandSource source, String name, String rawProfession) {
+        String profession = normalizeProfession(rawProfession);
+        if (!isValidProfession(source, profession)) return 0;
+
+        UUID id = CitizenState.get(source.getServer()).createCitizen(name, profession);
+        source.sendFeedback(() -> Text.literal(
+                "Bürgerdatensatz erstellt: " + name + " (" + profession + "), ID " + id
+        ), true);
+        return 1;
+    }
+
+    private static int spawnCitizen(ServerCommandSource source, String name, String rawProfession) {
+        String profession = normalizeProfession(rawProfession);
+        if (!isValidProfession(source, profession)) return 0;
+
+        // A vanilla villager gives the first citizen implementation a visible body
+        // and normal Minecraft navigation without introducing expensive custom AI.
+        VillagerEntity villager = EntityType.VILLAGER.create(source.getWorld(), SpawnReason.COMMAND);
+        if (villager == null) {
+            source.sendError(Text.literal("Der Bewohner konnte nicht erstellt werden."));
             return 0;
         }
 
-        var id = CitizenState.get(source.getServer()).createCitizen(name, profession);
-        source.sendFeedback(() -> Text.literal("Bürger erstellt: " + name + " (" + profession + "), ID " + id), true);
+        var position = source.getBlockPos().up();
+        villager.refreshPositionAndAngles(
+                position.getX() + 0.5,
+                position.getY(),
+                position.getZ() + 0.5,
+                source.getRotation().y,
+                0.0F
+        );
+        villager.setCustomName(Text.literal(name));
+        villager.setCustomNameVisible(true);
+
+        UUID id = CitizenState.get(source.getServer()).createCitizen(name, profession);
+        villager.addCommandTag("spp_citizen:" + id);
+        villager.addCommandTag("spp_profession:" + profession);
+
+        if (!source.getWorld().spawnEntity(villager)) {
+            source.sendError(Text.literal("Der Bewohner konnte nicht in der Welt platziert werden."));
+            return 0;
+        }
+
+        source.sendFeedback(() -> Text.literal(
+                "Bewohner gespawnt: " + name + " | Beruf: " + profession + " | Bürger-ID: " + id
+        ), true);
         return 1;
     }
 
