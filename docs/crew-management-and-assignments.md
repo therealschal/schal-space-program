@@ -40,6 +40,7 @@ Example positions:
 - Cargo operator.
 - Medic.
 - Security officer.
+- Turret operator (player or NPC, assigned to a specific ship turret/station).
 - Passenger service crew.
 - Refueler or rescue specialist when relevant.
 
@@ -69,7 +70,7 @@ Every player-owned ship intended for normal operation must have both a Captain a
 - The Commander issues orders to the Captain, such as destination, route, mission priorities, formation, speed profile and whether to hold, continue or return, where the ship and mission allow it.
 - The Commander coordinates the ship's departments and makes sure the crew carries out its assigned tasks.
 - The Commander does not personally fly the ship; the Captain remains at the controls.
-- The Commander can be an NPC hired by the player. A future player command role may allow the player to act as Commander without taking over the pilot controls.
+- The Commander can be an NPC hired by the player, or the player can personally take the Commander position on their own or an authorized ship. A player Commander gives orders and coordinates the crew but never takes over the Captain's flight controls.
 
 ### Required assignment and order flow
 1. The owner hires or assigns a qualified NPC Captain.
@@ -101,7 +102,8 @@ The player can:
 - Assign qualified NPCs to ships and roles.
 - Set shift presets and preferred home ships.
 - Speak to crew members and inspect their status.
-- Work alongside the crew as a mechanic, medic, cargo operator, security officer, ATC controller, refueler or another supported non-pilot role.
+- Take the Commander position and issue orders while an NPC Captain flies the ship.
+- Work alongside the crew as a turret operator, mechanic, medic, cargo operator, security officer, ATC controller, refueler or another supported non-pilot role.
 - Temporarily replace an absent non-pilot crew member when qualified.
 
 The player never directly controls an NPC pilot or takes over ship flight controls.
@@ -160,7 +162,8 @@ Crew management connects to:
 - Persistent citizen records and professions.
 - Walkable ship interiors and workstations.
 - Passenger services, cargo operations and contracts.
-- NPC-only ship piloting.
+- NPC-only ship piloting, with player/NPC Commander roles.
+- Player- and NPC-operated turret stations.
 - ATC, hangar allocation and departure clearance.
 - Refueler, mechanic, medic, rescue and security jobs.
 - Credits, reputation and the NPC economy.
