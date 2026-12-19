@@ -82,6 +82,10 @@ Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
 
 ## 1.3 Minecraft-Mond
 
+**Name der großen Mondstadt: LUNARIA**
+
+LUNARIA ist die große futuristische Metropole auf dem Mond. Sie soll als bedeutender bewohnter Standort mit Wohnkuppeln, Stadtvierteln, Forschungszentren, Bergbauanlagen und einem eigenen Raumhafen entstehen. Die Stadt ist in das Raumverkehrsnetz zwischen Overworld und ASTRA SPACE HUB eingebunden.
+
 Eine eigene Mondwelt mit:
 
 - Grauem Mondstaub und Regolith.
