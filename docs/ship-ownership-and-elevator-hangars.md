@@ -13,7 +13,7 @@ A ship record stores:
 - Hull and system condition.
 - Fuel and maintenance state.
 - Cargo capacity and installed equipment.
-- Assigned NPC pilot and crew manifest.
+- Assigned Captain (NPC pilot), Commander and crew manifest.
 - Insurance/service coverage where supported by the economy.
 
 Ships are persistent assets. Logging out does not delete them. In multiplayer, ownership and access permissions are checked by the server.
@@ -23,14 +23,14 @@ Ships are persistent assets. Logging out does not delete them. In multiplayer, o
 A fleet terminal lets the owner:
 - View all owned ships and their current locations.
 - Rename ships and view registration details.
-- Assign an available NPC pilot and qualified crew.
+- Hire or assign a qualified NPC Captain, hire or assign a Commander, and assign the remaining qualified crew.
 - Choose a ship for a supported contract or passenger/cargo service.
 - Check fuel, damage, cargo, maintenance and readiness.
 - Request a ship to be moved to an available hangar or pad.
 - Store, retrieve or transfer a ship between supported owned facilities.
 - Set access permissions for trusted players and crew.
 
-A ship cannot be assigned to two active routes or contracts at once. A ship already in flight, under repair or reserved for another operation is marked unavailable with a clear reason.
+A player-owned ship cannot depart for normal player-directed operations until both Captain and Commander positions are filled. The Captain flies the ship; the Commander issues operational orders. A ship cannot be assigned to two active routes or contracts at once. A ship already in flight, under repair or reserved for another operation is marked unavailable with a clear reason.
 
 ## 3. Hangar elevator: ship rises from below
 
