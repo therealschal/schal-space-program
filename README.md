@@ -177,6 +177,30 @@ Ein Flotten-Terminal ermöglicht:
 - Zugriffsrechte verwalten.
 - Einsatzbereitschaft und aktive Routen anzeigen.
 
+
+## 2.4.1 Schiffs-Mietsystem
+
+Spieler und NPC-Organisationen können Schiffe zeitlich begrenzt mieten, ohne sie dauerhaft kaufen zu müssen. Die Vermietung läuft vollständig über Ingame-Credits.
+
+- Mietangebote bei Schiffshändlern, Raumhäfen und Flotten-Terminals.
+- Auswahl verschiedener Schiffsklassen, abhängig von Ruf, Qualifikation und Verfügbarkeit.
+- Anzeige von Mietpreis, Mietdauer, Kaution, Treibstoffzustand und erlaubter Nutzung vor Vertragsabschluss.
+- Kurzzeitmiete für einzelne Aufträge sowie längere Mietverträge für Expeditionen oder regelmäßige Einsätze.
+- Bei Übergabe wird der Zustand des Schiffs gespeichert und im Mietvertrag festgehalten.
+- Der Spieler kann einen NPC-Captain und eine Crew zuweisen; der Spieler bleibt Passagier oder Crewmitglied und steuert das Schiff nicht selbst.
+- Mietschiffe können für erlaubte Fracht-, Passagier-, Erkundungs- und Unterstützungsaufträge eingesetzt werden.
+- Während der Mietzeit trägt der Mieter die vereinbarten laufenden Kosten, zum Beispiel Treibstoff und reguläre Nutzungsgebühren.
+- Schäden, fehlende Ausrüstung oder nicht zurückgegebene Mietgegenstände werden bei der Rückgabe anhand des gespeicherten Übergabezustands geprüft.
+- Bei ordnungsgemäßer Rückgabe wird die Kaution zurückerstattet. Offene Gebühren oder vertraglich festgelegte Schäden können davon abgezogen werden.
+- Verlängerung ist möglich, wenn das Schiff nicht bereits für einen anderen Auftrag oder Kunden reserviert ist.
+- Bei verspäteter Rückgabe können zusätzliche Ingame-Gebühren entstehen; ein aktiver Notfall oder eine vom Betreiber verursachte Verzögerung wird gesondert behandelt.
+- Mietverträge besitzen eine eindeutige ID, Start- und Endzeit, Schiff-ID, Mieter, Preis, Kaution, Rückgabestatus und dokumentierten Zustand.
+- Ein Miet-Terminal zeigt aktive Verträge, verbleibende Mietzeit, Rückgabeort, Kosten und mögliche Verlängerungen.
+- NPCs können Schiffe ebenfalls mieten, wenn ihre Aufgabe oder Organisation dies benötigt. Verfügbarkeit und Mietpreise richten sich nach dem lokalen Bestand und der Nachfrage.
+- Mietschiffe dürfen nicht gleichzeitig an mehrere Mieter vergeben oder doppelt für unvereinbare Aufträge gebucht werden.
+
+Mietschiffe bleiben Eigentum des Vermieters und werden nach Vertragsende zurückgegeben. Das Mietsystem ergänzt den dauerhaften Schiffskauf und ersetzt ihn nicht.
+
 ## 2.5 Schiffsanimationen
 
 Schiffe erhalten zustandsbasierte Animationen:
@@ -627,6 +651,7 @@ Das Mod soll verschiedene Menüs, Anzeigen und interaktive Terminals besitzen:
 - Ruf- und Fraktionsanzeigen.
 - Crew Management Terminal.
 - Flotten- und Schiffsverwaltung.
+- Miet-Terminal für Schiffsangebote, Mietverträge, Verlängerungen und Rückgaben.
 - Passagierterminals und Abfahrtstafeln.
 - Forschungs- und Missionsanzeigen.
 - Einstellungen und Performance-Optionen.
@@ -701,6 +726,7 @@ Die eigene Fabric-Mod soll in getrennte, erweiterbare Module gegliedert werden.
 | Passagiere | Fahrpläne, Tickets, Sitzplätze und Boarding |
 | ATC | Hangaranfragen, Verkehrssteuerung und Freigaben |
 | Flotten | Schiffseigentum, Hangars, Aufzüge und Verwaltung |
+| Vermietung | Mietangebote, Verträge, Kautionen, Verlängerung und Rückgabe von Schiffen |
 | Ereignisse | Zufällige Ereignisse und The Sky Armada |
 | Rettung | Notrufe, Dispatch, Rettungs- und Bergungseinsätze |
 | Medizin | Patientenversorgung und medizinische Transporte |
@@ -731,7 +757,7 @@ Dieser Abschnitt trennt vorhandenen Code von geplanten Features.
 
 ## Noch geplant / nicht implementiert
 
-Die vollständigen sichtbaren NPCs, Axo, autonome NPC-Berufe, Raumhäfen, Raumstation, Mondwelt, Raumschiffe, NPC-Piloten, begehbare Schiffe, Crew-Terminals, Schiffssysteme, Hangaraufzüge, ATC, Refueling, Handel, Tickets, Rettung, Medizin, Abstürze, Ereignisse und die übrigen oben beschriebenen Systeme müssen noch entwickelt werden.
+Die vollständigen sichtbaren NPCs, Axo, autonome NPC-Berufe, Raumhäfen, Raumstation, Mondwelt, Raumschiffe, NPC-Piloten, begehbare Schiffe, Crew-Terminals, Schiffssysteme, Hangaraufzüge, Schiffsvermietung, ATC, Refueling, Handel, Tickets, Rettung, Medizin, Abstürze, Ereignisse und die übrigen oben beschriebenen Systeme müssen noch entwickelt werden.
 
 Ein Eintrag in dieser README oder in einem Planungsdokument bedeutet nicht, dass die Funktion bereits im Spiel verfügbar ist.
 
