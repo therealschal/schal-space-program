@@ -29,7 +29,7 @@ The passenger network is documented in [`docs/passenger-transport-and-tickets.md
 
 ## Crew management and ship assignments
 
-The crew-management plan is documented in [`docs/crew-management-and-assignments.md`](docs/crew-management-and-assignments.md). It adds recruitment, persistent crew rosters, ship and role assignments, shift planning, departure-readiness checks, in-game wages and crew progression. NPC pilots remain required for ship departures; players can work other crew roles but cannot pilot. This is planned, not implemented yet.
+The crew-management plan is documented in [`docs/crew-management-and-assignments.md`](docs/crew-management-and-assignments.md). It adds a Crew Management Terminal for hiring and dismissing NPCs, persistent crew rosters, ship and role assignments, shift planning, wages, promotions, team presets and departure-readiness checks. The role catalogue includes command, navigation, engineering, mechanics, refueling, turret operation, security, cargo, passenger service, trade, medical, rescue, exploration, ATC and station operations. Players can be Commander or work qualified crew stations such as Turret Operator; the Captain remains an NPC who pilots the ship. This is planned, not implemented yet.
 
 ## Axo career and passenger exterior camera
 
