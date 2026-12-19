@@ -52,11 +52,45 @@ public final class MoonTerrainMath {
         return (value >>> 11) * 0x1.0p-53;
     }
 
-    /** Combines broad and fine samples into a repeatable cave-carving score. */
+    /**
+     * Combines smooth broad and fine 3D value-noise fields into a cave score.
+     * Nearby blocks now receive related values, producing connected cave
+     * volumes instead of isolated hash-based holes.
+     */
     public static double caveScore(long seed, int x, int y, int z) {
-        double broad = sample01(seed, x >> 3, y >> 3, z >> 3, 0x4D4F4F4EL);
-        double fine = sample01(seed, x >> 1, y >> 1, z >> 1, 0x43415645L);
-        return broad * 0.7 + fine * 0.3;
+        double broad = valueNoise3D(seed, x / 40.0, y / 28.0, z / 40.0, 0x4D4F4F4EL);
+        double fine = valueNoise3D(seed, x / 16.0, y / 12.0, z / 16.0, 0x43415645L);
+        return broad * 0.72 + fine * 0.28;
+    }
+
+    private static double valueNoise3D(long seed, double x, double y, double z, long salt) {
+        int x0 = (int) Math.floor(x);
+        int y0 = (int) Math.floor(y);
+        int z0 = (int) Math.floor(z);
+        double tx = smooth(x - x0);
+        double ty = smooth(y - y0);
+        double tz = smooth(z - z0);
+
+        double c000 = sample01(seed, x0, y0, z0, salt);
+        double c100 = sample01(seed, x0 + 1, y0, z0, salt);
+        double c010 = sample01(seed, x0, y0 + 1, z0, salt);
+        double c110 = sample01(seed, x0 + 1, y0 + 1, z0, salt);
+        double c001 = sample01(seed, x0, y0, z0 + 1, salt);
+        double c101 = sample01(seed, x0 + 1, y0, z0 + 1, salt);
+        double c011 = sample01(seed, x0, y0 + 1, z0 + 1, salt);
+        double c111 = sample01(seed, x0 + 1, y0 + 1, z0 + 1, salt);
+
+        double z0Plane = lerp(lerp(c000, c100, tx), lerp(c010, c110, tx), ty);
+        double z1Plane = lerp(lerp(c001, c101, tx), lerp(c011, c111, tx), ty);
+        return lerp(z0Plane, z1Plane, tz);
+    }
+
+    private static double smooth(double value) {
+        return value * value * (3.0 - 2.0 * value);
+    }
+
+    private static double lerp(double a, double b, double amount) {
+        return a + (b - a) * amount;
     }
 
     /** Returns true when the sampled position falls below the carving threshold. */
