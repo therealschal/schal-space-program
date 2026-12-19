@@ -649,6 +649,7 @@ Das Mod soll verschiedene Menüs, Anzeigen und interaktive Terminals besitzen:
 - NPC-Dialoge und Interaktionsmenüs.
 - Frachtinventar und Frachtmanifest.
 - Ruf- und Fraktionsanzeigen.
+- Besucher- und Bekanntheitsanzeigen mit Besuchsanfragen und Fan-Interaktionen.
 - Crew Management Terminal.
 - Flotten- und Schiffsverwaltung.
 - Miet-Terminal für Schiffsangebote, Mietverträge, Verlängerungen und Rückgaben.
@@ -669,6 +670,25 @@ Das Mod soll verschiedene Menüs, Anzeigen und interaktive Terminals besitzen:
 - Ein Nachrichten-Terminal berichtet über tatsächlich gespeicherte Ereignisse: Konvois, Rettungen, vermisste oder geborgene Schiffe, neue Hangars, Sky Armada, Meteoritenschauer und Stationsausfälle.
 
 ---
+
+
+## 15.1 Besucher, Fans und Bewunderer
+
+Der Ruf des Spielers soll nicht nur Aufträge und Zugangsrechte beeinflussen, sondern auch bestimmen, wie andere Bewohner auf ihn reagieren.
+
+- Je nach Ruf, bekannten Erfolgen und abgeschlossenen Missionen besuchen NPCs den Spieler an passenden Orten, zum Beispiel an seinem Raumhafen, in einer Unterkunft oder an einem öffentlichen Treffpunkt.
+- Bei niedrigem oder neutralem Ruf gibt es normale Besucher, neugierige Bewohner und gelegentliche Interessenten.
+- Mit wachsendem Ruf können Fans und Bewunderer auftauchen, die den Spieler erkennen, begrüßen, nach Geschichten fragen oder sich für seine Arbeit interessieren.
+- Besonders bekannte Spieler können seltenere Besuchergruppen, Gratulationen oder Einladungen zu öffentlichen Veranstaltungen erhalten.
+- Besucher können um ein Gespräch bitten, Fragen stellen, kleine Geschenke oder Nachrichten überbringen oder um Hilfe bei einem passenden Auftrag bitten.
+- Fans können um ein Autogramm, ein gemeinsames Bild im Spiel oder eine kurze Unterhaltung bitten. Diese Interaktionen bleiben freiwillig und können abgelehnt werden.
+- NPCs reagieren auf konkrete Taten: erfolgreiche Rettungen, wichtige Lieferungen, Erkundungen, Unterstützung von Raumhäfen und andere im Spiel dokumentierte Leistungen.
+- Unterschiedliche Organisationen und Bevölkerungsgruppen können den Spieler unterschiedlich bewerten. Ein guter Ruf bei einer Fraktion bedeutet nicht automatisch, dass jeder NPC ihn bewundert.
+- Besucher respektieren sichere Bereiche, Arbeitszeiten und Privatsphäre. Sie sollen den Spieler nicht dauerhaft verfolgen, blockieren oder beim Spielen stören.
+- Ein Besuchs- und Bekanntheitssystem verwaltet Besuchsanfragen, NPC-Identitäten, Gründe des Besuchs und den Ruf, auf dem die Reaktion basiert.
+- Besucherzahlen werden begrenzt und entfernte Besucher vereinfacht simuliert, damit das System performant bleibt.
+
+Das System ist an Ruf, Fraktionen, galaktische Nachrichten und die Karriere gekoppelt. Es soll sich so anfühlen, als würden die Taten des Spielers in der Welt bekannt werden – ohne dass jeder NPC automatisch ein Fan wird.
 
 # 16. Multiplayer und gemeinsame Welt
 
@@ -723,6 +743,7 @@ Die eigene Fabric-Mod soll in getrennte, erweiterbare Module gegliedert werden.
 | Fracht | Container, Lager, Lieferungen und Logistik |
 | Wirtschaft | Händler, Preise, Nachfrage und Handelsrouten |
 | Karriere | Berufe, Erfahrung, Credits, Verträge und Ruf |
+| Bekanntheit | Besucher, Fans, Bewunderer und rufbasierte NPC-Reaktionen |
 | Passagiere | Fahrpläne, Tickets, Sitzplätze und Boarding |
 | ATC | Hangaranfragen, Verkehrssteuerung und Freigaben |
 | Flotten | Schiffseigentum, Hangars, Aufzüge und Verwaltung |
@@ -757,7 +778,7 @@ Dieser Abschnitt trennt vorhandenen Code von geplanten Features.
 
 ## Noch geplant / nicht implementiert
 
-Die vollständigen sichtbaren NPCs, Axo, autonome NPC-Berufe, Raumhäfen, Raumstation, Mondwelt, Raumschiffe, NPC-Piloten, begehbare Schiffe, Crew-Terminals, Schiffssysteme, Hangaraufzüge, Schiffsvermietung, ATC, Refueling, Handel, Tickets, Rettung, Medizin, Abstürze, Ereignisse und die übrigen oben beschriebenen Systeme müssen noch entwickelt werden.
+Die vollständigen sichtbaren NPCs, Axo, autonome NPC-Berufe, Raumhäfen, Raumstation, Mondwelt, Raumschiffe, NPC-Piloten, begehbare Schiffe, Crew-Terminals, Schiffssysteme, Hangaraufzüge, Schiffsvermietung, Besucher und Bewunderer, ATC, Refueling, Handel, Tickets, Rettung, Medizin, Abstürze, Ereignisse und die übrigen oben beschriebenen Systeme müssen noch entwickelt werden.
 
 Ein Eintrag in dieser README oder in einem Planungsdokument bedeutet nicht, dass die Funktion bereits im Spiel verfügbar ist.
 
