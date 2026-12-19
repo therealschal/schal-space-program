@@ -27,7 +27,7 @@ public final class CitizenSchedule {
             return "taking_break";
         }
         if (time >= 11_000L && time < 13_000L) {
-            return nightShift ? "changing_shift" : dutyActivity(profession);
+            return nightShift ? "changing_shift" : "socializing";
         }
         if (time >= 1_000L && time < 9_000L) {
             return dutyActivity(profession);
