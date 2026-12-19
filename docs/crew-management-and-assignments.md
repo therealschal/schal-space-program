@@ -103,7 +103,7 @@ The player can:
 - Set shift presets and preferred home ships.
 - Speak to crew members and inspect their status.
 - Take the Commander position and issue orders while an NPC Captain flies the ship.
-- Work alongside the crew as a turret operator, mechanic, medic, cargo operator, security officer, ATC controller, refueler or another supported non-pilot role.
+- Work alongside the crew in any supported role other than Captain / Ship Pilot, including turret operator, mechanic, medic, cargo operator, security officer, ATC controller, refueler, navigator, engineer, trader, rescue worker or station operator.
 - Temporarily replace an absent non-pilot crew member when qualified.
 
 The player never directly controls an NPC pilot or takes over ship flight controls.
@@ -129,7 +129,7 @@ The terminal must show a clear confirmation before consequential actions such as
 
 ## 5.2 Ship and player role catalogue
 
-Roles are available to NPCs and players unless explicitly marked NPC-only. A player can take an available qualified crew station aboard a ship, including while another player is Commander. The player can change to another available role at a safe workstation or crew terminal, subject to qualification, staffing and station occupancy.
+**Every profession and crew role is available to both players and NPCs, with exactly one exception: Captain / Ship Pilot is NPC-only.** This includes Commander, First Officer, Navigator, Communications Officer, Engineer, Mechanic, Systems Operator, Refueler, Turret Operator, Security Officer, Tactical Officer, Cargo Operator, Quartermaster, Passenger Attendant, Trader, Medic, Rescue Worker, Search Operator, ATC Controller, Dock Worker, Station Operator and Explorer. A player can take an available qualified crew station aboard a ship, including while another player is Commander. The player can change to another available role at a safe workstation or crew terminal, subject to qualification, staffing and station occupancy.
 
 ### Command and navigation
 - **Commander:** Gives operational orders, chooses mission priorities and coordinates departments. Can be an NPC or the player.
@@ -222,7 +222,7 @@ Crew management connects to:
 - Persistent citizen records and professions.
 - Walkable ship interiors and workstations.
 - Passenger services, cargo operations and contracts.
-- NPC-only ship piloting, with player/NPC Commander roles.
+- NPC-only Captain / Ship Pilot; every other profession and crew role is available to both players and NPCs.
 - Player- and NPC-operated turret stations.
 - ATC, hangar allocation and departure clearance.
 - Refueler, mechanic, medic, rescue and security jobs.
