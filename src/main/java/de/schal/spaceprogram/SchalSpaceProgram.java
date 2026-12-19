@@ -2,6 +2,8 @@ package de.schal.spaceprogram;
 
 import de.schal.spaceprogram.block.ModBlocks;
 import de.schal.spaceprogram.command.CreditCommands;
+import de.schal.spaceprogram.command.CitizenCommands;
+import de.schal.spaceprogram.data.CitizenSimulation;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -21,6 +23,8 @@ public final class SchalSpaceProgram implements ModInitializer {
                 entries -> entries.add(ModBlocks.JOB_TERMINAL_ITEM)
         );
         CreditCommands.register();
+        CitizenCommands.register();
+        CitizenSimulation.register();
         LOGGER.info("Schal Space Program initialised.");
     }
 }
