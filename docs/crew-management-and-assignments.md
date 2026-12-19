@@ -1,0 +1,153 @@
+# Crew Management, Hiring and Ship Assignments
+
+This document expands the crew-life plan with a concrete management system. It describes intended gameplay and is not implemented yet.
+
+## 1. Crew roster
+
+A player, organization or ship operator can maintain a roster of recruited NPC crew members.
+
+Each crew profile stores:
+- Stable citizen ID and display name.
+- Current profession and qualified secondary roles.
+- Skill levels and work experience.
+- Current assignment, home location and assigned ship.
+- Availability, current shift and rest status.
+- Wage agreement and employment status.
+- Relevant relationships and a short personality profile.
+
+Crew members remain persistent citizens. Hiring does not create a duplicate NPC record.
+
+## 2. Recruiting crew
+
+Crew can be recruited through:
+- Spaceport employment offices.
+- Station crew boards.
+- NPC recommendations and referrals.
+- Rescue or cargo operations where a qualified NPC becomes available later.
+
+Recruitment offers show the NPC's profession, skills, experience, expected wage and availability. Some candidates may only accept certain ship types, routes or shift patterns.
+
+The player confirms an offer before the NPC joins the roster. There are no real-money purchases.
+
+## 3. Assigning crew to ships
+
+A ship has a crew manifest with required and optional positions.
+
+Example positions:
+- NPC pilot (required for normal flight).
+- Flight/ATC communications.
+- Mechanic or engineer.
+- Cargo operator.
+- Medic.
+- Security officer.
+- Passenger service crew.
+- Refueler or rescue specialist when relevant.
+
+The assignment screen shows:
+- Required positions and whether they are filled.
+- Assigned crew and their qualifications.
+- Missing skills or understaffed shifts.
+- Crew currently resting, unavailable or assigned elsewhere.
+
+The system must never assign one NPC to two active jobs at the same time. A crew member can have a home ship and a temporary mission assignment, but the active assignment is always unambiguous.
+
+**Players cannot take the pilot position or fly ships.** A qualified NPC pilot must be assigned for a ship to depart, except for explicitly scripted emergency movement controlled by the game.
+
+## 4. Shifts and duty planning
+
+Ship operators can choose from simple presets:
+- Short route: one active shift.
+- Long route: rotating shifts with rest periods.
+- Continuous service: overlapping crews.
+- Emergency response: on-call crew with clear availability rules.
+
+The scheduler checks duty time, rest, qualifications and route duration. If a ship lacks enough available crew, its departure can be delayed, reassigned or cancelled safely.
+
+NPCs travel to their assigned work areas when the ship is active. When the ship is distant or unoccupied, the schedule advances through lightweight background simulation.
+
+## 5. Player participation
+
+The player can:
+- Review the crew manifest.
+- Recruit and dismiss crew members.
+- Assign qualified NPCs to ships and roles.
+- Set shift presets and preferred home ships.
+- Speak to crew members and inspect their status.
+- Work alongside the crew as a mechanic, medic, cargo operator, security officer, ATC controller, refueler or another supported non-pilot role.
+- Temporarily replace an absent non-pilot crew member when qualified.
+
+The player never directly controls an NPC pilot or takes over ship flight controls.
+
+## 6. Readiness checks before departure
+
+Before a scheduled service or contract begins, the ship checks:
+1. A qualified NPC pilot is available.
+2. Required crew positions are filled.
+3. Crew members are on duty and not assigned elsewhere.
+4. Passenger and cargo capacity is valid.
+5. Essential ship systems are operational.
+6. Fuel and route requirements are satisfied.
+7. ATC clearance and a suitable hangar or departure slot are available.
+
+The terminal reports clear reasons for any hold, such as missing pilot, mechanic unavailable, insufficient crew, system fault or no ATC clearance. It should not silently block departure.
+
+Emergency services can use a reduced readiness profile, but must still obey essential safety and ATC rules.
+
+## 7. Crew pay, contracts and progression
+
+- Wages are paid from the ship operator's or organization’s in-game credit balance.
+- Wages can be configured per shift, route or contract.
+- Completed work grants profession experience to NPCs.
+- Experienced crew can qualify for more demanding ships and assignments.
+- Unpaid wages can pause optional assignments or trigger a clear employment warning; they should not delete a citizen.
+- Players earn their own job rewards when actively working a role.
+
+All costs and rewards use in-game credits only.
+
+## 8. Crew changes and incidents
+
+The system handles:
+- Crew requesting leave or a shift swap.
+- Illness or temporary unavailability, represented through non-graphic status effects.
+- A crew member transferring to another ship after the current assignment ends.
+- Emergency crew being dispatched to a damaged ship.
+- A replacement crew being scheduled after a delay or diversion.
+
+A ship in flight must not lose its only pilot because of a routine schedule update. Crew changes happen at safe, valid transfer points unless a specific emergency system handles the situation.
+
+## 9. Multiplayer and performance
+
+- The server owns employment, assignments, wages, shifts and readiness.
+- Every citizen and ship uses a stable ID.
+- Roster changes are validated server-side to prevent duplicate assignments.
+- Clients receive only relevant roster and status updates.
+- Nearby active ships simulate crew movement and interactions.
+- Distant ships advance schedules and work results abstractly.
+- No global NPC scan or continuous pathfinding is required.
+- Crew schedules use bounded update budgets and persistent state.
+
+## 10. Integration
+
+Crew management connects to:
+- Persistent citizen records and professions.
+- Walkable ship interiors and workstations.
+- Passenger services, cargo operations and contracts.
+- NPC-only ship piloting.
+- ATC, hangar allocation and departure clearance.
+- Refueler, mechanic, medic, rescue and security jobs.
+- Credits, reputation and the NPC economy.
+
+## 11. Suggested implementation order
+
+1. Add roster and assignment data models using existing citizen IDs.
+2. Add a crew manifest screen for a test ship.
+3. Implement validation against duplicate assignments and missing qualifications.
+4. Add pilot-required departure readiness checks.
+5. Add simple shift presets and availability.
+6. Add in-game wage accounting and crew progression.
+7. Connect passenger, cargo, rescue and refueling operations.
+8. Add nearby crew routines and lightweight distant simulation.
+
+## Status
+
+**Planned, not implemented:** recruitment, rosters, ship assignments, shift planning, readiness checks, wages and crew progression. The existing citizen foundation currently stores data records and does not yet spawn visible crew NPCs.
