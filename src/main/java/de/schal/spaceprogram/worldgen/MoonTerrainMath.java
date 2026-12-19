@@ -31,6 +31,14 @@ public final class MoonTerrainMath {
         return depth * 0.16 * Math.max(0.0, rim);
     }
 
+    /** Stable seed for a region, independent of chunk loading order. */
+    public static long sampleSeed(long worldSeed, int regionX, int regionZ, long salt) {
+        long value = worldSeed ^ salt;
+        value = mix(value ^ (long) regionX * 0x9E3779B185EBCA87L);
+        value = mix(value ^ (long) regionZ * 0xC2B2AE3D27D4EB4FL);
+        return value;
+    }
+
     /**
      * Stable pseudo-noise sample in [0, 1). Suitable for deterministic
      * feature decisions; a real terrain generator should combine several
