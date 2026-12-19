@@ -19,6 +19,10 @@ The ship-interior architecture is documented in [`docs/ship-interiors-performanc
 
 The planned Axo career system and passenger third-person exterior camera are documented in [`docs/axo-career-and-passenger-camera.md`](docs/axo-career-and-passenger-camera.md). Axo will be able to receive a job from the player or find one himself, earn credits from completed work, and use either a shared or personal account. Passengers will be able to switch from the ship's interior view to a rotating, zoomable exterior view while seated. These features are planned and not implemented yet.
 
+## Moon, Earth spaceports and orbital station
+
+The world and transport network are documented in [`docs/moon-and-spaceport-world.md`](docs/moon-and-spaceport-world.md). This covers the blocky lunar terrain, craters, mountains, resources and outposts; the Earth spaceport mini-city; the orbital station; the Moon spaceport; NPC-operated passenger and cargo routes; and performance rules. These locations and systems are planned, not implemented yet.
+
 ## Build
 
 Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
