@@ -27,6 +27,10 @@ The world and transport network are documented in [`docs/moon-and-spaceport-worl
 
 The planned ATC profession and hangar-request workflow are documented in [`docs/atc-and-hangar-operations.md`](docs/atc-and-hangar-operations.md). Any authorized crew member can request a hangar for their ship; NPC or player ATC assigns pads, handles queues, and issues landing and departure clearances. This is planned, not implemented yet.
 
+## Crew life and ship systems
+
+The crew and ship-systems plan is documented in [`docs/crew-life-and-ship-systems.md`](docs/crew-life-and-ship-systems.md). It covers crew schedules and relationships, walkable ship rooms, power management, life support, diagnostics, repairs, medical spaces and a ship computer. These features are planned, not implemented yet.
+
 ## Build
 
 Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
