@@ -1,93 +1,796 @@
 # SCHAL SPACE PROGRAM
 
-Minecraft Java 1.21.1 Fabric mod project.
+**Ein großes Weltraum-Mod für Minecraft Java 1.21.1 mit Fabric.**
 
-## Current foundation
+SCHAL SPACE PROGRAM soll eine lebendige Science-Fiction-Welt erschaffen: mit Raumhäfen, Raumstationen, Mondbasen, Raumschiffen, NPC-Zivilisation, Berufen, Handel, Missionen, Crew-Alltag und dynamischen Ereignissen.
 
-- Server-persistent player credits and professions.
-- Job Terminal GUI with a first repeatable test cargo contract.
-- Persistent citizen records with a low-frequency, budget-limited background schedule simulation.
-- Split common/client source sets and Java 21 build.
+Die Welt soll auch dann weiterleben, wenn der Spieler gerade nichts unternimmt. NPCs arbeiten, reisen, handeln, transportieren Fracht, übernehmen Aufträge und reagieren auf Ereignisse.
 
-The citizen records are currently data-only. Visible NPC entities, navigation, dialogue and crew behavior are planned for the next implementation steps.
+> **Wichtig:** Diese README beschreibt den vollständigen geplanten Funktionsumfang. Ein Feature gilt erst dann als implementiert, wenn es im Mod-Code vorhanden und getestet ist. Viele der hier beschriebenen Systeme sind noch in Planung.
 
-## Development goal: implement the complete feature set first
+---
 
-The main development goal is to implement **all features planned for SCHAL SPACE PROGRAM** before treating the project as ready for its first full gameplay test. The features will be developed in smaller, connected modules, built and checked as we go, rather than added all at once.
+## Entwicklungsziel: zuerst den vollständigen Funktionsumfang umsetzen
 
-Planned implementation order:
+Das Entwicklungsziel ist, alle unten aufgeführten Features in die Mod zu integrieren, bevor der erste vollständige Gameplay-Test als Gesamtprojekt stattfindet. Die Entwicklung erfolgt trotzdem in verbundenen Modulen, damit jedes System einzeln gebaut, geprüft und später mit den anderen Systemen verbunden werden kann.
 
-1. **Core systems:** persistent player data, credits, professions, contracts, rewards and the foundations of the NPC economy.
-2. **NPC civilization and Axo:** visible NPC citizens, schedules, interactions, relationships, jobs, crew behavior and the Axo companion.
-3. **Spacecraft and crews:** NPC-controlled ships, ship classes, walkable interiors, crew stations, ship systems, animations and passenger exterior camera.
-4. **Space infrastructure:** Earth spaceports, elevator hangars, the orbital station, Moon bases, docking and ATC operations.
-5. **Careers and transport:** player/NPC professions, refueling, cargo, trade, passenger services, tickets, ship ownership and fleet management.
-6. **Emergencies and events:** crashes and wrecks, distress calls, rescue and medical operations, repairs, salvage, meteor showers, station blackouts, festivals and The Sky Armada.
-7. **Multiplayer and optimization:** connect the systems, verify shared server state, control simulation budgets and improve performance.
+Geplante Entwicklungsbereiche:
 
-This roadmap is a development target, **not a statement that these features are already implemented**. Each module must be added to the actual mod code and pass the build checks. The first complete gameplay test is intended after the planned feature set has been implemented and integrated. Smaller technical checks and development tests may still happen along the way.
+1. Grundsysteme, Spielerdaten, Credits, Berufe, Aufträge und Fortschritt.
+2. NPC-Zivilisation, sichtbare Bewohner, Tagesabläufe, Beziehungen und Axo.
+3. Wirtschaft, Fracht, Handel, Lieferketten und autonome NPC-Arbeit.
+4. Raumschiffe, NPC-Piloten, Crew, begehbare Innenräume und Schiffssysteme.
+5. Raumhäfen, Hangars, Aufzüge, ATC, Raumstation und Mondwelt.
+6. Passagierverkehr, Schiffsbesitz, Flottenverwaltung und Spezialberufe.
+7. Notfälle, Rettung, Medizin, Abstürze, Reparaturen und dynamische Ereignisse.
+8. Multiplayer, Performance-Optimierung, Konfiguration und Integration aller Systeme.
 
-## Walkable ships and performance
+Kleinere Entwicklungs- und Build-Tests finden währenddessen weiterhin statt. Der vollständige Gameplay-Test ist für den Zeitpunkt vorgesehen, an dem der geplante Funktionsumfang integriert wurde.
 
-The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
+---
 
-## Ship ownership, fleets and elevator hangars
+# 1. Spielwelt und Orte
 
-The planned ship ownership and hangar system is documented in [`docs/ship-ownership-and-elevator-hangars.md`](docs/ship-ownership-and-elevator-hangars.md). Players will be able to own ships, manage a fleet, assign NPC pilots and crew, and store ships in underground hangars. Large elevator platforms raise ships from below the surface; the platform, hangar doors and safety locks animate in sequence. ATC clearance is still required before departure. This is planned, not implemented yet.
+## 1.1 Raumhäfen auf der Erde / Overworld
 
-## Ship animations
+Es soll mehrere Größen und Klassen von Raumhäfen geben:
 
-The planned ship animation system is documented in [`docs/ship-animations.md`](docs/ship-animations.md). Every ship class will have state-driven animations for landing gear, doors and cargo bay doors/ramps. Animation states are synchronized for multiplayer, while visual interpolation runs client-side to keep server load low. This is planned, not implemented yet.
+- **Klasse 1 – Außenposten:** kleiner Außenposten mit einem Landeplatz, Lager und wenigen NPCs.
+- **Klasse 2 – Regionaler Raumhafen:** mehrere Landeplätze, Frachtterminal, Werkstatt und Händler.
+- **Klasse 3 – Großer Raumhafen:** eine Mini-Stadt mit Hangars, Geschäften, Unterkünften und vielen Berufen.
+- **Klasse 4 – Raumhafen-Stadt:** großer Komplex mit eigener Wirtschaft, mehreren Terminals und Platz für große Schiffe.
 
-## Passenger transport and tickets
+Weitere Einrichtungen:
 
-The passenger network is documented in [`docs/passenger-transport-and-tickets.md`](docs/passenger-transport-and-tickets.md). It covers scheduled NPC-piloted services between spaceports, the orbital station, Moon bases and outposts; passenger terminals and departure boards; tickets paid with credits; boarding and seat capacity; onboard travel; delays, cancellations and refunds. Players can travel as passengers or work as crew, but cannot pilot ships. This is planned, not implemented yet.
+- Frachtterminals und Lagerhallen.
+- Geschäfte, Händler und Restaurants.
+- Mechaniker-Werkstätten und Reparaturhangars.
+- Unterkünfte und Aufenthaltsräume für Besatzungen.
+- Medizinische Einrichtungen.
+- Sicherheitsgebäude.
+- Kontrolltürme und ATC-Arbeitsplätze.
+- Beschäftigungsbüros und Crew-Terminals.
+- Unterirdische Hangars mit Schiffsaufzügen.
 
-## Crew management and ship assignments
+NPCs sollen Raumhäfen selbstständig aufbauen, erweitern und weiterentwickeln können. Die Entwicklung richtet sich nach Verkehr, Nachfrage, verfügbaren Ressourcen und Wirtschaft.
 
-The crew-management plan is documented in [`docs/crew-management-and-assignments.md`](docs/crew-management-and-assignments.md). It adds a Crew Management Terminal for hiring and dismissing NPCs, persistent crew rosters, ship and role assignments, shift planning, wages, promotions, team presets and departure-readiness checks. The role catalogue includes command, navigation, engineering, mechanics, refueling, turret operation, security, cargo, passenger service, trade, medical, rescue, exploration, ATC and station operations. Every profession and crew role is available to players and NPCs except Captain / Ship Pilot, which is NPC-only. Players can therefore be Commander, Turret Operator, Mechanic, Medic, Navigator, ATC Controller, Trader and any other supported role; only the Captain must be an NPC. This is planned, not implemented yet.
+## 1.2 Permanente Raumstation
 
-## Axo career and passenger exterior camera
+Eine große, dauerhaft bewohnte Raumstation mit:
 
-The planned Axo career system and passenger third-person exterior camera are documented in [`docs/axo-career-and-passenger-camera.md`](docs/axo-career-and-passenger-camera.md). Axo will be able to receive a job from the player or find one himself, earn credits from completed work, and use either a shared or personal account. Passengers will be able to switch from the ship's interior view to a rotating, zoomable exterior view while seated. These features are planned and not implemented yet.
+- Mehreren Hangars, Andockplätzen und Lande-/Anlegebereichen.
+- Handelszentrum und Geschäften.
+- Frachtzentrum und Lagerbereichen.
+- Wohnbereichen, Crew-Kabinen und Aufenthaltsräumen.
+- Forschungszentrum.
+- Missionskontrolle.
+- Restaurants und Versorgungseinrichtungen.
+- Werkstätten und Reparaturhangars.
+- Medizinischer Einrichtung.
+- Sicherheits- und Kontrollbereichen.
+- ATC und Docking-Kontrolle.
 
-## Moon, Earth spaceports and orbital station
+Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
 
-The world and transport network are documented in [`docs/moon-and-spaceport-world.md`](docs/moon-and-spaceport-world.md). This covers the blocky lunar terrain, craters, mountains, resources and outposts; the Earth spaceport mini-city; the orbital station; the Moon spaceport; NPC-operated passenger and cargo routes; and performance rules. These locations and systems are planned, not implemented yet.
+## 1.3 Minecraft-Mond
 
-## ATC and hangar operations
+Eine eigene Mondwelt mit:
 
-The planned ATC profession and hangar-request workflow are documented in [`docs/atc-and-hangar-operations.md`](docs/atc-and-hangar-operations.md). **ATC is a profession for both players and NPCs.** Any authorized crew member can request a hangar; player or NPC controllers assign pads, handle queues, and issue landing and departure clearances. This is planned, not implemented yet.
+- Grauem Mondstaub und Regolith.
+- Kratern, Felsen und Gebirgszügen.
+- Besonderen Mondmineralien und Eisvorkommen.
+- Futuristischen Mondbasen und Wohnkuppeln.
+- Raumhäfen und Landeplätzen.
+- Forschungsstationen und abgelegenen Außenposten.
+- Verlassenen Einrichtungen und Ausrüstung.
+- Erkundungsmissionen und Rover-Strecken.
+- Geringerer Schwerkraft und der Minecraft-Erde am Himmel.
 
-## Refueler profession and ships
+Mondbasen sollen Handel, Forschung, Reparaturen, Versorgung und Expeditionen unterstützen.
 
-The refueler system is documented in [`docs/refueler-job-and-ships.md`](docs/refueler-job-and-ships.md). **Refueler is a profession for both players and NPCs**, with refueler ship classes, mobile fuel delivery, contracts, credits and profession XP. Ships are flown by NPC pilots; the player can work as part of the refueling crew. This is planned, not implemented yet.
+## 1.4 Raumverkehrsnetz
 
-## Crew life and ship systems
+Ein dauerhaftes Verkehrsnetz verbindet:
 
-The crew and ship-systems plan is documented in [`docs/crew-life-and-ship-systems.md`](docs/crew-life-and-ship-systems.md). It covers crew schedules and relationships, walkable ship rooms, power management, life support, diagnostics, repairs, medical spaces and a ship computer. These features are planned, not implemented yet.
+- Raumhäfen auf der Overworld.
+- Die orbitale Raumstation.
+- Mondraumhäfen.
+- Abgelegene Mond-Außenposten.
 
-## Operations, emergencies and living civilization
+NPC-Frachter, Passagierschiffe und Spezialschiffe fliegen eigenständig zwischen diesen Orten. Der Spieler kann als Passagier oder Crewmitglied mitreisen.
 
-The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals and The Sky Armada. All professions are designed for both players and NPCs except Captain / Ship Pilot, which remains NPC-only. Dimensional Rifts are not part of the project.
+---
 
-## Build
+# 2. Raumschiffe und Flotten
 
-Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
+## 2.1 Schiffsklassen
 
-## First test
+| Raumschiff | Aufgabe |
+|---|---|
+| Frachtfrachter | Transportiert Waren und Container |
+| Handelsschiff | Kauft und verkauft Waren |
+| Luxushandelsschiff | Transportiert wertvolle Waren und bietet hochwertige Handelsbereiche |
+| Schlachtschiff | Schützt Flotten und wichtige Einrichtungen |
+| Raumjäger | Kleines, schnelles Kampfschiff |
+| Trägerschiff | Transportiert und unterstützt Raumjäger |
+| Medizinisches Schiff | Versorgt und transportiert Patienten |
+| Rettungsschiff | Führt Rettungs- und Bergungseinsätze durch |
+| Forschungsschiff | Erkundet Orte und sammelt Daten |
+| Mechanikerschiff | Repariert und wartet andere Schiffe |
+| Kopfgeldjägerschiff | Unterstützt Kopfgeld- und Sicherheitsaufträge |
+| Passagierschiff | Transportiert Reisende |
+| Refueler-Schiff | Liefert Treibstoff und betankt andere Schiffe |
+| Rettungsshuttle | Erreicht kleinere Einsatzorte |
+| Medizinisches Shuttle | Schneller lokaler medizinischer Transport |
 
-1. Install Fabric Loader for Minecraft 1.21.1 and Fabric API.
-2. Put the built `schal_space_program-*.jar` into the `mods` folder.
-3. Get the Job Terminal from the Functional Blocks creative tab, or use `/give @s schal_space_program:job_terminal`.
-4. Right-click it, select a job, accept and complete the cargo test contract.
-5. Use `/credits` to view your balance. Operators can use `/credits add <amount>`.
+## 2.2 Schiffsfunktionen
 
-## NPC data test (operator)
+- NPC-Piloten und Besatzungen.
+- Automatisches Starten, Landen und Andocken.
+- Eigene Flugrouten und Flugpläne.
+- Selbstständige Reisen von NPC-Schiffen.
+- Transport von Spielern als Passagiere.
+- Begehbare Innenräume mit Korridoren und Räumen.
+- Brücke, Crew-Kabinen, Kantine und Aufenthaltsräume.
+- Maschinenraum und Energieversorgung.
+- Frachtdeck, Lager und Transportcontainer.
+- Medizinische Räume und Werkstätten, sofern die Schiffsklasse sie besitzt.
+- Triebwerke, Schilde, Lebenserhaltung und Sensoren.
+- Bedienbare Geschütztürme.
+- Reparaturen, Wartung und Diagnose.
+- Türen, Schleusen, Rampen und Landeausrüstung.
+- Schiffscomputer und Statusanzeigen.
 
-- `/spp npc create Axo pilot`
-- `/spp npc list`
+**Der Spieler kann keine Raumschiffe selbst steuern.** Alle Schiffe werden von NPC-Piloten geflogen. Der Spieler kann als Passagier mitfliegen, als Crewmitglied arbeiten, Befehle erteilen, Systeme bedienen und Geschütztürme besetzen.
 
-Supported first-pass citizen professions: `cargo`, `mechanic`, `medic`, `security`, `pilot`, `explorer`.
+## 2.3 NPC-Piloten und Commander
 
-The background simulation processes at most eight citizen records every 100 server ticks. It does not scan chunks, search for entities or run pathfinding. Citizen records are saved in the Overworld PersistentState and are shared by all players on the server.
+Jedes regulär betriebene Spielerschiff benötigt einen NPC-Captain/Piloten und einen Commander.
+
+- **Captain / Ship Pilot:** NPC, der das Schiff physisch fliegt und Start, Flug, Anflug, Landung und Andocken übernimmt.
+- **Commander:** Gibt operative Befehle, bestimmt Ziele und Missionsprioritäten und koordiniert die Crew. Der Commander fliegt nicht.
+- Der Commander kann ein Spieler oder NPC sein.
+- Der Captain prüft Befehle auf Flugroute, Sicherheit, Schiffszustand und ATC-Freigaben.
+- Ein Schiff ohne qualifizierten NPC-Captain kann keinen normalen Flug starten.
+- Ein Schiff ohne Commander kann keine normale spielergesteuerte Flottenmission beginnen.
+
+## 2.4 Schiffseigentum und Flotten
+
+Spieler können Schiffe mit Ingame-Credits erwerben, zum Beispiel über Händler, Terminals und Aufträge.
+
+Jedes Schiff speichert unter anderem:
+
+- Eindeutige Schiffs-ID und Besitzer.
+- Modell, Klasse, Name und Registrierung.
+- Aktuellen Standort und Status.
+- Rumpfzustand und Systemschäden.
+- Treibstoff, Wartungsbedarf und Ausrüstung.
+- Fracht und aktive Aufträge.
+- Zugewiesenen NPC-Captain und Crew.
+
+Ein Flotten-Terminal ermöglicht:
+
+- Eigene Schiffe anzeigen, umbenennen und verwalten.
+- NPC-Piloten und Crew zuweisen.
+- Schiffe einlagern, abrufen und verlegen.
+- Treibstoff, Schäden, Fracht und Wartung prüfen.
+- Zugriffsrechte verwalten.
+- Einsatzbereitschaft und aktive Routen anzeigen.
+
+## 2.5 Schiffsanimationen
+
+Schiffe erhalten zustandsbasierte Animationen:
+
+- Fahrwerke fahren vor der Landung aus und nach dem Start ein.
+- Hangar- und Schleusentüren öffnen und schließen.
+- Frachttüren, Laderampen und Frachtheber bewegen sich beim Be- und Entladen.
+- Beschädigte Bauteile können hängen bleiben oder nur teilweise funktionieren.
+- Bewegungen werden serverseitig als Zustand verwaltet und clientseitig flüssig dargestellt.
+
+## 2.6 Hangars mit Aufzügen
+
+Große Raumhäfen können unterirdische Hangars mit Schiffsaufzügen besitzen.
+
+- Das Schiff steht in einem unterirdischen Hangar auf einer Plattform.
+- Nach einer Abrufanfrage wird der Bereich geprüft und vorbereitet.
+- Hangartore öffnen sich und die Plattform fährt sichtbar nach oben.
+- Oben wird die Plattform verriegelt und das Schiff freigegeben.
+- Beim Einlagern landet das Schiff auf der Plattform, wird gesichert und fährt nach unten.
+- Sicherheitsbereiche, Verriegelungen, Warnlichter und Notstopps verhindern gefährliche Bewegungen.
+- Zu große oder beschädigte Schiffe nutzen geeignete Oberflächenhangars oder Landeplätze.
+- Orbitale Hangars verwenden passende Docking-Systeme statt Bodenaufzügen.
+
+---
+
+# 3. Begehbare Schiffe und Bordleben
+
+Spieler sollen sich während der Reise frei in begehbaren Schiffen bewegen können.
+
+## 3.1 Räume
+
+- Brücke und Cockpit.
+- Crew-Kabinen und Schlafräume.
+- Kantine und Aufenthaltsraum.
+- Maschinenraum und Reaktorkammer.
+- Frachtdeck und Lager.
+- Medizinischer Raum.
+- Sicherheitsraum.
+- Schleusen und Dockingbereich.
+- Beobachtungsraum mit Fenstern.
+- Arbeitsplätze und Terminals.
+
+## 3.2 Interaktionen
+
+- Türen, Schleusen und Aufzüge bedienen.
+- Terminals für Energie, Navigation, Fracht und Diagnose verwenden.
+- Container öffnen und Fracht bewegen.
+- Sitzplätze und Arbeitsstationen benutzen.
+- Schäden vor Ort untersuchen und reparieren.
+- Mit NPC-Crew sprechen und zusammenarbeiten.
+
+## 3.3 Passagierkamera
+
+Während der Spieler in einem Schiff sitzt, kann er zwischen zwei Ansichten wechseln:
+
+- Innenansicht im Schiff.
+- Dritte-Person-Außenkamera, die das Schiff von außen zeigt.
+
+Die Außenkamera kann um das Schiff gedreht und gezoomt werden. Sie folgt der tatsächlichen Schiffsposition und -ausrichtung und soll Kollisionen mit Wänden und Umgebung vermeiden. Die Kamera ändert nicht die Flugsteuerung: Der NPC-Captain bleibt am Steuer.
+
+## 3.4 Energie und Lebenserhaltung
+
+- Reaktor oder Energiequelle versorgt Triebwerke, Schilde, Beleuchtung, Sensoren und Lebenserhaltung.
+- Energieverbrauch und Reserven werden angezeigt.
+- Bei Energiemangel können Systeme priorisiert werden.
+- Sauerstoffversorgung und Druck werden in bewohnten Bereichen überwacht.
+- Schleusen trennen Innen- und Außenbereiche.
+- Türen können bei Druckverlust automatisch schließen.
+- Triebwerke und Schilde besitzen Zustände, die diagnostiziert und repariert werden können.
+
+## 3.5 Crew-Alltag
+
+- Schichtpläne, Pausen, Essen und Schlaf.
+- Crew-Unterkünfte und persönliche Bereiche.
+- Kantinen und Gemeinschaftsräume.
+- Gespräche, Freundschaften und Rivalitäten.
+- NPCs gehen zu Arbeitsplätzen und nutzen passende Stationsblöcke.
+- Entfernte Crew wird vereinfacht simuliert.
+
+---
+
+# 4. Lebendige NPC-Zivilisation
+
+NPCs sollen richtige Bewohner und wirtschaftliche Akteure sein, keine bloßen Dekorationsfiguren.
+
+Jeder NPC kann besitzen:
+
+- Eindeutige ID, Namen und Persönlichkeit.
+- Beruf, Fähigkeiten und Erfahrungsstufen.
+- Tagesabläufe, Schichten und Ruhezeiten.
+- Freundschaften, Beziehungen und Rivalitäten.
+- Inventar und Ausrüstung.
+- Eigene Aufträge und Handelsbeziehungen.
+- Zugewiesene Schiffe, Fahrzeuge und Crew-Teams.
+- Wohnort, Arbeitsplatz und Reiseziele.
+
+NPCs sollen selbstständig:
+
+- Arbeiten und Berufe ausüben.
+- Waren kaufen, verkaufen und transportieren.
+- Aufträge annehmen und abschließen.
+- Zwischen Raumhäfen, Stationen und Mondbasen reisen.
+- Schiffe und Crew verwalten.
+- Auf Notrufe und Ereignisse reagieren.
+- Raumhäfen und Einrichtungen nutzen und weiterentwickeln.
+- Mit anderen NPCs interagieren.
+
+## 4.1 NPC-Berufe
+
+Beispiele:
+
+- Frachtarbeiter / Cargo Operator.
+- Mechaniker und Ingenieur.
+- Sanitäter / Medic.
+- Rettungskraft.
+- Kopfgeldjäger.
+- Entdecker.
+- Sicherheitskraft.
+- Geschützturmbediener.
+- Raumschiffpilot.
+- ATC-Controller.
+- Refueler.
+- Navigator und Kommunikationsoffizier.
+- Händler und Passagierbetreuer.
+- Dock-Arbeiter und Stationsoperator.
+
+## 4.2 Axo – persönlicher KI-Begleiter
+
+Axo ist ein menschlich aussehender Minecraft-Begleiter mit dunkelgrauer Rüstung und leuchtend cyanfarbenen Details.
+
+Axo soll:
+
+- Dem Spieler folgen und ihn verteidigen.
+- In der Nähe selbstständig erkunden.
+- Kämpfen und Gefahren erkennen.
+- Ausgewählte nützliche Gegenstände sammeln.
+- Ausrüstung verbessern.
+- Ein eigenes Inventar besitzen.
+- Auf Gesundheit und Nahrung achten.
+- Vor Gefahren warnen.
+- Mit dem Spieler sprechen und auf Befehle reagieren.
+- Als Teamkollege an Missionen teilnehmen.
+
+Befehle:
+
+- Folgen.
+- Verteidigen.
+- Erkunden.
+- Sammeln.
+- Warten.
+- Interagieren.
+
+Axo kann außerdem einen eigenen Beruf ausüben oder vom Spieler einem Auftrag zugewiesen werden. Er erledigt echte Verträge, erhält Credits und Berufserfahrung und kann entweder ein gemeinsames Konto mit dem Spieler oder ein eigenes Konto verwenden. In der Ferne wird Axo vereinfacht simuliert.
+
+---
+
+# 5. Berufe, Karriere und Fortschritt
+
+Spieler und NPCs können Berufe ausüben und darin aufsteigen.
+
+**Verbindliche Rollenregel:** Alle Berufe und Crew-Rollen stehen Spielern und NPCs offen – mit genau einer Ausnahme: **Captain / Ship Pilot ist NPC-only.** Spieler können also Commander, Mechaniker, Medic, Navigator, Geschützturmbediener, ATC-Controller, Refueler und alle anderen unterstützten Rollen übernehmen, aber niemals ein Schiff fliegen.
+
+## 5.1 Karrierefunktionen
+
+- Berufserfahrung und eigene XP pro Beruf.
+- Erfahrungsstufen und Ränge.
+- Bezahlung in Ingame-Credits.
+- Beförderungen.
+- Neue Aufträge und längerfristige Arbeitsverträge.
+- Neue Ausrüstung und Arbeitsmöglichkeiten.
+- Zugang zu weiteren Einrichtungen.
+- Ruf bei Organisationen und Fraktionen.
+- Berufsspezifische Anforderungen und Qualifikationen.
+
+## 5.2 Crew-Rollen
+
+### Kommando und Navigation
+- Commander.
+- Captain / Ship Pilot (nur NPC).
+- First Officer.
+- Navigator.
+- Communications Officer.
+
+### Technik und Wartung
+- Engineer.
+- Mechanic.
+- Systems Operator.
+- Refueler.
+
+### Sicherheit und Taktik
+- Turret Operator.
+- Security Officer.
+- Tactical Officer.
+
+### Fracht, Passagiere und Handel
+- Cargo Operator.
+- Quartermaster.
+- Passenger Attendant.
+- Trader.
+
+### Medizin und Notfälle
+- Medic.
+- Rescue Worker.
+- Search Operator.
+
+### Raumhafen und Station
+- ATC Controller.
+- Dock Worker.
+- Station Operator.
+- Explorer.
+
+Welche Positionen benötigt werden, hängt von der Schiffsklasse und dem Auftrag ab. Ein kleines Shuttle benötigt weniger Crew als ein großer Frachter, ein Träger oder ein medizinisches Schiff.
+
+## 5.3 Crew-Verwaltung
+
+Ein Crew Management Terminal ermöglicht:
+
+- NPC-Crew anwerben und einstellen.
+- Crew-Mitglieder entlassen.
+- Rollen, Schiffe, Abteilungen und Missionen zuweisen.
+- Haupt- und Nebenqualifikationen verwalten.
+- Fähigkeiten, XP, Verfügbarkeit, Schichten und Lohn anzeigen.
+- Ruhezeiten und Schichtpläne festlegen.
+- Crew-Mitglieder befördern.
+- Teams und Vorlagen für Missionstypen speichern.
+- Fehlende Qualifikationen und Ersatzpersonal erkennen.
+- Arbeitsverlauf, Verträge und Leistung prüfen.
+
+Ein NPC darf nicht gleichzeitig zwei aktive Aufgaben haben. Konsequente Änderungen wie Entlassung oder Versetzung während eines laufenden Einsatzes benötigen eine Bestätigung.
+
+## 5.4 Captain und Commander
+
+- Jedes regulär betriebene Spielerschiff braucht einen NPC-Captain und einen Commander.
+- Der NPC-Captain fliegt das Schiff.
+- Der Commander gibt Befehle, wählt Ziele und koordiniert die Crew.
+- Der Spieler kann selbst Commander sein.
+- Mehrere Spieler können unterschiedliche qualifizierte Rollen auf demselben Schiff übernehmen.
+- Spieler können an sicheren Arbeitsplätzen oder Crew-Terminals zwischen freien, qualifizierten Rollen wechseln.
+
+---
+
+# 6. Fracht, Handel und Wirtschaft
+
+Das Universum besitzt eine dynamische Ingame-Wirtschaft.
+
+Geplante Funktionen:
+
+- Frachtaufträge und Transportcontainer.
+- Lagerhäuser und Frachtterminals.
+- Warenbestände und Warenpreise.
+- Händler und Handelsangebote.
+- Lieferketten und Handelsrouten.
+- Frachter-Konvois.
+- Seltene Waren und besondere Lieferaufträge.
+- Selbstständige NPC-Bestellungen.
+- Lieferungen zwischen Raumhäfen, Raumstation und Mondbasen.
+- Frachtstatus: intakt, verspätet, beschädigt oder verloren.
+- Angebot und Nachfrage beeinflussen Preise und Auftragsbelohnungen.
+- NPCs kaufen, verkaufen und transportieren Waren eigenständig.
+- Spieler können als Frachtarbeiter, Händler, Quartermaster oder Mechaniker arbeiten.
+
+Die Wirtschaft verwendet begrenzte Inventare und regelmäßige Aktualisierungen, damit nicht jedes einzelne Item und jeder entfernte NPC ständig simuliert werden muss.
+
+---
+
+# 7. Passagierverkehr und Tickets
+
+NPC-gesteuerte Passagierschiffe verbinden Raumhäfen, Raumstation und Mondbasen.
+
+- Regelmäßige Fahrpläne und geplante Abfahrten.
+- Sonderfahrten, Charter und Notfalltransporte.
+- Abfahrtstafeln mit Ziel, Schiff, Gate/Hangar und Status.
+- Tickets werden mit Ingame-Credits bezahlt.
+- Sitzplätze und Passagierkapazität werden verwaltet.
+- NPC-Passagiere warten, steigen ein, reisen und steigen aus.
+- Spieler können Tickets kaufen und als Passagiere mitreisen.
+- Spieler können als Passenger Attendant oder Terminalpersonal arbeiten.
+- Verspätungen, Ausfälle, Umleitungen und Erstattungen.
+- Boarding über Gate, Hangar, Schleuse oder Dockingbrücke.
+- Spieler können sich in freigegebenen Passagierbereichen bewegen und Sitzplätze wählen.
+- Außenkamera während der Reise ist verfügbar.
+- NPC-Piloten bleiben für alle Flüge verantwortlich.
+
+Es gibt keine Echtgeldkäufe oder Echtgeld-Paywalls für Reisen.
+
+---
+
+# 8. ATC, Hangar-Anfragen und Docking
+
+Vor einer Landung oder einem Andockvorgang muss eine Hangar- oder Landeplatzanfrage bei ATC gestellt werden.
+
+- Jeder autorisierte Crew-Angehörige kann eine Anfrage stellen – Spieler, Axo oder NPC.
+- ATC prüft Schiffsgröße, Hangartyp, Belegung und Verkehr.
+- ATC weist einen geeigneten Hangar oder Landeplatz zu.
+- Bei Belegung gibt es Warteschlangen, Alternativen oder eine Ablehnung.
+- Nach der Landung bleibt der Platz für das Schiff reserviert.
+- Für den Abflug wird eine Startfreigabe benötigt.
+- Notfälle erhalten Priorität und werden mit der verfügbaren Infrastruktur koordiniert.
+
+ATC ist ein Beruf für Spieler und NPCs. Spieler können im Kontrollturm oder auf der Raumstation Anfragen bearbeiten, Plätze zuweisen, Warteschlangen verwalten und Freigaben erteilen.
+
+---
+
+# 9. Refueling und Treibstoffversorgung
+
+Der Refueler-Beruf steht Spielern und NPCs offen.
+
+- Mobile Refueler-Schiffe liefern Treibstoff.
+- Betankung an Raumhäfen, Raumstationen und geeigneten Einsatzorten.
+- Treibstoffverträge und Lieferaufträge.
+- Treibstoffbestände und Verbrauch werden gespeichert.
+- Refueler-Crew bedient Ausrüstung und überwacht den Transfer.
+- NPC-Refueler können selbstständig Aufträge übernehmen.
+- Spieler können als Refueler arbeiten und Credits sowie Berufserfahrung verdienen.
+
+---
+
+# 10. Zufällige Ereignisse und dynamische Welt
+
+## 10.1 The Sky Armada – Die Himmelsarmada
+
+Eine große Flotte aus tatsächlichen Raumschiffen erscheint im Universum. Sie kann bestehen aus:
+
+- Frachtern und Handelsschiffen.
+- Luxushandelsschiffen.
+- Schlachtschiffen und Raumjägern.
+- Trägerschiffen.
+- Medizinischen und Rettungsschiffen.
+- Forschungsschiffen.
+
+Die Flotte kann Raumstationen besuchen, Hangars oder Landeplätze anfragen, landen oder andocken, Handel treiben, NPCs aussteigen lassen, Missionen anbieten und später wieder abfliegen.
+
+## 10.2 Absturz- und Notfallereignisse
+
+Schiffe können in verschiedenen Gebieten in Not geraten oder abstürzen:
+
+- Auf der Overworld.
+- Auf dem Mond.
+- Im Wasser.
+- In Wäldern und Gebirgen.
+- Im Weltraum oder Orbit.
+
+Mögliche Folgen:
+
+- Persistente Wracks mit gespeichertem Schiffszustand.
+- Beschädigte Rumpfteile und wichtige abgetrennte Komponenten.
+- Verstreute Frachtcontainer.
+- Überlebende NPCs an sicheren Sammelpunkten oder in Rettungskapseln.
+- Notrufe und Rettungsaufträge.
+- Bergung, Reparatur und Abschleppen.
+
+Für Performance werden nur wenige wichtige Teile als echte bewegliche Objekte simuliert. Die meisten Wracks werden nach dem Ereignis zu statischen, interaktiven Orten.
+
+## 10.3 Weitere Ereignisse
+
+- Meteoritenschauer.
+- Stromausfälle auf Raumstationen.
+- Rettungseinsätze.
+- Notlandungen.
+- Begleitschutz für Frachter-Konvois.
+- Weltraumfestivals.
+- Motorausfälle und Systemschäden.
+- Erkundung verlassener Raumschiffe.
+- Notrufe von NPCs.
+- Ausfälle von Hangars oder Raumhafen-Systemen.
+
+**Dimensional Rifts gehören ausdrücklich nicht zum Projekt.**
+
+---
+
+# 11. Rettung, Medizin und Notfallsystem
+
+Spieler und NPCs können Notrufe senden.
+
+Ein Notruf enthält unter anderem:
+
+- Schiffs-ID und Standort.
+- Art und Dringlichkeit des Notfalls.
+- Bekannten Crew- und Passagierstatus.
+- Fracht- und Schadensstatus.
+
+Ein Dispatch-Terminal zeigt aktive Einsätze und ihren Status:
+
+- Eingegangen.
+- Team zugewiesen.
+- Unterwegs.
+- Am Einsatzort.
+- Gerettet / geborgen.
+- Abgeschlossen.
+
+Einsatzmöglichkeiten:
+
+- Rettungsteams reagieren auf Notrufe.
+- Medizinische Schiffe versorgen und transportieren Patienten.
+- Mechaniker untersuchen beschädigte Raumschiffe.
+- Frachtteams bergen Waren.
+- Sicherheitskräfte sichern Einsatzorte.
+- NPC-Teams können selbstständig Rettungsaktionen durchführen.
+- Spieler können als Medic, Rescue Worker, Mechaniker, Security oder Frachtarbeiter teilnehmen.
+- ATC koordiniert Notfalllandungen und geeignete Hangars.
+
+Medizinische Abläufe werden ohne grafische Verletzungsdarstellung umgesetzt und konzentrieren sich auf Versorgung, Transport und Erholung.
+
+---
+
+# 12. Mechaniker, Wartung und Bergung
+
+Mechaniker-Berufe sind für Spieler und NPCs verfügbar.
+
+- Triebwerke, Energie, Schilde, Lebenserhaltung und Docking-Systeme diagnostizieren.
+- Beschädigte Komponenten mit Ersatzteilen reparieren.
+- Schiffe in Hangars oder an geeigneten Orten im Feld reparieren.
+- Notfallreparaturen während einer Reise durchführen.
+- Komponenten aus Wracks bergen.
+- Schiffe abschleppen oder Bergung organisieren.
+- Reparaturverträge mit benötigten Teilen, Arbeitsschritten, Fristen und Belohnungen.
+
+---
+
+# 13. Mond-Erkundung und Rover
+
+- Rover für Spieler und NPC-Expeditionen.
+- Krater untersuchen und Gelände kartieren.
+- Gesteinsproben sammeln.
+- Eisvorkommen finden.
+- Forschungs- und Navigationsbeacons aufstellen.
+- Verlassene Ausrüstung untersuchen.
+- Abgelegene Außenposten mit Lager, Aufladung und Notunterkunft.
+- Rover-Reparaturen und Bergungseinsätze.
+- Erkundungsverträge mit Credits und Explorer-XP.
+
+Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahrten werden vereinfacht simuliert.
+
+---
+
+# 14. Benutzeroberfläche und Terminals
+
+Das Mod soll verschiedene Menüs, Anzeigen und interaktive Terminals besitzen:
+
+- Hologramm-Menüs und zentrale Missionsübersicht.
+- Job- und Auftragsterminals.
+- Fracht- und Handelsterminals.
+- Raumhafen-Kontrollsystem und ATC-Konsole.
+- Schiffsstatusanzeigen und Bordcomputer.
+- Notruf-Funk und Dispatch-Terminal.
+- NPC-Dialoge und Interaktionsmenüs.
+- Frachtinventar und Frachtmanifest.
+- Ruf- und Fraktionsanzeigen.
+- Crew Management Terminal.
+- Flotten- und Schiffsverwaltung.
+- Passagierterminals und Abfahrtstafeln.
+- Forschungs- und Missionsanzeigen.
+- Einstellungen und Performance-Optionen.
+
+---
+
+# 15. Ruf, Fraktionen und galaktische Nachrichten
+
+- Ruf wird bei verschiedenen Organisationen und Diensten getrennt geführt.
+- Erfolgreiche Lieferungen verbessern den Handelsruf.
+- Rettungseinsätze verbessern den Ruf bei Rettungsdiensten.
+- Mechanikeraufträge verbessern den Ruf bei Werkstätten und Werften.
+- Sicherheitsaufträge verbessern den Ruf bei Sicherheitsorganisationen.
+- Ruf kann neue Aufträge, Einrichtungen, Rabatte und Zugangsrechte freischalten.
+- Ein Nachrichten-Terminal berichtet über tatsächlich gespeicherte Ereignisse: Konvois, Rettungen, vermisste oder geborgene Schiffe, neue Hangars, Sky Armada, Meteoritenschauer und Stationsausfälle.
+
+---
+
+# 16. Multiplayer und gemeinsame Welt
+
+Multiplayer ist von Anfang an ein wichtiges Architekturziel.
+
+- Spielerdaten, Credits, Aufträge, Schiffe und Crew werden serverseitig verwaltet.
+- Mehrere Spieler können auf demselben Schiff unterschiedliche Rollen übernehmen.
+- Alle Spieler an Bord sehen denselben Zustand von Türen, Fracht, Crew und Schiffssystemen.
+- Spieler können gemeinsam Missionen und Rettungseinsätze durchführen.
+- Schiffe, Tickets, Hangars, Aufträge und Ereignisse besitzen eindeutige IDs.
+- Serverseitige Prüfungen verhindern doppelte Zuweisungen, Sitzplätze oder Aufträge.
+- Clients erhalten nur die für sie relevanten Aktualisierungen.
+
+---
+
+# 17. Leistung und Optimierung
+
+Die Mod soll auch auf schwächerer Hardware möglichst gut funktionieren.
+
+Geplante Maßnahmen:
+
+- NPCs in der Nähe werden vollständig simuliert.
+- Entfernte NPCs werden vereinfacht berechnet.
+- Andere Dimensionen und entfernte Orte werden im Hintergrund abstrakt simuliert.
+- Begrenzung gleichzeitig aktiver Raumschiffe.
+- Begrenzung der NPC-Anzahl und aktiven Crew-KI.
+- Begrenzung von Partikeln, Projektilen und beweglichen Wrackteilen.
+- Vereinfachte Flugrouten und Zeitintervalle für Statusupdates.
+- Begrenzung gleichzeitig vorhandener Absturzwracks.
+- Keine dauerhafte Pfadfindung für weit entfernte NPCs.
+- Nur besetzte oder nahe Schiff-Innenräume werden vollständig simuliert.
+- Begrenzte aktive Rettungsteams und Ereignisse.
+- Einstellbare Leistungsstufen und Simulationsbudgets.
+- Server-authoritative Zustände und clientseitige Darstellung von Animationen.
+- Messung von Server-Tickzeit und Client-Framerate.
+
+---
+
+# 18. Technischer Aufbau der eigenen Mod
+
+Die eigene Fabric-Mod soll in getrennte, erweiterbare Module gegliedert werden.
+
+| Modul | Aufgabe |
+|---|---|
+| Grundsystem | Zentrale Daten, Registrierung und gemeinsame Systeme |
+| Welt | Raumhäfen, Raumstation, Mond und Außenposten |
+| Raumschiffe | Schiffsklassen, Routen, Flugstatus und Animationen |
+| Schiff-Innenräume | Begehbare Räume, Boarding und Bordinteraktionen |
+| NPCs | Bürger, Berufe, Beziehungen und Tagesabläufe |
+| Axo | KI-Begleiter, Befehle, Inventar und Karriere |
+| Crew | Rollen, Schichtpläne, Einstellung und Verwaltung |
+| Fracht | Container, Lager, Lieferungen und Logistik |
+| Wirtschaft | Händler, Preise, Nachfrage und Handelsrouten |
+| Karriere | Berufe, Erfahrung, Credits, Verträge und Ruf |
+| Passagiere | Fahrpläne, Tickets, Sitzplätze und Boarding |
+| ATC | Hangaranfragen, Verkehrssteuerung und Freigaben |
+| Flotten | Schiffseigentum, Hangars, Aufzüge und Verwaltung |
+| Ereignisse | Zufällige Ereignisse und The Sky Armada |
+| Rettung | Notrufe, Dispatch, Rettungs- und Bergungseinsätze |
+| Medizin | Patientenversorgung und medizinische Transporte |
+| Benutzeroberfläche | Menüs, Terminals, Anzeigen und Dialoge |
+| Multiplayer | Gemeinsamer Serverzustand und Synchronisierung |
+| Optimierung | Simulationsbudgets, LOD und Leistungseinstellungen |
+
+---
+
+# 19. Aktueller Implementierungsstand
+
+Dieser Abschnitt trennt vorhandenen Code von geplanten Features.
+
+## Bereits im Repository vorhanden
+
+- Fabric-Grundgerüst für Minecraft Java 1.21.1.
+- Getrennte Common- und Client-Quellbereiche.
+- Java-21- und Gradle-Build-Konfiguration.
+- GitHub-Actions-Buildworkflow.
+- Persistente Spielerdaten mit Credits und Berufsdaten.
+- Job Terminal GUI als erster Test-Arbeitsplatz.
+- Einfacher wiederholbarer Fracht-Testauftrag.
+- `/credits` zum Anzeigen des Guthabens.
+- Operator-Befehl `/credits add <amount>`.
+- Persistente NPC-Bürgerdaten als Datensätze.
+- Einfache, budgetbegrenzte Hintergrundsimulation für Bürgerdaten.
+- Operator-Testbefehle `/spp npc create <name> <profession>` und `/spp npc list`.
+
+## Noch geplant / nicht implementiert
+
+Die vollständigen sichtbaren NPCs, Axo, autonome NPC-Berufe, Raumhäfen, Raumstation, Mondwelt, Raumschiffe, NPC-Piloten, begehbare Schiffe, Crew-Terminals, Schiffssysteme, Hangaraufzüge, ATC, Refueling, Handel, Tickets, Rettung, Medizin, Abstürze, Ereignisse und die übrigen oben beschriebenen Systeme müssen noch entwickelt werden.
+
+Ein Eintrag in dieser README oder in einem Planungsdokument bedeutet nicht, dass die Funktion bereits im Spiel verfügbar ist.
+
+---
+
+# 20. Build und Entwicklung
+
+Voraussetzungen:
+
+- Minecraft Java 1.21.1.
+- Fabric Loader für 1.21.1.
+- Fabric API.
+- Java 21.
+- Gradle 8.10.2.
+
+Build im Repository-Hauptverzeichnis:
+
+```bash
+gradle build
+```
+
+GitHub Actions baut das Projekt bei entsprechenden Pushes und stellt das erzeugte Mod-JAR als Build-Artefakt bereit.
+
+---
+
+# 21. Aktuelle Tests
+
+## Job Terminal
+
+1. Fabric Loader für Minecraft 1.21.1 und Fabric API installieren.
+2. Das gebaute `schal_space_program-*.jar` in den `mods`-Ordner legen.
+3. Das Job Terminal im Kreativ-Inventar unter Functional Blocks suchen oder folgenden Befehl verwenden:
+
+```mcfunction
+/give @s schal_space_program:job_terminal
+```
+
+4. Terminal öffnen, einen Beruf wählen und den Fracht-Testauftrag annehmen und abschließen.
+5. Mit `/credits` das Guthaben prüfen.
+
+Operator können zum Testen Credits hinzufügen:
+
+```mcfunction
+/credits add <amount>
+```
+
+## NPC-Datentest
+
+Operator können Bürgerdatensätze erstellen und auflisten:
+
+```mcfunction
+/spp npc create Axo pilot
+/spp npc list
+```
+
+Die derzeitige erste Liste unterstützter Testberufe lautet: `cargo`, `mechanic`, `medic`, `security`, `pilot`, `explorer`.
+
+Die Hintergrundsimulation verarbeitet höchstens acht Bürgerdatensätze pro 100 Server-Ticks. Sie scannt keine Chunks, sucht nicht nach Entities und führt keine Pfadfindung aus. Bürgerdatensätze werden in der Overworld PersistentState gespeichert und sind auf dem Server für alle Spieler gemeinsam.
+
+---
+
+**SCHAL SPACE PROGRAM – eine lebendige Minecraft-Weltraumwelt, in der nicht nur der Spieler unterwegs ist, sondern das ganze Universum.**
