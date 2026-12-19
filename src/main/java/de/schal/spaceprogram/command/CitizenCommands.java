@@ -124,8 +124,9 @@ public final class CitizenCommands {
         source.sendFeedback(() -> Text.literal("Gespeicherte Bürger: " + citizens.size()), false);
         citizens.stream().limit(20).forEach(citizen ->
                 source.sendFeedback(() -> Text.literal(
-                        citizen.name() + " | " + citizen.profession() + " | Level " +
-                                citizen.level() + " | " + citizen.activity()
+                        citizen.name() + " | " + citizen.profession() + " | " +
+                                citizen.personality() + " | Level " + citizen.level() +
+                                " | " + citizen.activity()
                 ), false)
         );
         return citizens.size();
