@@ -140,6 +140,14 @@ Im Universum gibt es sechs große Fraktionen, die eigene NPC-Mitglieder, Interes
 
 Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter ausgearbeitet. Fraktionen können miteinander konkurrieren, Bündnisse eingehen, kooperieren oder in besonderen dynamischen Kriegsereignissen gegeneinander kämpfen.
 
+
+### Fraktionslogos
+
+- **SOLAR FRONT:** Das Logo zeigt eine Sonne als zentrales Symbol.
+- **THE OUTER RING:** Das Logo zeigt einen Planeten mit deutlich sichtbaren Ringen – angelehnt an einen Saturn.
+
+Weitere Fraktionslogos werden festgelegt, sobald ihre Designs entschieden sind.
+
 Fraktionen können außerdem gelegentlich eigenständig Bündnisse und Partnerschaften schließen:
 
 - Bündnisse können zeitlich begrenzt oder langfristig sein und durch gemeinsame Interessen, Bedrohungen oder diplomatische Ereignisse entstehen.
