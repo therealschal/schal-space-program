@@ -23,6 +23,7 @@ public final class CitizenState extends PersistentState {
             new Type<>(CitizenState::new, CitizenState::fromNbt, DataFixTypes.LEVEL);
 
     private final Map<UUID, CitizenRecord> citizens = new HashMap<>();
+    private final List<UUID> citizenOrder = new ArrayList<>();
     private int simulationCursor;
 
     public static CitizenState get(MinecraftServer server) {
@@ -46,6 +47,7 @@ public final class CitizenState extends PersistentState {
                         Math.max(0L, data.getLong("last_simulated_tick"))
                 );
                 state.citizens.put(id, citizen);
+                state.citizenOrder.add(id);
             } catch (IllegalArgumentException ignored) {
                 // Ignore malformed citizen IDs so one bad record cannot block world loading.
             }
@@ -75,6 +77,7 @@ public final class CitizenState extends PersistentState {
     public UUID createCitizen(String name, String profession) {
         UUID id = UUID.randomUUID();
         citizens.put(id, new CitizenRecord(id, name, profession, 1, 0, "working", 0));
+        citizenOrder.add(id);
         markDirty();
         return id;
     }
@@ -89,11 +92,11 @@ public final class CitizenState extends PersistentState {
     public int simulateBatch(long worldTick, int budget) {
         if (citizens.isEmpty() || budget <= 0) return 0;
 
-        List<CitizenRecord> records = new ArrayList<>(citizens.values());
-        int processed = Math.min(budget, records.size());
+        int processed = Math.min(budget, citizenOrder.size());
         for (int i = 0; i < processed; i++) {
-            int index = Math.floorMod(simulationCursor++, records.size());
-            CitizenRecord old = records.get(index);
+            int index = Math.floorMod(simulationCursor++, citizenOrder.size());
+            CitizenRecord old = citizens.get(citizenOrder.get(index));
+            if (old == null) continue;
             if (worldTick - old.lastSimulatedTick() < 100) continue;
 
             String activity = Math.floorMod(worldTick, 24_000L) < 18_000L ? "working" : "resting";
@@ -103,7 +106,7 @@ public final class CitizenState extends PersistentState {
             ));
             markDirty();
         }
-        simulationCursor = Math.floorMod(simulationCursor, Math.max(1, records.size()));
+        simulationCursor = Math.floorMod(simulationCursor, Math.max(1, citizenOrder.size()));
         return processed;
     }
 
