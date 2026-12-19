@@ -15,7 +15,7 @@ import java.util.UUID;
 
 /**
  * Persistent, lightweight records for the simulated citizens.
- * These records are data only; visible NPC entities are added in a later module.
+ * These records persist citizen identity, profession, personality and logical activity.
  */
 public final class CitizenState extends PersistentState {
     private static final String STATE_ID = "schal_space_program_citizens";
@@ -93,7 +93,7 @@ public final class CitizenState extends PersistentState {
     /**
      * Processes only a small, rotating batch. No chunk scans, entity searches or pathfinding occur here.
      */
-    public int simulateBatch(long worldTick, int budget) {
+    public int simulateBatch(long worldTick, long timeOfDay, int budget) {
         if (citizens.isEmpty() || budget <= 0) return 0;
 
         int processed = Math.min(budget, citizenOrder.size());
@@ -103,7 +103,7 @@ public final class CitizenState extends PersistentState {
             if (old == null) continue;
             if (worldTick - old.lastSimulatedTick() < 100) continue;
 
-            String activity = CitizenSchedule.activity(old.profession(), worldTick);
+            String activity = CitizenSchedule.activity(old.profession(), timeOfDay);
             citizens.put(old.id(), new CitizenRecord(
                     old.id(), old.name(), old.profession(), old.level(),
                     old.experience(), activity, worldTick, old.personality()
