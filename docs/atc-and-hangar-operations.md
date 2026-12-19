@@ -38,9 +38,9 @@ Das System prüft, ob das Crewmitglied zur Schiffscrew gehört und die Kommunika
 
 ATC soll klare Funkmeldungen und Statusanzeigen liefern. Notfall- und Rettungsschiffe können Priorität erhalten.
 
-## 2. ATC als Spielerberuf
+## 2. ATC als Beruf für Spieler und NPCs
 
-Der Spieler kann selbst als **Air Traffic Controller (ATC)** arbeiten.
+**ATC (Air Traffic Controller / Flugverkehrskontrolle) ist ein regulärer Beruf, den sowohl Spieler als auch NPCs ausüben können.**
 
 ### Aufgaben
 
@@ -53,13 +53,21 @@ Der Spieler kann selbst als **Air Traffic Controller (ATC)** arbeiten.
 - Notfalllandungen und Rettungsschiffe priorisieren.
 - Mit NPC-Piloten und Crewmitgliedern kommunizieren.
 
-### Fortschritt und Belohnungen
+### Spielerfortschritt
 
 - ATC-Aufträge und Schichtziele geben Berufserfahrung.
 - Fehlerfreie und effiziente Abfertigung verbessert die Bewertung.
 - Höhere Ränge schalten größere Spaceports, komplexere Verkehrsbereiche und anspruchsvollere Schichten frei.
 - Credits werden für erledigte Aufgaben und Schichtziele vergeben.
 - Bei hohem Verkehrsaufkommen kann der Spieler Unterstützung durch NPC-Controller anfordern.
+
+### NPC-Controller
+
+- NPCs können den Beruf ATC selbstständig übernehmen.
+- Sie bewerben sich auf freie Schichten oder werden von der Stationsverwaltung eingeteilt.
+- Sie bearbeiten Anfragen nach denselben Regeln wie Spieler.
+- Sie sammeln Berufserfahrung und können höhere Ränge erreichen.
+- Wenn der Spieler eine ATC-Schicht übernimmt, wird die NPC-Schichtübergabe koordiniert; es gibt keine doppelte Kontrolle derselben Station.
 
 ### Arbeitsplätze
 
@@ -89,4 +97,4 @@ Wenn der Spieler nicht selbst ATC arbeitet, übernehmen NPC-Controller den norma
 
 ## 5. Status
 
-**Geplant, noch nicht implementiert:** Hangar-Anfragen, ATC-Funkdialoge, Hangarreservierungen, Startfreigaben, NPC-Flugverkehrskontrolle und der Spielerberuf ATC.
+**Geplant, noch nicht implementiert:** Hangar-Anfragen, ATC-Funkdialoge, Hangarreservierungen, Startfreigaben, NPC-Flugverkehrskontrolle sowie der ATC-Beruf für Spieler und NPCs.
