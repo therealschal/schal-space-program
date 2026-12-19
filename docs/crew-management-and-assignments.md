@@ -53,6 +53,34 @@ The system must never assign one NPC to two active jobs at the same time. A crew
 
 **Players cannot take the pilot position or fly ships.** A qualified NPC pilot must be assigned for a ship to depart, except for explicitly scripted emergency movement controlled by the game.
 
+## 3.1 Captain and Commander — command hierarchy
+
+Every player-owned ship intended for normal operation must have both a Captain and a Commander assigned.
+
+### Captain
+- The Captain is the ship's pilot and physically flies the spacecraft.
+- The Captain must be an NPC with the Ship Pilot qualification.
+- The Captain follows the approved route and executes flight orders, takeoff, approach, landing and docking procedures.
+- The Captain coordinates directly with ATC and follows assigned clearances.
+- The Captain can report problems, request route changes and explain when an order cannot safely be carried out.
+
+### Commander
+- The Commander is the person in charge of giving orders to the ship and directing its operation.
+- The Commander issues orders to the Captain, such as destination, route, mission priorities, formation, speed profile and whether to hold, continue or return, where the ship and mission allow it.
+- The Commander coordinates the ship's departments and makes sure the crew carries out its assigned tasks.
+- The Commander does not personally fly the ship; the Captain remains at the controls.
+- The Commander can be an NPC hired by the player. A future player command role may allow the player to act as Commander without taking over the pilot controls.
+
+### Required assignment and order flow
+1. The owner hires or assigns a qualified NPC Captain.
+2. The owner hires or assigns a Commander.
+3. The Commander receives the ship's mission and issues operational orders.
+4. The Captain reviews the order, checks route and ship readiness, and carries it out when safe and permitted.
+5. The rest of the crew performs its assigned roles.
+6. ATC clearances, safety checks and emergency procedures always take priority over conflicting orders.
+
+A ship without a Captain cannot depart on a normal flight. A ship without a Commander cannot begin a player-directed mission or normal fleet operation. The fleet terminal must show which role is missing and prevent dispatch until the required positions are filled. Special NPC-operated public transport or ambient traffic may use a simplified command setup defined by the service system.
+
 ## 4. Shifts and duty planning
 
 Ship operators can choose from simple presets:
