@@ -107,6 +107,35 @@ Eine eigene Mondwelt mit:
 Mondbasen sollen Handel, Forschung, Reparaturen, Versorgung und Expeditionen unterstützen.
 
 
+### Mondhöhlen, Mond-Erze und Weltraum-Schmiedeamboss
+
+Die Mondwelt erhält ein eigenes Höhlen- und Bergbausystem. Unter der Oberfläche entstehen natürlich generierte Höhlen, tiefe Kraterkammern, Kristallbereiche und verlassene Bergbaustollen. Erzadern werden abhängig von Tiefe, Region und Seltenheit verteilt. Die Generierung erfolgt deterministisch aus Welt- und Chunkdaten und darf keine vollständigen Welt-Scans oder dauerhaften Hintergrundschleifen benötigen.
+
+**Geplante Mond-Erze:**
+
+- **Lunarium:** häufigeres blaues Mondmetall für grundlegende Mondwerkzeuge und Rüstungsteile.
+- **Astralith:** ungewöhnlicher Kristallrohstoff für fortgeschrittene Ausrüstung.
+- **Solarium:** seltenes goldfarbenes Metall für hochwertige Werkzeuge und Rüstung.
+- **Voidsteel:** extrem seltenes Material für besonders hochwertige Ausrüstung.
+
+Die Namen und Eigenschaften sind die festgelegten Startmaterialien; genaue Werte, Abbauwerkzeuge und Rezepte werden beim Balancing ausgearbeitet.
+
+**Verarbeitung am Weltraum-Schmiedeamboss:**
+
+- Mond-Erze werden zunächst zu geeigneten Rohmaterialien beziehungsweise Barren verarbeitet.
+- Ausschließlich der spezielle **Weltraum-Schmiedeamboss** kann Mondmetalle zu Mondwerkzeugen und Mondrüstungen verarbeiten.
+- Normale Werkbänke und normale Ambosse können diese Spezialrezepte nicht herstellen.
+- Das Amboss-Menü zeigt benötigte Materialien, Rezept und Ergebnis an.
+- Ausrüstung kann aus einem oder mehreren Mondmaterialien bestehen; seltene Materialien ermöglichen höherwertige Rezepte.
+- Die Ausrüstung erhält eigene futuristische Designs. Werte und Spezialeffekte werden separat balanciert.
+
+**Handel und Verkauf:**
+
+- Roherze, verarbeitete Barren und fertige Ausrüstung können an NPC-Händler, Bergbauunternehmen, Fraktionen und Handelsstationen verkauft werden.
+- Preise richten sich nach Seltenheit, lokalem Bestand, Angebot und Nachfrage sowie passenden Handelsverträgen.
+- Fraktionen können eigene Minen betreiben und Mondrohstoffe für Produktion, Versorgung und Kriegswirtschaft benötigen.
+- Bergbauanlagen können in dynamischen Fraktionskonflikten umkämpft werden; Besitzwechsel und Versorgung wirken sich auf die lokale Wirtschaft aus.
+
 ### Kleinere Städte und Siedlungen – zufällig generierte Namen
 
 Neben ZENITHPOLIS und LUNARIA gibt es kleinere Städte, Siedlungen und Außenposten. Ihre Namen werden bei der Weltgenerierung zufällig aus passenden Namensbausteinen zusammengesetzt. Die folgenden Namen sind Beispiele für mögliche Generierungen und keine fest platzierten Hauptstädte:
