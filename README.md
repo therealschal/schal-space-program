@@ -120,6 +120,20 @@ Fraktionen können außerdem gelegentlich eigenständig Bündnisse und Partnersc
 - Kriege können durch Waffenstillstände und Friedensverhandlungen enden.
 - Fraktionsruf und die Beziehungen zwischen Organisationen reagieren auf tatsächliche Ereignisse und Entscheidungen.
 
+### Ressourcenerschöpfung und Versorgung im Krieg
+
+Kriege beeinflussen auch die Wirtschaft und die verfügbaren Vorräte der beteiligten Fraktionen. Eine Fraktion kann ihre Gegner im Verlauf eines Konflikts wirtschaftlich schwächen und ihnen Ressourcen entziehen.
+
+- Fraktionen besitzen begrenzte Vorräte an Rohstoffen, Treibstoff, Ersatzteilen, Baumaterialien und Versorgungsgütern.
+- Kriegsereignisse können Bestände und Nachschub beeinflussen. Umkämpfte Minen, Lager, Raumhäfen und Versorgungskonvois wirken sich auf die Ressourcenlage aus.
+- Erfolgreiche Einsätze können dazu führen, dass eine Fraktion gegnerische Vorräte erbeutet oder gegnerische Lieferungen für eine begrenzte Zeit unterbindet.
+- Ressourcen können durch Kriegsverluste, hohen Verbrauch und unterbrochenen Nachschub knapp werden.
+- Ressourcenknappheit kann die Wirtschaft, Reparaturzeiten, Neubau, Fahrzeug- und Schiffsverfügbarkeit sowie die Einsatzbereitschaft einer Fraktion beeinträchtigen.
+- Fraktionen können versuchen, ihre Versorgung durch alternative Handelsrouten, neue Lieferverträge, eigene Produktion oder Unterstützung von Verbündeten wiederherzustellen.
+- Verbündete können Ressourcen und Versorgungsgüter teilen, um eine geschwächte Fraktion zu unterstützen.
+- Nach einem Krieg können Fraktionen Vorräte auffüllen, beschädigte Infrastruktur wiederherstellen und ihre Wirtschaft erholen.
+- Die Ressourcenbestände und Auswirkungen werden als abstraktes Spielwirtschaftssystem simuliert; es gibt keine unbegrenzten Vorräte oder sofortige, unbegrenzte Ressourcenverluste.
+
 ### Einsatzgebiete und Fahrzeugklassen
 
 Fahrzeuge werden passend zu ihrem Einsatzgebiet eingesetzt. Normale Flugzeuge sind für die Overworld vorgesehen und werden nicht als Flugzeuge im Weltraum oder auf dem Mond verwendet.
