@@ -2,18 +2,32 @@
 
 Minecraft Java 1.21.1 Fabric mod project.
 
-This repository contains the first playable foundation: server-persistent player credits and jobs, plus the Job Terminal GUI.
+## Current foundation
+
+- Server-persistent player credits and professions.
+- Job Terminal GUI with a first repeatable test cargo contract.
+- Persistent citizen records with a low-frequency, budget-limited background schedule simulation.
+- Split common/client source sets and Java 21 build.
+
+The citizen records are currently data-only. Visible NPC entities, navigation, dialogue and crew behavior are planned for the next implementation steps.
 
 ## Build
 
-Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. The GitHub Actions workflow builds the mod on every push and uploads the installable JAR as an artifact.
+Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
 
 ## First test
 
 1. Install Fabric Loader for Minecraft 1.21.1 and Fabric API.
 2. Put the built `schal_space_program-*.jar` into the `mods` folder.
-3. In a world, get the Job Terminal from the Functional Blocks creative tab, or use `/give @s schal_space_program:job_terminal`.
-4. Right-click it, select a job, accept and complete the cargo order.
+3. Get the Job Terminal from the Functional Blocks creative tab, or use `/give @s schal_space_program:job_terminal`.
+4. Right-click it, select a job, accept and complete the cargo test contract.
 5. Use `/credits` to view your balance. Operators can use `/credits add <amount>`.
 
-The background economy is deliberately data-driven: no ticking simulation is used for unloaded chunks.
+## NPC data test (operator)
+
+- `/spp npc create Axo pilot`
+- `/spp npc list`
+
+Supported first-pass citizen professions: `cargo`, `mechanic`, `medic`, `security`, `pilot`, `explorer`.
+
+The background simulation processes at most eight citizen records every 100 server ticks. It does not scan chunks, search for entities or run pathfinding. Citizen records are saved in the Overworld PersistentState and are shared by all players on the server.
