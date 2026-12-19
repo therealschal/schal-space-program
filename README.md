@@ -145,6 +145,7 @@ Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter
 
 - **SOLAR FRONT:** Das Logo zeigt eine Sonne als zentrales Symbol.
 - **NOVA LEGION:** Das Logo zeigt eine Supernova als zentrales Symbol.
+- **STARWARDEN:** Das Logo zeigt einen silbernen Stern innerhalb eines Schildes. Der Stern steht für Weltraum und Orientierung, der Schild für Schutz und Verteidigung. Cyanfarbene Akzente können den futuristischen Look ergänzen.
 - **THE OUTER RING:** Das Logo zeigt einen Planeten mit deutlich sichtbaren Ringen – angelehnt an einen Saturn.
 
 Weitere Fraktionslogos werden festgelegt, sobald ihre Designs entschieden sind.
