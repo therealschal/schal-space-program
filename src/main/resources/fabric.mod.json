@@ -7,6 +7,7 @@
   "authors": ["therealschal"],
   "license": "All-Rights-Reserved",
   "environment": "*",
+  "accessWidener": "schal_space_program.accesswidener",
   "entrypoints": {
     "main": ["de.schal.spaceprogram.SchalSpaceProgram"],
     "client": ["de.schal.spaceprogram.client.SchalSpaceProgramClient"]
