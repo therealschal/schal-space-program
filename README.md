@@ -25,7 +25,11 @@ The world and transport network are documented in [`docs/moon-and-spaceport-worl
 
 ## ATC and hangar operations
 
-The planned ATC profession and hangar-request workflow are documented in [`docs/atc-and-hangar-operations.md`](docs/atc-and-hangar-operations.md). Any authorized crew member can request a hangar for their ship; NPC or player ATC assigns pads, handles queues, and issues landing and departure clearances. This is planned, not implemented yet.
+The planned ATC profession and hangar-request workflow are documented in [`docs/atc-and-hangar-operations.md`](docs/atc-and-hangar-operations.md). **ATC is a profession for both players and NPCs.** Any authorized crew member can request a hangar; player or NPC controllers assign pads, handle queues, and issue landing and departure clearances. This is planned, not implemented yet.
+
+## Refueler profession and ships
+
+The refueler system is documented in [`docs/refueler-job-and-ships.md`](docs/refueler-job-and-ships.md). **Refueler is a profession for both players and NPCs**, with refueler ship classes, mobile fuel delivery, contracts, credits and profession XP. Ships are flown by NPC pilots; the player can work as part of the refueling crew. This is planned, not implemented yet.
 
 ## Crew life and ship systems
 
