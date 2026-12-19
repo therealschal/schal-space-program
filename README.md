@@ -15,6 +15,10 @@ The citizen records are currently data-only. Visible NPC entities, navigation, d
 
 The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
 
+## Axo career and passenger exterior camera
+
+The planned Axo career system and passenger third-person exterior camera are documented in [`docs/axo-career-and-passenger-camera.md`](docs/axo-career-and-passenger-camera.md). Axo will be able to receive a job from the player or find one himself, earn credits from completed work, and use either a shared or personal account. Passengers will be able to switch from the ship's interior view to a rotating, zoomable exterior view while seated. These features are planned and not implemented yet.
+
 ## Build
 
 Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
