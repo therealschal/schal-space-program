@@ -499,14 +499,31 @@ NPCs sollen richtige Bewohner und wirtschaftliche Akteure sein, keine bloßen De
 
 Jeder NPC kann besitzen:
 
-- Eindeutige ID, Namen und Persönlichkeit.
+- Eindeutige ID, Namen und eine individuell gespeicherte Persönlichkeit.
 - Beruf, Fähigkeiten und Erfahrungsstufen.
-- Tagesabläufe, Schichten und Ruhezeiten.
+- Tagesabläufe, Schichten, Pausen und Ruhezeiten.
 - Freundschaften, Beziehungen und Rivalitäten.
 - Inventar und Ausrüstung.
 - Eigene Aufträge und Handelsbeziehungen.
 - Zugewiesene Schiffe, Fahrzeuge und Crew-Teams.
 - Wohnort, Arbeitsplatz und Reiseziele.
+
+### Persönlichkeit und Tagesabläufe
+
+NPC-Persönlichkeiten sollen sich aus mehreren individuellen Charakterzügen zusammensetzen. Das aktuelle Grundmodell kennt unter anderem:
+
+- Friendly – freundlich und kontaktfreudig.
+- Curious – neugierig und erkundungsfreudig.
+- Quiet – ruhig und zurückhaltend.
+- Ambitious – ehrgeizig und zielorientiert.
+- Cheerful – fröhlich und optimistisch.
+- Serious – ernst und sachlich.
+- Helpful – hilfsbereit.
+- Adventurous – abenteuerlustig.
+
+Die Tagesplanung richtet sich nach Beruf und Zeit. Bürger können Arbeitsphasen, Pausen, Freizeit und Ruhezeiten haben. Bestimmte Tätigkeiten – etwa Sicherheits- oder Schichtdienste – können auch nachts stattfinden. Die Simulation soll nur einen begrenzten Teil der Bürger pro Durchlauf verarbeiten, damit große NPC-Bevölkerungen nicht jeden Server-Tick belasten.
+
+**Wichtig zum Entwicklungsstand:** Persönlichkeitsdaten und eine erste berufabhängige Aktivitätsplanung sind bereits als Daten- und Simulationsgrundlage vorhanden. Sichtbare NPCs laufen dadurch noch nicht automatisch zu Arbeitsplätzen oder Wohnungen. Dafür fehlen noch die Weltinteraktionen, Wegeplanung und vollständige Verknüpfung mit Gebäuden.
 
 NPCs sollen selbstständig:
 
@@ -1001,8 +1018,11 @@ Dieser Abschnitt trennt vorhandenen Code von geplanten Features.
 - `/credits` zum Anzeigen des Guthabens.
 - Operator-Befehl `/credits add <amount>`.
 - Persistente NPC-Bürgerdaten als Datensätze.
-- Einfache, budgetbegrenzte Hintergrundsimulation für Bürgerdaten.
-- Operator-Testbefehle `/spp npc create <name> <profession>` und `/spp npc list`.
+- Individuell gespeicherte NPC-Persönlichkeitsdaten und erste berufabhängige Aktivitäts-/Tagesplanung.
+- Budgetbegrenzte Hintergrundsimulation, die höchstens acht Bürgerdatensätze pro Simulationsdurchlauf verarbeitet.
+- NPC-Testbefehle zum Erstellen und Auflisten von Bürgerdatensätzen.
+- Erster sichtbarer NPC-Prototyp auf Basis einer Minecraft-Villager-Entity mit eigenem Namen und Kennzeichnung.
+- Spawn-Befehl `/spp npc spawn "<name>" <profession>` für sichtbare Test-NPCs.
 
 ## Noch geplant / nicht implementiert
 
@@ -1058,13 +1078,23 @@ Operator können zum Testen Credits hinzufügen:
 Operator können Bürgerdatensätze erstellen und auflisten:
 
 ```mcfunction
-/spp npc create Axo pilot
+/spp npc create "Mara" cargo
 /spp npc list
 ```
 
-Die derzeitige erste Liste unterstützter Testberufe lautet: `cargo`, `mechanic`, `medic`, `security`, `pilot`, `explorer`.
+Für einen sichtbaren NPC-Prototypen kann ein Villager mit eigenem Namen gespawnt werden:
 
-Die Hintergrundsimulation verarbeitet höchstens acht Bürgerdatensätze pro 100 Server-Ticks. Sie scannt keine Chunks, sucht nicht nach Entities und führt keine Pfadfindung aus. Bürgerdatensätze werden in der Overworld PersistentState gespeichert und sind auf dem Server für alle Spieler gemeinsam.
+```mcfunction
+/spp npc spawn "Mara" cargo
+/spp npc spawn "Alex" mechanic
+/spp npc spawn "Nova" medic
+```
+
+Der Spawn-Befehl unterstützt die im NPC-System registrierten Berufskennungen, darunter `commander`, `first_officer`, `navigator`, `communications`, `engineer`, `mechanic`, `systems_operator`, `refueler`, `turret_operator`, `security`, `tactical`, `cargo`, `quartermaster`, `passenger_attendant`, `trader`, `medic`, `rescue_worker`, `search_operator`, `atc`, `dock_worker`, `station_operator`, `explorer` und `pilot`.
+
+Der sichtbare Villager ist momentan ein erster Platzhalter-Prototyp: Er besitzt Name und Berufskennzeichnung, führt aber noch keine vollständigen beruflichen Aufgaben oder individuellen NPC-Animationen aus.
+
+Die Hintergrundsimulation verarbeitet höchstens acht Bürgerdatensätze pro 100 Server-Ticks. Sie scannt keine Chunks, sucht nicht nach Entities und führt keine Pfadfindung aus. Bürgerdatensätze werden in der Overworld PersistentState gespeichert und sind auf dem Server für alle Spieler gemeinsam. Persönlichkeits- und Aktivitätsdaten gehören zur persistenten NPC-Grundlage.
 
 ---
 
