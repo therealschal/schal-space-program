@@ -100,6 +100,33 @@ Eine eigene Mondwelt mit:
 
 Mondbasen sollen Handel, Forschung, Reparaturen, Versorgung und Expeditionen unterstützen.
 
+
+### Kleinere Städte und Siedlungen – zufällig generierte Namen
+
+Neben ZENITHPOLIS und LUNARIA gibt es kleinere Städte, Siedlungen und Außenposten. Ihre Namen werden bei der Weltgenerierung zufällig aus passenden Namensbausteinen zusammengesetzt. Die folgenden Namen sind Beispiele für mögliche Generierungen und keine fest platzierten Hauptstädte:
+
+**Overworld – mögliche Städtenamen:**
+- Aetherfall
+- Novacrest
+- Solhaven
+- Meridian
+- Westbridge
+- Brightmoor
+- Starford
+- New Avalon
+
+**Mond – mögliche Städtenamen:**
+- Crater's Edge
+- Selene Point
+- Icehaven
+- Vespera
+- Silvercrater
+- Moonridge
+- Frostlight
+- Cinder Bay
+
+Kleinere Orte können je nach Welt und Generierung unterschiedlich heißen und in Größe, Bevölkerung und Ausstattung variieren. Einige entstehen als Wohnsiedlungen, Bergbauorte, Forschungsstandorte, Handelsplätze oder Versorgungsstützpunkte. Die Namenslisten dienen als Beispiele und können durch weitere zufällig kombinierte Namen erweitert werden.
+
 ## 1.3.1 Fraktionen, Kriege und Einsatzgebiete
 
 Im Universum gibt es sechs große Fraktionen, die eigene NPC-Mitglieder, Interessen, Rufwerte, Fahrzeuge, Schiffe und Beziehungen zueinander besitzen:
