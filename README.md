@@ -101,6 +101,13 @@ Im Universum gibt es sechs große Fraktionen, die eigene NPC-Mitglieder, Interes
 
 Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter ausgearbeitet. Fraktionen können miteinander konkurrieren, Bündnisse eingehen, kooperieren oder in besonderen dynamischen Kriegsereignissen gegeneinander kämpfen.
 
+Fraktionen können außerdem gelegentlich eigenständig Bündnisse und Partnerschaften schließen:
+
+- Bündnisse können zeitlich begrenzt oder langfristig sein und durch gemeinsame Interessen, Bedrohungen oder diplomatische Ereignisse entstehen.
+- Verbündete Fraktionen können sich in Kriegen gegenseitig unterstützen, gemeinsame Konvois und Patrouillen organisieren, Ressourcen und Versorgung teilen oder gemeinsam strategische Einrichtungen schützen.
+- Bündnisse müssen nicht dauerhaft bestehen. Veränderte Interessen, Vertragsenden oder diplomatische Ereignisse können eine Allianz verändern oder auflösen.
+- Beziehungen werden für jedes Fraktionspaar getrennt verwaltet: Eine Fraktion kann mit einer anderen verbündet sein und gleichzeitig mit einer dritten konkurrieren oder im Konflikt stehen.
+
 ### Dynamische Fraktionskriege
 
 - Kriege können als besondere Welt-Events beginnen und auch ohne direkte Beteiligung des Spielers stattfinden.
