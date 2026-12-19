@@ -108,6 +108,66 @@ The player can:
 
 The player never directly controls an NPC pilot or takes over ship flight controls.
 
+## 5.1 Crew management terminal
+
+A dedicated Crew Management Terminal gives the owner or authorized Commander a complete overview of the crew.
+
+The terminal supports:
+- Hire NPC crew from employment offices and available candidate lists.
+- Dismiss crew with confirmation and a clear notice about active assignments.
+- Assign or transfer crew members to a ship, department, station or mission.
+- Set each crew member's primary role and any qualified secondary role.
+- View profession, qualifications, skill levels, experience, availability, current shift, wage and assignment.
+- Set shift patterns, rest periods and wage agreements.
+- Promote crew members when they meet skill and experience requirements.
+- Build teams and save crew groups for specific mission types.
+- Replace unavailable crew and identify missing qualifications.
+- Review employment history, completed contracts and performance.
+- Filter by profession, qualification, ship, availability and experience.
+
+The terminal must show a clear confirmation before consequential actions such as dismissal, reassignment during an active operation or changing wages. It must not silently remove a crew member from a ship that is in flight.
+
+## 5.2 Ship and player role catalogue
+
+Roles are available to NPCs and players unless explicitly marked NPC-only. A player can take an available qualified crew station aboard a ship, including while another player is Commander. The player can change to another available role at a safe workstation or crew terminal, subject to qualification, staffing and station occupancy.
+
+### Command and navigation
+- **Commander:** Gives operational orders, chooses mission priorities and coordinates departments. Can be an NPC or the player.
+- **Captain / Ship Pilot:** Flies the ship and handles takeoff, approach, landing and docking. NPC-only; players never pilot.
+- **First Officer:** Supports the Commander, relays orders and coordinates routine operations.
+- **Navigator:** Plans and monitors routes and destinations.
+- **Communications Officer:** Handles ship-to-ship, station and ATC communications.
+
+### Engineering and maintenance
+- **Engineer:** Monitors power, propulsion and essential ship systems.
+- **Mechanic:** Diagnoses faults and repairs components.
+- **Systems Operator:** Operates ship systems and monitoring consoles.
+- **Refueler:** Handles fuel transfer and refueling equipment.
+
+### Security and tactical operations
+- **Turret Operator:** Occupies and operates an assigned defensive turret station. Available to players and NPCs.
+- **Security Officer:** Protects the ship, crew and passengers and responds to incidents.
+- **Tactical Officer:** Monitors threats and coordinates defensive readiness. This is a coordination role, not a requirement for every ship.
+
+### Cargo, passengers and trade
+- **Cargo Operator:** Loads, unloads, tracks and secures freight.
+- **Quartermaster:** Manages onboard supplies and equipment.
+- **Passenger Attendant:** Assists passengers, boarding and onboard services.
+- **Trader:** Handles commercial offers and trade transactions.
+
+### Medical and emergency response
+- **Medic:** Provides medical support and manages the medical bay.
+- **Rescue Worker:** Responds to distress calls and assists people during rescue operations.
+- **Search Operator:** Monitors search areas, beacons and missing-ship reports.
+
+### Spaceport and station operations
+- **ATC Controller:** Assigns landing pads and hangars, manages traffic and issues clearances.
+- **Dock Worker:** Handles docking equipment, access bridges and ground services.
+- **Station Operator:** Monitors station facilities and operational systems.
+- **Explorer:** Conducts surveys and exploration assignments.
+
+Ships define which positions they actually need. A small shuttle does not need every department, while a large passenger ship, carrier or rescue vessel can support a much larger crew. The role list is extensible so future professions can be added without redesigning the roster.
+
 ## 6. Readiness checks before departure
 
 Before a scheduled service or contract begins, the ship checks:
@@ -181,4 +241,4 @@ Crew management connects to:
 
 ## Status
 
-**Planned, not implemented:** recruitment, rosters, ship assignments, shift planning, readiness checks, wages and crew progression. The existing citizen foundation currently stores data records and does not yet spawn visible crew NPCs.
+**Planned, not implemented:** recruitment, the Crew Management Terminal, rosters, role catalogue, player crew stations, ship assignments, shift planning, readiness checks, wages, promotions, team presets and crew progression. The existing citizen foundation currently stores data records and does not yet spawn visible crew NPCs.
