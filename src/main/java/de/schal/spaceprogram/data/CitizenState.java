@@ -69,6 +69,10 @@ public final class CitizenState extends PersistentState {
             data.putString("activity", citizen.activity());
             data.putLong("last_simulated_tick", citizen.lastSimulatedTick());
             data.putString("personality", citizen.personality());
+            data.putInt("sociability", citizen.sociability());
+            data.putInt("curiosity", citizen.curiosity());
+            data.putInt("ambition", citizen.ambition());
+            data.putInt("helpfulness", citizen.helpfulness());
             stored.put(id.toString(), data);
         });
         nbt.put("citizens", stored);
@@ -79,7 +83,9 @@ public final class CitizenState extends PersistentState {
     public UUID createCitizen(String name, String profession) {
         UUID id = UUID.randomUUID();
         citizens.put(id, new CitizenRecord(
-                id, name, profession, 1, 0, "working", 0, CitizenSchedule.personality(id)
+                id, name, profession, 1, 0, "working", 0, CitizenSchedule.personality(id),
+                CitizenSchedule.sociability(id), CitizenSchedule.curiosity(id),
+                CitizenSchedule.ambition(id), CitizenSchedule.helpfulness(id)
         ));
         citizenOrder.add(id);
         markDirty();
@@ -103,10 +109,14 @@ public final class CitizenState extends PersistentState {
             if (old == null) continue;
             if (worldTick - old.lastSimulatedTick() < 100) continue;
 
-            String activity = CitizenSchedule.activity(old.profession(), timeOfDay);
+            String activity = CitizenSchedule.activity(
+                    old.profession(), timeOfDay, old.sociability(), old.curiosity(),
+                    old.ambition(), old.helpfulness()
+            );
             citizens.put(old.id(), new CitizenRecord(
                     old.id(), old.name(), old.profession(), old.level(),
-                    old.experience(), activity, worldTick, old.personality()
+                    old.experience(), activity, worldTick, old.personality(),
+                    old.sociability(), old.curiosity(), old.ambition(), old.helpfulness()
             ));
             markDirty();
         }
@@ -122,6 +132,10 @@ public final class CitizenState extends PersistentState {
             int experience,
             String activity,
             long lastSimulatedTick,
-            String personality
+            String personality,
+            int sociability,
+            int curiosity,
+            int ambition,
+            int helpfulness
     ) {}
 }
