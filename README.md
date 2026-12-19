@@ -1009,6 +1009,9 @@ Die eigene Fabric-Mod soll in getrennte, erweiterbare Module gegliedert werden.
 |---|---|
 | Grundsystem | Zentrale Daten, Registrierung und gemeinsame Systeme |
 | Welt | Raumhäfen, Raumstation, Mond und Außenposten |
+| Terrain- und Mondgenerierung | Eigene Monddimension, Terrain, Krater, Biome und Höhlen | 
+| Strukturgenerierung | Minen, Fraktionsbasen, Forschungsanlagen, Siedlungen und Raumhäfen | 
+| Mondbergbau | Lunarium, Astralith, Solarium, Voidsteel, Weltraum-Schmiedeamboss und Handel |
 | Raumschiffe | Schiffsklassen, Routen, Flugstatus und Animationen |
 | Schiff-Innenräume | Begehbare Räume, Boarding und Bordinteraktionen |
 | NPCs | Bürger, Berufe, Beziehungen und Tagesabläufe |
