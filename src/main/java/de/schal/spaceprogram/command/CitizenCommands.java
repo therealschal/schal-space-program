@@ -104,14 +104,14 @@ public final class CitizenCommands {
         villager.setCustomName(Text.literal(name));
         villager.setCustomNameVisible(true);
 
-        UUID id = CitizenState.get(source.getServer()).createCitizen(name, profession);
-        villager.addCommandTag("spp_citizen:" + id);
-        villager.addCommandTag("spp_profession:" + profession);
-
         if (!source.getWorld().spawnEntity(villager)) {
             source.sendError(Text.literal("Der Bewohner konnte nicht in der Welt platziert werden."));
             return 0;
         }
+
+        UUID id = CitizenState.get(source.getServer()).createCitizen(name, profession);
+        villager.addCommandTag("spp_citizen:" + id);
+        villager.addCommandTag("spp_profession:" + profession);
 
         source.sendFeedback(() -> Text.literal(
                 "Bewohner gespawnt: " + name + " | Beruf: " + profession + " | Bürger-ID: " + id
