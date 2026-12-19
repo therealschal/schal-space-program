@@ -23,6 +23,10 @@ public final class CitizenSimulation {
         ticksUntilPass = 0;
 
         CitizenState state = CitizenState.get(server);
-        state.simulateBatch(server.getOverworld().getTime(), MAX_CITIZENS_PER_PASS);
+        state.simulateBatch(
+                server.getOverworld().getTime(),
+                server.getOverworld().getTimeOfDay(),
+                MAX_CITIZENS_PER_PASS
+        );
     }
 }
