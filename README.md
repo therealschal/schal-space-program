@@ -147,6 +147,7 @@ Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter
 - **NOVA LEGION:** Das Logo zeigt eine Supernova als zentrales Symbol.
 - **STARWARDEN:** Das Logo zeigt einen silbernen Stern innerhalb eines Schildes. Der Stern steht für Weltraum und Orientierung, der Schild für Schutz und Verteidigung. Cyanfarbene Akzente können den futuristischen Look ergänzen.
 - **THE FIRST EXPANSE:** Das Logo zeigt Zenithpolis als zentrales Motiv.
+- **BLUE HORIZON:** Das Logo zeigt einen blauen Himmel mit einer strahlenden Sonne als zentrales Motiv.
 - **THE OUTER RING:** Das Logo zeigt einen Planeten mit deutlich sichtbaren Ringen – angelehnt an einen Saturn.
 
 Weitere Fraktionslogos werden festgelegt, sobald ihre Designs entschieden sind.
