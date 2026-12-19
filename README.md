@@ -280,6 +280,31 @@ Die Außenkamera kann um das Schiff gedreht und gezoomt werden. Sie folgt der ta
 - NPCs gehen zu Arbeitsplätzen und nutzen passende Stationsblöcke.
 - Entfernte Crew wird vereinfacht simuliert.
 
+
+## 3.6 Freundschaften, Crew-Wohnungen und Einladungen
+
+Crew-Mitglieder sind nicht nur Arbeitskräfte, sondern können echte Freunde des Spielers werden. Beziehungen entwickeln sich durch gemeinsame Reisen, Gespräche, Missionen und den Alltag an Bord.
+
+- Jedes Crew-Mitglied kann eine eigene Persönlichkeit, Vorlieben, Interessen und eine individuelle Beziehung zum Spieler besitzen.
+- Durch gemeinsame Einsätze, Gespräche, Hilfe und Zeit miteinander kann eine Freundschaft entstehen und sich weiterentwickeln.
+- Crew-Mitglieder haben normalerweise ein eigenes Apartment oder Zuhause an einem ihrer Lebensorte:
+  - auf der Erde / Overworld,
+  - auf dem Mond,
+  - oder auf der orbitalen Raumstation.
+- Die Wohnung bleibt ihr persönlicher Rückzugsort. Dort können sie außerhalb ihrer Schicht Zeit verbringen, sich ausruhen und andere NPCs treffen.
+- Der Wohnort wird dauerhaft gespeichert. Crew-Mitglieder können zwischen Wohnung, Arbeitsplatz, Raumhafen und aktiven Einsätzen reisen.
+- Befreundete Crew-Mitglieder können den Spieler freiwillig zu Geburtstagen, Feiern, gemeinsamen Essen oder anderen persönlichen Veranstaltungen einladen.
+- Einladungen enthalten Ort, Zeit und Anlass und können über Nachrichten, Terminals oder direkte Gespräche übermittelt werden.
+- Der Spieler kann zusagen oder absagen. Bei einer Zusage wird der Termin vorgemerkt und die Crew berücksichtigt Reisezeit, Schichten und aktive Missionen.
+- Geburtstage werden für NPCs individuell gespeichert und können jedes Jahr wiederkehren. Freunde können kleine Geschenke, Glückwünsche oder eine Feier vorbereiten.
+- Der Spieler kann Crew-Mitglieder ebenfalls zu eigenen Feiern oder Treffen einladen.
+- Auch Crew-Mitglieder können untereinander Freundschaften schließen und eigene Treffen oder Feiern organisieren.
+- Nicht jede Einladung ist garantiert: Schichtdienst, Reisen, Notfälle und persönliche Verfügbarkeit können Termine verändern.
+- Beziehungen sollen natürlich wirken. Freundschaft ist freiwillig und entsteht nicht automatisch durch das bloße Anheuern eines NPCs.
+- Ein Beziehungs- und Kalender-System speichert Freundschaftsstufe, wichtige gemeinsame Erlebnisse, Geburtstage, Einladungen und zugesagte Termine.
+
+Das System ist mit Crew-Verwaltung, NPC-Tagesabläufen, Wohnungen, Passagierverkehr und dem Rufsystem verbunden. Es soll dafür sorgen, dass man seine Crew auch außerhalb der Arbeit als Personen kennenlernt.
+
 ---
 
 # 4. Lebendige NPC-Zivilisation
