@@ -15,6 +15,10 @@ The citizen records are currently data-only. Visible NPC entities, navigation, d
 
 The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
 
+## Ship animations
+
+The planned ship animation system is documented in [`docs/ship-animations.md`](docs/ship-animations.md). Every ship class will have state-driven animations for landing gear, doors and cargo bay doors/ramps. Animation states are synchronized for multiplayer, while visual interpolation runs client-side to keep server load low. This is planned, not implemented yet.
+
 ## Axo career and passenger exterior camera
 
 The planned Axo career system and passenger third-person exterior camera are documented in [`docs/axo-career-and-passenger-camera.md`](docs/axo-career-and-passenger-camera.md). Axo will be able to receive a job from the player or find one himself, earn credits from completed work, and use either a shared or personal account. Passengers will be able to switch from the ship's interior view to a rotating, zoomable exterior view while seated. These features are planned and not implemented yet.
@@ -37,7 +41,7 @@ The crew and ship-systems plan is documented in [`docs/crew-life-and-ship-system
 
 ## Operations, emergencies and living civilization
 
-The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals, The Sky Armada and Dimensional Rifts. Professions such as ATC Controller, Refueler, Medic and Rescue Worker are designed for both players and NPCs; ship pilots remain NPC-only. These systems are planned, not implemented yet.
+The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals and The Sky Armada. Professions such as ATC Controller, Refueler, Medic and Rescue Worker are designed for both players and NPCs; ship pilots remain NPC-only. Dimensional Rifts are not part of the project.
 
 ## Build
 
