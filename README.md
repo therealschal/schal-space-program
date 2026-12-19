@@ -35,6 +35,10 @@ The refueler system is documented in [`docs/refueler-job-and-ships.md`](docs/ref
 
 The crew and ship-systems plan is documented in [`docs/crew-life-and-ship-systems.md`](docs/crew-life-and-ship-systems.md). It covers crew schedules and relationships, walkable ship rooms, power management, life support, diagnostics, repairs, medical spaces and a ship computer. These features are planned, not implemented yet.
 
+## Operations, emergencies and living civilization
+
+The wider gameplay systems are specified in [`docs/operations-emergencies-and-civilization.md`](docs/operations-emergencies-and-civilization.md). This adds crash and wreck states, emergency radio and dispatch, rescue and medical fleets, mechanic and salvage work, NPC trade and cargo convoys, security contracts, reputation, galactic news, Moon rover expeditions, and large events including meteor showers, station blackouts, festivals, The Sky Armada and Dimensional Rifts. Professions such as ATC Controller, Refueler, Medic and Rescue Worker are designed for both players and NPCs; ship pilots remain NPC-only. These systems are planned, not implemented yet.
+
 ## Build
 
 Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
