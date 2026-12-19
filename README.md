@@ -11,6 +11,10 @@ Minecraft Java 1.21.1 Fabric mod project.
 
 The citizen records are currently data-only. Visible NPC entities, navigation, dialogue and crew behavior are planned for the next implementation steps.
 
+## Walkable ships and performance
+
+The ship-interior architecture is documented in [`docs/ship-interiors-performance.md`](docs/ship-interiors-performance.md). Large ships are planned as fully walkable interiors, with separate exterior travel state and a performance-budgeted interior simulation. This is a design plan; ship interiors are not implemented yet.
+
 ## Build
 
 Requires Java 21 and Gradle 8.10.2. Run `gradle build` from the repository root. GitHub Actions builds the mod on pushes and uploads an installable JAR artifact.
