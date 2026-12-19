@@ -1,0 +1,20 @@
+{
+  "block.schal_space_program.job_terminal": "Auftrags-Terminal",
+  "screen.schal_space_program.title": "Auftrags-Terminal",
+  "screen.schal_space_program.instructions": "Wähle einen Beruf und bearbeite deinen Frachtauftrag.",
+  "screen.schal_space_program.cargo": "Frachtarbeiter",
+  "screen.schal_space_program.mechanic": "Mechaniker",
+  "screen.schal_space_program.bounty": "Kopfgeldjäger",
+  "screen.schal_space_program.medic": "Sanitäter",
+  "screen.schal_space_program.cargo_order": "Frachtauftrag annehmen / abschließen",
+  "message.schal_space_program.job_cargo": "Dein Beruf ist jetzt: Frachtarbeiter.",
+  "message.schal_space_program.job_mechanic": "Dein Beruf ist jetzt: Mechaniker.",
+  "message.schal_space_program.job_bounty": "Dein Beruf ist jetzt: Kopfgeldjäger.",
+  "message.schal_space_program.job_medic": "Dein Beruf ist jetzt: Sanitäter.",
+  "message.schal_space_program.choose_cargo_first": "Wähle zuerst den Beruf Frachtarbeiter.",
+  "message.schal_space_program.order_accepted": "Frachtauftrag angenommen! Kehre zum Terminal zurück, um ihn als Test abzuschließen.",
+  "message.schal_space_program.order_completed": "Frachtauftrag abgeschlossen: +100 Credits und +25 Job-XP!",
+  "message.schal_space_program.order_ready": "Der nächste Frachtauftrag ist verfügbar.",
+  "command.schal_space_program.balance": "Dein Guthaben: %s Credits.",
+  "command.schal_space_program.added": "%s Credits hinzugefügt. Neues Guthaben: %s Credits."
+}
