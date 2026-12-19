@@ -400,6 +400,24 @@ Spieler und NPCs können Berufe ausüben und darin aufsteigen.
 - Ruf bei Organisationen und Fraktionen.
 - Berufsspezifische Anforderungen und Qualifikationen.
 
+
+## 5.1.1 Rufabhängige Bezahlung und bessere Verträge
+
+Der Ruf des Spielers soll sich direkt auf seine Verdienstmöglichkeiten auswirken. Wer zuverlässig arbeitet, Aufträge erfolgreich abschließt und sich einen guten Namen macht, kann bessere Bezahlung und attraktivere Arbeitsverträge erhalten.
+
+- Arbeitgeber und Organisationen berücksichtigen den Ruf des Spielers bei der Berechnung von Angeboten.
+- Mit steigendem Ruf können Grundlöhne, Auftragsbelohnungen und Schichtzulagen steigen.
+- Hoch angesehene Fachkräfte können Zugang zu besser bezahlten Aufträgen, verantwortungsvolleren Positionen und langfristigen Verträgen erhalten.
+- Besonders gute Leistungen können Boni auslösen, zum Beispiel für pünktliche Lieferungen, erfolgreiche Rettungen, sorgfältige Reparaturen oder schwierige Einsätze.
+- Unterschiedliche Fraktionen und Arbeitgeber bewerten den Spieler getrennt. Ein hoher Ruf bei einer Handelsorganisation garantiert nicht automatisch Top-Bezahlung bei einer Sicherheitsfirma.
+- Berufserfahrung und Qualifikationen bleiben ebenfalls wichtig: Ruf allein ersetzt keine erforderlichen Fähigkeiten oder Zertifikate.
+- Schlechte Zuverlässigkeit, Vertragsabbrüche oder vermeidbare Schäden können Angebote verschlechtern oder bestimmte Arbeitgeber abschrecken.
+- Bereits vereinbarte Löhne werden nicht nachträglich heimlich geändert. Neue Konditionen gelten transparent vor Annahme eines Auftrags oder Vertrags.
+- NPC-Arbeitgeber nutzen nachvollziehbare Gehaltsstufen und begrenzte Budgets, damit die Wirtschaft stabil bleibt.
+- Das System zeigt vor Vertragsannahme Grundlohn, mögliche Boni, Zuschläge und Gesamtbelohnung an.
+
+Ruf soll sich also lohnen: Ein Spieler, der sich einen guten Namen aufbaut, verdient langfristig mehr und bekommt Zugang zu besseren beruflichen Möglichkeiten.
+
 ## 5.2 Crew-Rollen
 
 ### Kommando und Navigation
