@@ -11,6 +11,17 @@ public final class CitizenSchedule {
     private CitizenSchedule() {}
 
     public static String activity(String profession, long worldTime) {
+        return activity(profession, worldTime, 50, 50, 50, 50);
+    }
+
+    public static String activity(
+            String profession,
+            long worldTime,
+            int sociability,
+            int curiosity,
+            int ambition,
+            int helpfulness
+    ) {
         long time = Math.floorMod(worldTime, 24_000L);
 
         // A small number of essential services operate through the night.
@@ -27,12 +38,15 @@ public final class CitizenSchedule {
             return "taking_break";
         }
         if (time >= 11_000L && time < 13_000L) {
-            return nightShift ? "changing_shift" : "socializing";
+            if (nightShift) return "changing_shift";
+            return sociability >= 55 ? "socializing" : "spending_quiet_time";
         }
         if (time >= 1_000L && time < 9_000L) {
+            if (profession.equals("explorer") && curiosity >= 65) return "surveying";
+            if (ambition >= 80 && !nightShift) return "working_overtime";
             return dutyActivity(profession);
         }
-        return "socializing";
+        return sociability >= 40 ? "socializing" : "relaxing_alone";
     }
 
     private static String dutyActivity(String profession) {
@@ -50,7 +64,7 @@ public final class CitizenSchedule {
         };
     }
 
-    /** Stable personality assignment: the same citizen keeps the same trait after reload. */
+    /** Stable, deterministic personality values in the range 0-100. */
     public static String personality(UUID citizenId) {
         String[] traits = {
                 "friendly", "curious", "quiet", "ambitious",
@@ -58,5 +72,20 @@ public final class CitizenSchedule {
         };
         int index = Math.floorMod(citizenId.hashCode(), traits.length);
         return traits[index];
+    }
+
+    public static int sociability(UUID id) { return trait(id, 0x13579BDF); }
+    public static int curiosity(UUID id) { return trait(id, 0x2468ACE0); }
+    public static int ambition(UUID id) { return trait(id, 0x5A5A5A5A); }
+    public static int helpfulness(UUID id) { return trait(id, 0x31415926); }
+
+    private static int trait(UUID id, int salt) {
+        long mixed = id.getMostSignificantBits()
+                ^ Long.rotateLeft(id.getLeastSignificantBits(), 17)
+                ^ salt;
+        mixed ^= mixed >>> 33;
+        mixed *= 0xff51afd7ed558ccdL;
+        mixed ^= mixed >>> 33;
+        return (int) Math.floorMod(mixed, 101L);
     }
 }
