@@ -226,6 +226,64 @@ Große Raumhäfen können unterirdische Hangars mit Schiffsaufzügen besitzen.
 
 ---
 
+
+## 2.7 Raumschiff-Hersteller und Schiffsfirmen
+
+Im Universum gibt es sechs große Raumschiff-Hersteller. Jede Firma besitzt eine eigene Identität, Spezialisierung, Designsprache, Preisklasse und eigene Schiffmodelle. Die Firmen konkurrieren um Kunden, Aufträge und Marktanteile.
+
+### ASTRION Dynamics
+**Spezialisierung:** Premium- und Luxusschiffe.
+- Luxushandelsschiffe und hochwertige Passagierschiffe.
+- Elegante Langstrecken- und Erkundungsschiffe.
+- Komfortable Innenräume und fortschrittliche Bordtechnik.
+- Eher hohe Preise und anspruchsvolle Kunden.
+
+### IRONCLAD Industries
+**Spezialisierung:** Industrie, Fracht und schwere Arbeitsschiffe.
+- Große Frachtfrachter und Containertransporter.
+- Bergungs- und Abschleppschiffe.
+- Mechaniker- und Reparaturschiffe.
+- Robuste Konstruktionen, hohe Nutzlast und wartungsfreundliche Systeme.
+
+### VANGUARD Aerospace
+**Spezialisierung:** Militär- und Sicherheitsschiffe.
+- Schlachtschiffe und Trägerschiffe.
+- Raumjäger und Begleitschiffe.
+- Patrouillen- und Sicherheitsfahrzeuge.
+- Schwerpunkt auf Schutz, Widerstandsfähigkeit und taktischen Systemen.
+
+### NOVACORE Systems
+**Spezialisierung:** Medizin, Rettung und fortschrittliche Systeme.
+- Medizinische Schiffe und Hospitalschiffe.
+- Rettungsshuttles und schnelle Einsatzschiffe.
+- Forschungs- und Spezialschiffe.
+- Fortschrittliche Sensorik, medizinische Ausstattung und effiziente Bordsysteme.
+
+### HELIX Propulsion
+**Spezialisierung:** Treibstoffversorgung und Antriebstechnik.
+- Refueler-Schiffe und mobile Tanker.
+- Treibstoff- und Versorgungstransporter.
+- Spezialschiffe für Antriebswartung.
+- Schwerpunkt auf Treibstoffkapazität, effizienten Antrieben und Versorgungssystemen.
+
+### ORBITAL Frontier
+**Spezialisierung:** Erkundung und Expeditionen.
+- Langstrecken-Erkundungsschiffe.
+- Wissenschafts- und Forschungsschiffe.
+- Expeditionsschiffe und mobile Außenposten-Unterstützung.
+- Schwerpunkt auf Reichweite, Sensoren, Forschungslaboren und autonomer Versorgung.
+
+### Gemeinsame Wirtschaft und Werften
+- Jede Firma besitzt eigene Händler, Werften und Verkaufsangebote an passenden Raumhäfen oder Stationen.
+- Firmen entwickeln und verkaufen eigene Schiffmodelle mit individuellen Namen, Klassen, Lackierungen und Innenraumdesigns.
+- Schiffe können je nach Modell gekauft, gemietet oder über besondere Verträge verfügbar werden.
+- Firmen konkurrieren anhand von Preis, Qualität, Lieferzeit, Verfügbarkeit und Ruf.
+- Der Ruf des Spielers bei einer Firma kann Rabatte, bessere Angebote, exklusive Modelle und besondere Aufträge freischalten.
+- NPC-Organisationen kaufen, mieten und betreiben Schiffe dieser Hersteller und beeinflussen dadurch die Nachfrage.
+- Werften können sichtbare Bau- und Wartungsbereiche besitzen. Der Baufortschritt wird als begrenzter, serverseitig gespeicherter Prozess simuliert.
+- Firmen können auf Nachfrage reagieren und ihr Angebot im Laufe der Spielweltentwicklung anpassen.
+
+
 # 3. Begehbare Schiffe und Bordleben
 
 Spieler sollen sich während der Reise frei in begehbaren Schiffen bewegen können.
