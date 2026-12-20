@@ -20,6 +20,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public final class ModBlocks {
+    public static final Block LUNAR_REGOLITH = Registry.register(
+            Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "lunar_regolith"),
+            new Block(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.STONE).strength(1.8F))
+    );
+    public static final Item LUNAR_REGOLITH_ITEM = Registry.register(
+            Registries.ITEM, Identifier.of(SchalSpaceProgram.MOD_ID, "lunar_regolith"),
+            new BlockItem(LUNAR_REGOLITH, new Item.Settings())
+    );
+
     public static final JobTerminalBlock JOB_TERMINAL = Registry.register(
             Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "job_terminal"),
             new JobTerminalBlock(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.IRON_BLOCK).strength(3.5F))
