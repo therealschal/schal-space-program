@@ -99,8 +99,16 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
     public void setAngles(PassengerShuttleEntity entity, float limbAngle, float limbDistance,
                           float animationProgress, float headYaw, float headPitch) {
         int tick = entity.getAnimationTick();
-        float gear = Math.max(0.0F, Math.min(1.0F, (tick - 10.0F) / 35.0F));
-        float ramp = Math.max(0.0F, Math.min(1.0F, (tick - 60.0F) / 30.0F));
+        int phase = entity.getFlightPhase();
+        float gear;
+        float ramp;
+        if (phase == 2) {
+            ramp = 1.0F - Math.min(1.0F, tick / 20.0F);
+            gear = 1.0F - Math.max(0.0F, Math.min(1.0F, (tick - 18.0F) / 42.0F));
+        } else {
+            gear = Math.max(0.0F, Math.min(1.0F, (tick - 8.0F) / 35.0F));
+            ramp = phase == 1 ? 1.0F : Math.max(0.0F, Math.min(1.0F, (tick - 62.0F) / 28.0F));
+        }
         if (this.root.hasChild("landing_gear")) {
             this.root.getChild("landing_gear").pivotY = -22.0F * (1.0F - gear);
         }

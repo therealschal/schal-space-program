@@ -5,16 +5,39 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.server.network.EntityTrackerEntry;
-import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.listener.ClientPlayPacketListener;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.EntityTrackerEntry;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
+
+import java.util.List;
 
 public final class PassengerShuttleEntity extends Entity {
     private static final TrackedData<Integer> ANIMATION_TICK =
             DataTracker.registerData(PassengerShuttleEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    private static final TrackedData<Integer> FLIGHT_PHASE =
+            DataTracker.registerData(PassengerShuttleEntity.class, TrackedDataHandlerRegistry.INTEGER);
+
+    private static final int PHASE_LANDING = 0;
+    private static final int PHASE_LANDED = 1;
+    private static final int PHASE_TAKEOFF = 2;
+    private static final RegistryKey<World> MOON_WORLD_KEY =
+            RegistryKey.of(RegistryKeys.WORLD, Identifier.of("schal_space_program", "moon"));
+
     private double landingStartY;
     private double landingTargetY;
     private boolean landingStarted;
@@ -28,15 +51,22 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingStartY = this.getY();
         this.landingTargetY = targetY;
         this.landingStarted = true;
+        this.dataTracker.set(FLIGHT_PHASE, PHASE_LANDING);
+        this.dataTracker.set(ANIMATION_TICK, 0);
     }
 
     public int getAnimationTick() {
         return this.dataTracker.get(ANIMATION_TICK);
     }
 
+    public int getFlightPhase() {
+        return this.dataTracker.get(FLIGHT_PHASE);
+    }
+
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         builder.add(ANIMATION_TICK, 0);
+        builder.add(FLIGHT_PHASE, PHASE_LANDING);
     }
 
     @Override
@@ -44,6 +74,8 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingStartY = nbt.getDouble("LandingStartY");
         this.landingTargetY = nbt.getDouble("LandingTargetY");
         this.landingStarted = nbt.getBoolean("LandingStarted");
+        this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
+        this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
     }
 
     @Override
@@ -51,11 +83,37 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putDouble("LandingStartY", this.landingStartY);
         nbt.putDouble("LandingTargetY", this.landingTargetY);
         nbt.putBoolean("LandingStarted", this.landingStarted);
+        nbt.putInt("AnimationTick", this.getAnimationTick());
+        nbt.putInt("FlightPhase", this.getFlightPhase());
     }
 
     @Override
     public Packet<ClientPlayPacketListener> createSpawnPacket(EntityTrackerEntry entityTrackerEntry) {
         return new EntitySpawnS2CPacket(this, entityTrackerEntry);
+    }
+
+    @Override
+    public ActionResult interact(PlayerEntity player, Hand hand) {
+        if (this.getWorld().isClient) {
+            return ActionResult.SUCCESS;
+        }
+        if (this.getFlightPhase() != PHASE_LANDED) {
+            return ActionResult.PASS;
+        }
+        if (player.hasVehicle()) {
+            return ActionResult.PASS;
+        }
+        return player.startRiding(this) ? ActionResult.SUCCESS : ActionResult.PASS;
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return this.getFlightPhase() == PHASE_LANDED && this.getPassengerList().size() < 15;
+    }
+
+    @Override
+    public Vec3d getPassengerRidingPos(Entity passenger) {
+        return new Vec3d(this.getX(), this.getY() + 2.0D, this.getZ());
     }
 
     @Override
@@ -71,15 +129,80 @@ public final class PassengerShuttleEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient && this.landingStarted) {
-            int tick = Math.min(this.getAnimationTick() + 1, 100);
+        if (this.getWorld().isClient) {
+            return;
+        }
+
+        int phase = this.getFlightPhase();
+        int tick = this.getAnimationTick();
+
+        if (phase == PHASE_LANDING && this.landingStarted) {
+            tick = Math.min(tick + 1, 100);
             this.dataTracker.set(ANIMATION_TICK, tick);
-            if (tick <= 60) {
-                double progress = tick / 60.0D;
-                double y = this.landingStartY + (this.landingTargetY - this.landingStartY) * progress;
-                this.setPosition(this.getX(), y, this.getZ());
+            double progress = Math.min(tick / 100.0D, 1.0D);
+            double eased = progress * progress * (3.0D - 2.0D * progress);
+            this.setPosition(this.getX(), this.landingStartY + (this.landingTargetY - this.landingStartY) * eased, this.getZ());
+            if (tick >= 100) {
+                this.dataTracker.set(FLIGHT_PHASE, PHASE_LANDED);
+                this.dataTracker.set(ANIMATION_TICK, 100);
+                this.landingStarted = false;
+            }
+        } else if (phase == PHASE_LANDED) {
+            if (!this.getPassengerList().isEmpty() && this.getWorld().getRegistryKey() == World.OVERWORLD) {
+                tick++;
+                if (tick >= 40) {
+                    this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
+                    this.dataTracker.set(ANIMATION_TICK, 0);
+                } else {
+                    this.dataTracker.set(ANIMATION_TICK, tick);
+                }
+            }
+        } else if (phase == PHASE_TAKEOFF) {
+            tick++;
+            this.dataTracker.set(ANIMATION_TICK, tick);
+            double progress = Math.min(tick / 100.0D, 1.0D);
+            double eased = progress * progress;
+            this.setPosition(this.getX(), this.getY() + 0.045D * (1.0D + tick / 100.0D), this.getZ());
+            this.setPitch((float) (-18.0D * Math.sin(progress * Math.PI)));
+            if (tick >= 100) {
+                this.travelToMoon();
             }
         }
-        this.setVelocity(0.0, 0.0, 0.0);
+        this.setVelocity(0.0D, 0.0D, 0.0D);
+    }
+
+    private void travelToMoon() {
+        MinecraftServer server = this.getServer();
+        if (server == null || !(this.getWorld() instanceof ServerWorld) ||
+                this.getWorld().getRegistryKey() != World.OVERWORLD) {
+            return;
+        }
+        ServerWorld moon = server.getWorld(MOON_WORLD_KEY);
+        if (moon == null) {
+            return;
+        }
+
+        double x = this.getX();
+        double z = this.getZ();
+        int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
+        int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
+        int surfaceY = moon.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
+        double landingY = surfaceY + 1.0D;
+        double arrivalY = landingY + 42.0D;
+
+        PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), moon);
+        arrival.refreshPositionAndAngles(x, arrivalY, z, this.getYaw(), 0.0F);
+        arrival.beginLanding(landingY);
+        moon.spawnEntity(arrival);
+
+        List<Entity> passengers = List.copyOf(this.getPassengerList());
+        for (Entity passenger : passengers) {
+            passenger.stopRiding();
+            if (passenger instanceof ServerPlayerEntity player) {
+                player.teleport(moon, x, arrivalY + 2.0D, z, this.getYaw(), 0.0F);
+                player.startRiding(arrival);
+            }
+        }
+        this.discard();
     }
 }
