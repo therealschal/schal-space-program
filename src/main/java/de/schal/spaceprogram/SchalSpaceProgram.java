@@ -5,6 +5,7 @@ import de.schal.spaceprogram.command.CreditCommands;
 import de.schal.spaceprogram.command.CitizenCommands;
 import de.schal.spaceprogram.data.CitizenSimulation;
 import de.schal.spaceprogram.entity.ModEntities;
+import de.schal.spaceprogram.item.ModItems;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
 import de.schal.spaceprogram.worldgen.MoonChunkGenerator;
 import net.minecraft.registry.Registries;
@@ -24,11 +25,15 @@ public final class SchalSpaceProgram implements ModInitializer {
     public void onInitialize() {
         ModBlocks.register();
         ModEntities.register();
+        ModItems.register();
         Registry.register(Registries.CHUNK_GENERATOR,
                 Identifier.of(MOD_ID, "moon"), MoonChunkGenerator.CODEC);
         ModScreenHandlers.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
-                entries -> entries.add(ModBlocks.JOB_TERMINAL_ITEM)
+                entries -> {
+                    entries.add(ModBlocks.JOB_TERMINAL_ITEM);
+                    entries.add(ModItems.SHUTTLE_CALL);
+                }
         );
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(
                 entries -> {
