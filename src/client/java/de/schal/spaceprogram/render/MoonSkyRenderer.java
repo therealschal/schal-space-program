@@ -24,20 +24,31 @@ public final class MoonSkyRenderer {
     }
 
     public static void initialize() {
+        // Register only here. OpenGL textures must be created after the game has
+        // established a current render context, not during client entrypoint setup.
+        WorldRenderEvents.AFTER_ENTITIES.register(MoonSkyRenderer::renderEarth);
+    }
+
+    private static void createEarthTexture() {
+        if (earthTexture != null) {
+            return;
+        }
+
         NativeImage image = createEarthImage();
         NativeImageBackedTexture texture = new NativeImageBackedTexture(image);
         earthTexture = MinecraftClient.getInstance()
                 .getTextureManager()
                 .registerDynamicTexture("schal_moon_earth", texture);
-
-        WorldRenderEvents.AFTER_ENTITIES.register(MoonSkyRenderer::renderEarth);
     }
 
     private static void renderEarth(WorldRenderContext context) {
-        if (earthTexture == null || context.world() == null
+        if (context.world() == null
                 || !MOON_DIMENSION.equals(context.world().getRegistryKey().getValue())) {
             return;
         }
+
+        // AFTER_ENTITIES runs on the render thread with the OpenGL context active.
+        createEarthTexture();
 
         if (context.matrixStack() == null || context.consumers() == null) {
             return;
