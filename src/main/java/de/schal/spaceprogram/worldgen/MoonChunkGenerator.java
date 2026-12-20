@@ -36,9 +36,9 @@ public final class MoonChunkGenerator extends ChunkGenerator {
             ).apply(instance, MoonChunkGenerator::new)
     );
 
-    private static final int MIN_Y = 0;
-    private static final int WORLD_HEIGHT = 256;
-    private static final int BEDROCK_Y = 0;
+    private static final int MIN_Y = -64;
+    private static final int WORLD_HEIGHT = 384;
+    private static final int BEDROCK_Y = MIN_Y;
     private static final int REGOLITH_LAYERS = 3;
     private static final Identifier CRATER_RANDOM_ID =
             Identifier.of(SchalSpaceProgram.MOD_ID, "moon_craters");
