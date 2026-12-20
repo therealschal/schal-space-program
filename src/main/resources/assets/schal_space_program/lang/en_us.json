@@ -18,5 +18,6 @@
   "command.schal_space_program.balance": "Your balance: %s Credits.",
   "command.schal_space_program.added": "Added %s Credits. New balance: %s Credits.",
   "block.schal_space_program.lunar_regolith": "Lunar Regolith",
-  "block.schal_space_program.moon_stone": "Moon Stone"
+  "block.schal_space_program.moon_stone": "Moon Stone",
+  "item.schal_space_program.shuttle_call": "Shuttle Call Device"
 }
