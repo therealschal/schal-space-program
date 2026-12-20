@@ -75,7 +75,15 @@ public final class MoonSkyRenderer {
                 overlay, light, 0.0f, 0.0f, 1.0f);
     }
 
-    private static int toNativeRgba(int argb) {\n        int a = (argb >>> 24) & 0xFF;\n        int r = (argb >>> 16) & 0xFF;\n        int g = (argb >>> 8) & 0xFF;\n        int b = argb & 0xFF;\n        return (a << 24) | (b << 16) | (g << 8) | r;\n    }\n\n    private static NativeImage createEarthImage() {
+    private static int toNativeRgba(int argb) {
+        int a = (argb >>> 24) & 0xFF;
+        int r = (argb >>> 16) & 0xFF;
+        int g = (argb >>> 8) & 0xFF;
+        int b = argb & 0xFF;
+        return (a << 24) | (b << 16) | (g << 8) | r;
+    }
+
+    private static NativeImage createEarthImage() {
         final int size = 32;
         NativeImage image = new NativeImage(NativeImage.Format.RGBA, size, size, false);
 
