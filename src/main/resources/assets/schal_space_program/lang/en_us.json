@@ -17,5 +17,6 @@
   "message.schal_space_program.order_ready": "The next cargo order is ready.",
   "command.schal_space_program.balance": "Your balance: %s Credits.",
   "command.schal_space_program.added": "Added %s Credits. New balance: %s Credits.",
-  "block.schal_space_program.lunar_regolith": "Lunar Regolith"
+  "block.schal_space_program.lunar_regolith": "Lunar Regolith",
+  "block.schal_space_program.moon_stone": "Moon Stone"
 }
