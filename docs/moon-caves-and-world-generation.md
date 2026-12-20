@@ -72,3 +72,14 @@ Dieses Dokument beschreibt Zielarchitektur und Regeln. Die Hilfsklassen im Code 
 - Beide Blockmodelle verwenden derzeit noch Minecraft-Texturen als Platzhalter.
 
 **Wichtig:** Der Column Planner ist eine Generierungsgrundlage, aber noch kein Minecraft-Chunk-Generator. Die Mondoberfläche wird dadurch noch nicht automatisch in einer eigenen Dimension erzeugt. Als nächster Integrationsschritt folgen Dimension-/Biome-Registrierung und ein Chunk-Generator, der diese Spaltenentscheidungen tatsächlich in Chunks schreibt.
+
+### Erste ladbare Mond-Dimension (Chunk-Test)
+
+Die Ressource `data/schal_space_program/dimension/moon.json` registriert jetzt die Dimension-ID `schal_space_program:moon`. Sie verwendet vorübergehend den eingebauten Flat-Chunk-Generator, damit Minecraft tatsächlich Mond-Chunks laden und speichern kann.
+
+- Untergrund: 1 Block Bedrock, 157 Blöcke Mondstein und 3 Blöcke Mond-Regolith.
+- Die Oberfläche liegt bei ungefähr Y=96 (bei der Overworld-Baugrenze).
+- Keine Vanilla-Seen oder zufälligen Biome-Features; keine Strukturen in diesem ersten Testgenerator.
+- Test-Teleport bei aktivierten Cheats: `/execute in schal_space_program:moon run tp @s 0 97 0`.
+
+**Einschränkung:** Das ist absichtlich ein erster Chunk-Lade-Prototyp und noch nicht die geplante Kraterlandschaft. Der Flat-Generator verwendet den `minecraft:desert`-Biomeintrag nur als einfache Umgebung. Der eigene `MoonTerrainSampler` und `MoonColumnPlanner` sind noch nicht mit dem Generator verbunden. Für den Test muss die Mod mit dieser Ressource geladen werden; bei Änderungen an Dimension-/Worldgen-Dateien die Welt vollständig schließen und neu öffnen. Ein erfolgreicher Build oder Ingame-Test ist noch nicht bestätigt.
