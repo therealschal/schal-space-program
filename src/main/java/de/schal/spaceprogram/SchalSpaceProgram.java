@@ -5,6 +5,10 @@ import de.schal.spaceprogram.command.CreditCommands;
 import de.schal.spaceprogram.command.CitizenCommands;
 import de.schal.spaceprogram.data.CitizenSimulation;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
+import de.schal.spaceprogram.worldgen.MoonChunkGenerator;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.ItemGroups;
@@ -18,6 +22,8 @@ public final class SchalSpaceProgram implements ModInitializer {
     @Override
     public void onInitialize() {
         ModBlocks.register();
+        Registry.register(Registries.CHUNK_GENERATOR,
+                Identifier.of(MOD_ID, "moon"), MoonChunkGenerator.CODEC);
         ModScreenHandlers.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
                 entries -> entries.add(ModBlocks.JOB_TERMINAL_ITEM)
