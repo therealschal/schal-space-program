@@ -4,7 +4,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import de.schal.spaceprogram.data.CitizenState;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
@@ -87,17 +86,17 @@ public final class CitizenCommands {
 
         // A vanilla villager gives the first citizen implementation a visible body
         // and normal Minecraft navigation without introducing expensive custom AI.
-        VillagerEntity villager = EntityType.VILLAGER.create(source.getWorld(), SpawnReason.COMMAND);
+        VillagerEntity villager = EntityType.VILLAGER.create(source.getWorld());
         if (villager == null) {
             source.sendError(Text.literal("Der Bewohner konnte nicht erstellt werden."));
             return 0;
         }
 
-        var position = source.getBlockPos().up();
+        var position = source.getPosition();
         villager.refreshPositionAndAngles(
-                position.getX() + 0.5,
+                position.getX(),
                 position.getY(),
-                position.getZ() + 0.5,
+                position.getZ(),
                 source.getRotation().y,
                 0.0F
         );
