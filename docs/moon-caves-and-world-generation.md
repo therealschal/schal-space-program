@@ -62,3 +62,13 @@ Strukturen speichern eine stabile Standort-ID, Strukturklasse, Besitzerfraktion,
 ## Implementierungsstatus
 
 Dieses Dokument beschreibt Zielarchitektur und Regeln. Die Hilfsklassen im Code bilden zunächst deterministische mathematische Grundlagen und Platzierungskandidaten ab. Sie sind noch keine vollständige Dimension, kein registrierter Chunk-Generator und keine fertig platzierbaren Strukturen. Die Integration in Minecrafts Worldgen-Registrierung, Biome, Feature- und Structure-Registries folgt in getrennten, testbaren Schritten.
+
+### Aktueller Code-Stand
+
+- `MoonTerrainSampler` berechnet reproduzierbare Oberflächenhöhen mit mehreren Rausch-Skalen und Kraterformen.
+- `MoonColumnPlanner` leitet daraus pro X/Z-Säule eine Regolithschicht von 2–4 Blöcken, darunterliegendes Mondgestein und begrenzte Höhlenbereiche ab.
+- `MoonTerrainMath` liefert die deterministischen Höhlen- und Kraterberechnungen.
+- Die Blöcke `lunar_regolith` (Mondgestein/Regolith) und `moon_stone` (Mondstein) sind registriert und im Kreativinventar verfügbar.
+- Beide Blockmodelle verwenden derzeit noch Minecraft-Texturen als Platzhalter.
+
+**Wichtig:** Der Column Planner ist eine Generierungsgrundlage, aber noch kein Minecraft-Chunk-Generator. Die Mondoberfläche wird dadurch noch nicht automatisch in einer eigenen Dimension erzeugt. Als nächster Integrationsschritt folgen Dimension-/Biome-Registrierung und ein Chunk-Generator, der diese Spaltenentscheidungen tatsächlich in Chunks schreibt.
