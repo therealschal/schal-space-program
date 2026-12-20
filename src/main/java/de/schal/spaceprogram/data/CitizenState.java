@@ -45,7 +45,11 @@ public final class CitizenState extends PersistentState {
                         Math.max(0, data.getInt("experience")),
                         data.getString("activity"),
                         Math.max(0L, data.getLong("last_simulated_tick")),
-                        data.contains("personality") ? data.getString("personality") : CitizenSchedule.personality(id)
+                        data.contains("personality") ? data.getString("personality") : CitizenSchedule.personality(id),
+                        data.contains("sociability") ? data.getInt("sociability") : CitizenSchedule.sociability(id),
+                        data.contains("curiosity") ? data.getInt("curiosity") : CitizenSchedule.curiosity(id),
+                        data.contains("ambition") ? data.getInt("ambition") : CitizenSchedule.ambition(id),
+                        data.contains("helpfulness") ? data.getInt("helpfulness") : CitizenSchedule.helpfulness(id)
                 );
                 state.citizens.put(id, citizen);
                 state.citizenOrder.add(id);
