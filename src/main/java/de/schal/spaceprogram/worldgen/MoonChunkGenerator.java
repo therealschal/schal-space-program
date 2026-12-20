@@ -64,6 +64,7 @@ public final class MoonChunkGenerator extends ChunkGenerator {
         ChunkPos chunkPos = chunk.getPos();
         int startX = chunkPos.getStartX();
         int startZ = chunkPos.getStartZ();
+        BlockPos.Mutable mutablePos = new BlockPos.Mutable();
 
         for (int localX = 0; localX < 16; localX++) {
             for (int localZ = 0; localZ < 16; localZ++) {
@@ -73,8 +74,8 @@ public final class MoonChunkGenerator extends ChunkGenerator {
                 int topY = Math.min(surfaceY, MIN_Y + WORLD_HEIGHT - 1);
 
                 for (int y = MIN_Y; y <= topY; y++) {
-                    chunk.setBlockState(new BlockPos(x, y, z),
-                            blockAt(y, surfaceY), false);
+                    mutablePos.set(x, y, z);
+                    chunk.setBlockState(mutablePos, blockAt(y, surfaceY), false);
                 }
             }
         }
