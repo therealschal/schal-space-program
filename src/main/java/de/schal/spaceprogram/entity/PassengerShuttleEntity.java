@@ -40,6 +40,7 @@ public final class PassengerShuttleEntity extends Entity {
 
     private double landingStartY;
     private double landingTargetY;
+    private double takeoffStartY;
     private boolean landingStarted;
 
     public PassengerShuttleEntity(EntityType<? extends PassengerShuttleEntity> type, World world) {
@@ -73,6 +74,7 @@ public final class PassengerShuttleEntity extends Entity {
     protected void readCustomDataFromNbt(NbtCompound nbt) {
         this.landingStartY = nbt.getDouble("LandingStartY");
         this.landingTargetY = nbt.getDouble("LandingTargetY");
+        this.takeoffStartY = nbt.getDouble("TakeoffStartY");
         this.landingStarted = nbt.getBoolean("LandingStarted");
         this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
         this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
@@ -82,6 +84,7 @@ public final class PassengerShuttleEntity extends Entity {
     protected void writeCustomDataToNbt(NbtCompound nbt) {
         nbt.putDouble("LandingStartY", this.landingStartY);
         nbt.putDouble("LandingTargetY", this.landingTargetY);
+        nbt.putDouble("TakeoffStartY", this.takeoffStartY);
         nbt.putBoolean("LandingStarted", this.landingStarted);
         nbt.putInt("AnimationTick", this.getAnimationTick());
         nbt.putInt("FlightPhase", this.getFlightPhase());
@@ -151,6 +154,7 @@ public final class PassengerShuttleEntity extends Entity {
             if (!this.getPassengerList().isEmpty() && this.getWorld().getRegistryKey() == World.OVERWORLD) {
                 tick++;
                 if (tick >= 40) {
+                    this.takeoffStartY = this.getY();
                     this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
                     this.dataTracker.set(ANIMATION_TICK, 0);
                 } else {
@@ -162,7 +166,7 @@ public final class PassengerShuttleEntity extends Entity {
             this.dataTracker.set(ANIMATION_TICK, tick);
             double progress = Math.min(tick / 100.0D, 1.0D);
             double eased = progress * progress;
-            this.setPosition(this.getX(), this.getY() + 0.045D * (1.0D + tick / 100.0D), this.getZ());
+            this.setPosition(this.getX(), this.takeoffStartY + eased * 80.0D, this.getZ());
             this.setPitch((float) (-18.0D * Math.sin(progress * Math.PI)));
             if (tick >= 100) {
                 this.travelToMoon();
