@@ -17,5 +17,6 @@
   "message.schal_space_program.order_ready": "Der nächste Frachtauftrag ist verfügbar.",
   "command.schal_space_program.balance": "Dein Guthaben: %s Credits.",
   "command.schal_space_program.added": "%s Credits hinzugefügt. Neues Guthaben: %s Credits.",
-  "block.schal_space_program.lunar_regolith": "Mondgestein"
+  "block.schal_space_program.lunar_regolith": "Mondgestein",
+  "block.schal_space_program.moon_stone": "Mondstein"
 }
