@@ -15,6 +15,7 @@ public final class MoonTerrainSampler {
     private static final long CRATER_X_SALT = 0x4352415445525858L;
     private static final long CRATER_Z_SALT = 0x4352415445525A5AL;
     private static final long CRATER_RADIUS_SALT = 0x4352415445525241L;
+    private static final long CRATER_DENSITY_SALT = 0x435241544552444EL;
 
     private MoonTerrainSampler() {
     }
@@ -46,8 +47,10 @@ public final class MoonTerrainSampler {
         }
 
         public static Settings standard() {
+            // A moderate local chance is multiplied by a smooth regional density field.
+            // This creates broad crater-poor plains as well as heavily cratered districts.
             return new Settings(96, 13.0, 5.0, 1.5,
-                    256, 0.72, 18.0, 92.0, 0.22);
+                    256, 0.62, 18.0, 92.0, 0.22);
         }
     }
 
@@ -90,8 +93,11 @@ public final class MoonTerrainSampler {
             for (int regionZ = cellZ - 1; regionZ <= cellZ + 1; regionZ++) {
                 long craterSeed = MoonTerrainMath.sampleSeed(
                         worldSeed, regionX, regionZ, CRATER_SALT);
-                if (MoonTerrainMath.sample01(craterSeed, 0, 0, 0, CRATER_CHANCE_SALT)
-                        >= settings.craterChance()) {
+                double regionalDensity = craterDensityAt(worldSeed, regionX, regionZ);
+                double localChance = settings.craterChance() * regionalDensity;
+                if (localChance <= 0.001
+                        || MoonTerrainMath.sample01(craterSeed, 0, 0, 0, CRATER_CHANCE_SALT)
+                        >= localChance) {
                     continue;
                 }
 
@@ -110,6 +116,20 @@ public final class MoonTerrainSampler {
             }
         }
         return offset;
+    }
+
+    /**
+     * Smooth large-scale crater-density field. Low-density areas become broad
+     * crater-free plains; high-density areas contain more overlapping impacts.
+     * It is sampled in world coordinates, so density does not reset at chunk borders.
+     */
+    private static double craterDensityAt(long worldSeed, int regionX, int regionZ) {
+        double regionalNoise = valueNoise2D(
+                worldSeed, regionX / 4.5, regionZ / 4.5, CRATER_DENSITY_SALT);
+        double activity = (regionalNoise + 1.0) * 0.5;
+        double normalized = clamp((activity - 0.28) / 0.55, 0.0, 1.0);
+        // Smoothstep avoids sharp borders between crater-poor and crater-rich areas.
+        return normalized * normalized * (3.0 - 2.0 * normalized);
     }
 
     private static double valueNoise2D(long seed, double x, double z, long salt) {
