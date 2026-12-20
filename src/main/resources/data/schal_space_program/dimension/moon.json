@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:overworld",
+  "type": "schal_space_program:moon",
   "generator": {
     "type": "schal_space_program:moon",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "minecraft:desert"
+      "biome": "schal_space_program:moon_wasteland"
     }
   }
 }
