@@ -70,7 +70,7 @@ public final class MoonSkyRenderer {
         matrices.pop();
     }
 
-    private static NativeImage createEarthImage() {
+    private static int toNativeRgba(int argb) {\n        int a = (argb >>> 24) & 0xFF;\n        int r = (argb >>> 16) & 0xFF;\n        int g = (argb >>> 8) & 0xFF;\n        int b = argb & 0xFF;\n        return (a << 24) | (b << 16) | (g << 8) | r;\n    }\n\n    private static NativeImage createEarthImage() {
         final int size = 32;
         NativeImage image = new NativeImage(NativeImage.Format.RGBA, size, size, false);
 
@@ -114,7 +114,7 @@ public final class MoonSkyRenderer {
                     color = 0xFFE5F2F7;
                 }
 
-                image.setColorArgb(x, y, color);
+                image.setColor(x, y, toNativeRgba(color));
             }
         }
 
