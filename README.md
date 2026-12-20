@@ -140,9 +140,9 @@ Die Namen und Eigenschaften sind die festgelegten Startmaterialien; genaue Werte
 
 Bereits im Code vorhanden sind deterministische Berechnungen für Mondhöhen und Krater, ein Planer für Regolith-/Gesteinsschichten und Höhlenbereiche sowie die registrierten Blöcke **Mondgestein** und **Mondstein**. Die beiden Blöcke sind im Kreativinventar verfügbar. Ihre Texturen sind vorerst Platzhalter.
 
-Eine erste ladbare Dimension `schal_space_program:moon` ist jetzt als Chunk-Test hinzugefügt. Sie verwendet vorübergehend einen flachen Testgenerator mit Mondstein-Untergrund und Regolith-Oberfläche; per Befehl kann sie betreten werden: `/execute in schal_space_program:moon run tp @s 0 97 0`.
+Die Dimension `schal_space_program:moon` verwendet jetzt einen eigenen registrierten Chunk-Generator. Er schreibt Mondstein und Regolith direkt in die Chunks und formt die Oberfläche ausschließlich durch deterministische Kraterbecken mit angehobenen Auswurfrändern. Die Krater werden beim Generieren der Chunks berechnet; Höhlen, Berge, Erze und Strukturen sind in diesem Schritt ausdrücklich noch nicht aktiv. Der Teleport-Befehl bleibt: `/execute in schal_space_program:moon run tp @s 0 97 0`.
 
-**Noch nicht fertig:** Der Testgenerator verwendet noch keine Kraterlandschaft. Der eigene `MoonTerrainSampler` und `MoonColumnPlanner` sind noch nicht in den Minecraft-Chunk-Generator integriert. Dimension-/Worldgen-Änderungen müssen mit geschlossener und neu geöffneter Welt geladen werden. Build und Ingame-Test sind noch nicht bestätigt.
+**Noch offen:** Build und Ingame-Test sind noch nicht bestätigt. Die Blocktexturen sind weiterhin Platzhalter. Für bereits generierte Mond-Chunks in einer bestehenden Testwelt gilt: Die Welt muss mit einer neuen Welt getestet werden, wenn die Oberfläche dort schon flach generiert und gespeichert wurde; Minecraft generiert gespeicherte Chunks nicht automatisch neu.
 
 ### Kleinere Städte und Siedlungen – zufällig generierte Namen
 
