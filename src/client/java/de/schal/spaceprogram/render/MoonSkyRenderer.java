@@ -9,6 +9,7 @@ import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 /**
  * Draws the Moon's square Earth sprite as a camera-facing 2D billboard.
@@ -58,16 +59,20 @@ public final class MoonSkyRenderer {
         float half = 0.5f;
 
         // A literal square sprite: no circular mask or 3D sphere.
-        vertices.vertex(matrix, -half, -half, 0.0f, white, 0.0f, 1.0f,
-                overlay, light, 0.0f, 0.0f, 1.0f);
-        vertices.vertex(matrix, half, -half, 0.0f, white, 1.0f, 1.0f,
-                overlay, light, 0.0f, 0.0f, 1.0f);
-        vertices.vertex(matrix, half, half, 0.0f, white, 1.0f, 0.0f,
-                overlay, light, 0.0f, 0.0f, 1.0f);
-        vertices.vertex(matrix, -half, half, 0.0f, white, 0.0f, 0.0f,
-                overlay, light, 0.0f, 0.0f, 1.0f);
+        emitVertex(vertices, matrix, -half, -half, 0.0f, white, 0.0f, 1.0f, overlay, light);
+        emitVertex(vertices, matrix, half, -half, 0.0f, white, 1.0f, 1.0f, overlay, light);
+        emitVertex(vertices, matrix, half, half, 0.0f, white, 1.0f, 0.0f, overlay, light);
+        emitVertex(vertices, matrix, -half, half, 0.0f, white, 0.0f, 0.0f, overlay, light);
 
         matrices.pop();
+    }
+
+    private static void emitVertex(VertexConsumer vertices, Matrix4f matrix,
+                                    float x, float y, float z, int color,
+                                    float u, float v, int overlay, int light) {
+        Vector3f position = matrix.transformPosition(new Vector3f(x, y, z));
+        vertices.vertex(position.x, position.y, position.z, color, u, v,
+                overlay, light, 0.0f, 0.0f, 1.0f);
     }
 
     private static int toNativeRgba(int argb) {\n        int a = (argb >>> 24) & 0xFF;\n        int r = (argb >>> 16) & 0xFF;\n        int g = (argb >>> 8) & 0xFF;\n        int b = argb & 0xFF;\n        return (a << 24) | (b << 16) | (g << 8) | r;\n    }\n\n    private static NativeImage createEarthImage() {
