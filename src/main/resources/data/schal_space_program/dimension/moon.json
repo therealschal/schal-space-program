@@ -1,26 +1,10 @@
 {
   "type": "minecraft:overworld",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "minecraft:desert",
-      "features": false,
-      "lakes": false,
-      "layers": [
-        {
-          "block": "minecraft:bedrock",
-          "height": 1
-        },
-        {
-          "block": "schal_space_program:moon_stone",
-          "height": 157
-        },
-        {
-          "block": "schal_space_program:lunar_regolith",
-          "height": 3
-        }
-      ],
-      "structure_overrides": []
+    "type": "schal_space_program:moon",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "minecraft:desert"
     }
   }
 }
