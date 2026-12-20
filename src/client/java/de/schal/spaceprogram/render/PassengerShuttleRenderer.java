@@ -42,7 +42,8 @@ public final class PassengerShuttleRenderer extends EntityRenderer<PassengerShut
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - yaw));
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(entity.getPitch(tickDelta)));
         matrices.translate(0.0D, 1.5D, 0.0D);
-        matrices.scale(0.0625F, 0.0625F, 0.0625F);
+        // ModelPart cuboids are already converted from model pixels to blocks.
+        // Applying another 1/16 scale here made the shuttle 16 times too small.
 
         renderPart(this.hull, HULL_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
         renderPart(this.dark, DARK_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
