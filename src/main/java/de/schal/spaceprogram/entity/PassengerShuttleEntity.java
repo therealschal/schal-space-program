@@ -43,7 +43,7 @@ public final class PassengerShuttleEntity extends Entity {
     private double takeoffStartY;
     private boolean landingStarted;
 
-    public PassengerShuttleEntity(EntityType<? extends PassengerShuttleEntity> type, World world) {
+    public PassengerShuttleEntity(EntityType<?> type, World world) {
         super(type, world);
         this.setNoGravity(true);
     }
