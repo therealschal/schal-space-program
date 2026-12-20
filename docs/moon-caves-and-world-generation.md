@@ -61,25 +61,17 @@ Strukturen speichern eine stabile Standort-ID, Strukturklasse, Besitzerfraktion,
 
 ## Implementierungsstatus
 
-Dieses Dokument beschreibt Zielarchitektur und Regeln. Die Hilfsklassen im Code bilden zunächst deterministische mathematische Grundlagen und Platzierungskandidaten ab. Sie sind noch keine vollständige Dimension, kein registrierter Chunk-Generator und keine fertig platzierbaren Strukturen. Die Integration in Minecrafts Worldgen-Registrierung, Biome, Feature- und Structure-Registries folgt in getrennten, testbaren Schritten.
+Dieses Dokument beschreibt Zielarchitektur und Regeln. Die aktuelle spielbare Worldgen-Integration ist bewusst auf die Mondkrater begrenzt; Höhlen, Erze, Biome und Strukturen folgen später in eigenen Schritten.
 
 ### Aktueller Code-Stand
 
-- `MoonTerrainSampler` berechnet reproduzierbare Oberflächenhöhen mit mehreren Rausch-Skalen und Kraterformen.
-- `MoonColumnPlanner` leitet daraus pro X/Z-Säule eine Regolithschicht von 2–4 Blöcken, darunterliegendes Mondgestein und begrenzte Höhlenbereiche ab.
-- `MoonTerrainMath` liefert die deterministischen Höhlen- und Kraterberechnungen.
+- `MoonTerrainSampler` berechnet reproduzierbare Kraterbecken und erhöhte Auswurfränder anhand des Welt-Seeds und der X/Z-Koordinaten.
+- `MoonChunkGenerator` ist als eigener Minecraft-Chunk-Generator registriert und schreibt die Mondoberfläche tatsächlich in generierte Chunks.
+- Die Oberfläche liegt auf einer Grundhöhe von ungefähr Y=96. Krater senken die Mitte ab und erzeugen einen angehobenen Rand; die Kraterparameter werden deterministisch aus dem Welt-Seeds abgeleitet.
+- Die Oberfläche besteht aus 3 Blöcken Regolith über Mondstein. Bedrock liegt am unteren Rand der Dimension.
+- Die Dimension verwendet vorerst den Overworld-Dimensionstyp und ein festes Wüsten-Biom als einfache Umgebung.
+- `MoonColumnPlanner`, Höhlenplanung, Erzadern und Minenlayouts bleiben vorbereitete Hilfssysteme; sie werden von diesem Krater-Generator noch nicht verwendet.
 - Die Blöcke `lunar_regolith` (Mondgestein/Regolith) und `moon_stone` (Mondstein) sind registriert und im Kreativinventar verfügbar.
 - Beide Blockmodelle verwenden derzeit noch Minecraft-Texturen als Platzhalter.
 
-**Wichtig:** Der Column Planner ist eine Generierungsgrundlage, aber noch kein Minecraft-Chunk-Generator. Die Mondoberfläche wird dadurch noch nicht automatisch in einer eigenen Dimension erzeugt. Als nächster Integrationsschritt folgen Dimension-/Biome-Registrierung und ein Chunk-Generator, der diese Spaltenentscheidungen tatsächlich in Chunks schreibt.
-
-### Erste ladbare Mond-Dimension (Chunk-Test)
-
-Die Ressource `data/schal_space_program/dimension/moon.json` registriert jetzt die Dimension-ID `schal_space_program:moon`. Sie verwendet vorübergehend den eingebauten Flat-Chunk-Generator, damit Minecraft tatsächlich Mond-Chunks laden und speichern kann.
-
-- Untergrund: 1 Block Bedrock, 157 Blöcke Mondstein und 3 Blöcke Mond-Regolith.
-- Die Oberfläche liegt bei ungefähr Y=96 (bei der Overworld-Baugrenze).
-- Keine Vanilla-Seen oder zufälligen Biome-Features; keine Strukturen in diesem ersten Testgenerator.
-- Test-Teleport bei aktivierten Cheats: `/execute in schal_space_program:moon run tp @s 0 97 0`.
-
-**Einschränkung:** Das ist absichtlich ein erster Chunk-Lade-Prototyp und noch nicht die geplante Kraterlandschaft. Der Flat-Generator verwendet den `minecraft:desert`-Biomeintrag nur als einfache Umgebung. Der eigene `MoonTerrainSampler` und `MoonColumnPlanner` sind noch nicht mit dem Generator verbunden. Für den Test muss die Mod mit dieser Ressource geladen werden; bei Änderungen an Dimension-/Worldgen-Dateien die Welt vollständig schließen und neu öffnen. Ein erfolgreicher Build oder Ingame-Test ist noch nicht bestätigt.
+**Testhinweis:** Die Dimension kann mit aktivierten Cheats betreten werden: `/execute in schal_space_program:moon run tp @s 0 97 0`. Bereits gespeicherte flache Test-Chunks werden durch den neuen Generator nicht rückwirkend verändert; für einen sauberen Test eine neue Welt erstellen. Build und Ingame-Test sind noch nicht bestätigt.
