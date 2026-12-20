@@ -36,7 +36,7 @@ public final class MoonMineLayoutPlanner {
         }
     }
 
-    private static final long LAYOUT_SALT = 0x4D494E454C41594FUL;
+    private static final long LAYOUT_SALT = 0x4D494E454C41594FL;
 
     private MoonMineLayoutPlanner() {
     }
