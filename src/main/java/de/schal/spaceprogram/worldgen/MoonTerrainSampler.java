@@ -66,12 +66,26 @@ public final class MoonTerrainSampler {
                 + medium * settings.mediumAmplitude()
                 + fine * settings.fineAmplitude();
 
+        height += craterOffsetAt(worldSeed, blockX, blockZ, settings);
+
+        return height;
+    }
+
+    /**
+     * Samples only crater bowls and their raised rims on a level lunar plain.
+     * This is used by the first playable crater-only chunk generator.
+     */
+    public static double craterHeightAt(long worldSeed, int blockX, int blockZ, Settings settings) {
+        return settings.baseHeight() + craterOffsetAt(worldSeed, blockX, blockZ, settings);
+    }
+
+    private static double craterOffsetAt(long worldSeed, int blockX, int blockZ, Settings settings) {
+        double offset = 0.0;
         int cellSize = settings.craterCellSize();
         int cellX = Math.floorDiv(blockX, cellSize);
         int cellZ = Math.floorDiv(blockZ, cellSize);
 
-        // A crater may overlap a region boundary, so inspect only the 3x3
-        // neighborhood around the current region cell.
+        // Check the neighboring region cells because crater rims can cross borders.
         for (int regionX = cellX - 1; regionX <= cellX + 1; regionX++) {
             for (int regionZ = cellZ - 1; regionZ <= cellZ + 1; regionZ++) {
                 long craterSeed = MoonTerrainMath.sampleSeed(
@@ -91,12 +105,11 @@ public final class MoonTerrainSampler {
                 double dx = blockX - centerX;
                 double dz = blockZ - centerZ;
                 double distance = Math.sqrt(dx * dx + dz * dz);
-                height += MoonTerrainMath.craterHeightOffset(
+                offset += MoonTerrainMath.craterHeightOffset(
                         distance, radius, radius * settings.craterDepthFactor());
             }
         }
-
-        return height;
+        return offset;
     }
 
     private static double valueNoise2D(long seed, double x, double z, long salt) {
