@@ -69,4 +69,6 @@ This document defines the first vehicle model and its implementation order. It i
 
 ## Current implementation status
 
-This is a design/implementation specification only. The shuttle entity, renderer, boarding, interior, NPC pilot and route still need to be implemented and tested.
+- Added an original OBJ blockout mesh at `assets/models/schal_passenger_shuttle.obj` with a matching MTL material file. It establishes the large silver-grey shuttle silhouette, sloped cockpit, cabin windows, swept wings, twin cyan engine nacelles, tail, landing gear and closed rear ramp panel.
+- The OBJ is an editable source model, not yet a Minecraft entity renderer. It is not yet visible in-game.
+- The in-game entity, Minecraft-compatible model conversion/renderer, detailed walkable interior, animated ramp, NPC pilot and flight route still need to be implemented and tested.
