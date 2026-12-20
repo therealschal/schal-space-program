@@ -41,6 +41,8 @@ public final class PassengerShuttleRenderer extends EntityRenderer<PassengerShut
         matrices.push();
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - yaw));
         matrices.translate(0.0D, 1.5D, 0.0D);
+        // Model geometry is authored in pixel units (16 model units = 1 block).
+        matrices.scale(0.0625F, 0.0625F, 0.0625F);
 
         renderPart(this.hull, HULL_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
         renderPart(this.dark, DARK_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
