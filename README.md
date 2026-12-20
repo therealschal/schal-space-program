@@ -136,6 +136,12 @@ Die Namen und Eigenschaften sind die festgelegten Startmaterialien; genaue Werte
 - Fraktionen können eigene Minen betreiben und Mondrohstoffe für Produktion, Versorgung und Kriegswirtschaft benötigen.
 - Bergbauanlagen können in dynamischen Fraktionskonflikten umkämpft werden; Besitzwechsel und Versorgung wirken sich auf die lokale Wirtschaft aus.
 
+### Technischer Zwischenstand der Mondwelt
+
+Bereits im Code vorhanden sind deterministische Berechnungen für Mondhöhen und Krater, ein Planer für Regolith-/Gesteinsschichten und Höhlenbereiche sowie die registrierten Blöcke **Mondgestein** und **Mondstein**. Die beiden Blöcke sind im Kreativinventar verfügbar. Ihre Texturen sind vorerst Platzhalter.
+
+Das ist noch keine spielbare Mond-Dimension: Die Worldgen-Hilfsklassen schreiben noch keine Blöcke in Minecraft-Chunks. Dafür müssen als Nächstes die Mond-Dimension und ihre Biome registriert und ein Chunk-Generator mit dem Spaltenplaner verbunden werden.
+
 ### Kleinere Städte und Siedlungen – zufällig generierte Namen
 
 Neben ZENITHPOLIS und LUNARIA gibt es kleinere Städte, Siedlungen und Außenposten. Ihre Namen werden bei der Weltgenerierung zufällig aus passenden Namensbausteinen zusammengesetzt. Die folgenden Namen sind Beispiele für mögliche Generierungen und keine fest platzierten Hauptstädte:
