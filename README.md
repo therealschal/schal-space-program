@@ -288,6 +288,14 @@ NPC-Frachter, Passagierschiffe und Spezialschiffe fliegen eigenständig zwischen
 | Rettungsshuttle | Erreicht kleinere Einsatzorte |
 | Medizinisches Shuttle | Schneller lokaler medizinischer Transport |
 
+## 2.1.1 Großes Passagier-Shuttle
+
+Als erstes eigenes Passagier-Raumschiff ist ein großes Shuttle für **10–15 Passagiere** vorgesehen. Es erhält eine silber-graue Metallhülle, dunkle Cockpitfenster, dezente cyanfarbene Triebwerkslichter, kurze Tragflächen, ein ausfahrbares Fahrwerk und eine Einstiegsrampe. Das Cockpit wird vom NPC-Piloten genutzt; Passagiere erhalten einen begehbaren Innenraum mit Sitzreihen und Mittelgang.
+
+Das Shuttle wird als eigenes Modell und später als serverseitig kontrollierte Fahrzeugeinheit mit clientseitigem Renderer umgesetzt. Boarding, Innenraum, Animationen und die erste NPC-geflogene Route von der Overworld zum Mond folgen in getrennten Entwicklungsschritten.
+
+Die technische Modell- und Umsetzungsplanung steht in [docs/large-passenger-shuttle.md](docs/large-passenger-shuttle.md). **Der Eintrag beschreibt den Plan; das Shuttle-Modell und seine Flugmechanik sind noch nicht im Spiel implementiert.**
+
 ## 2.2 Schiffsfunktionen
 
 - NPC-Piloten und Besatzungen.
