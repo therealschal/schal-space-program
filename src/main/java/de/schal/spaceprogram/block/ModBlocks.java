@@ -29,6 +29,15 @@ public final class ModBlocks {
             new BlockItem(LUNAR_REGOLITH, new Item.Settings())
     );
 
+    public static final Block MOON_STONE = Registry.register(
+            Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "moon_stone"),
+            new Block(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.DEEPSLATE).strength(2.6F))
+    );
+    public static final Item MOON_STONE_ITEM = Registry.register(
+            Registries.ITEM, Identifier.of(SchalSpaceProgram.MOD_ID, "moon_stone"),
+            new BlockItem(MOON_STONE, new Item.Settings())
+    );
+
     public static final JobTerminalBlock JOB_TERMINAL = Registry.register(
             Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "job_terminal"),
             new JobTerminalBlock(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.IRON_BLOCK).strength(3.5F))
