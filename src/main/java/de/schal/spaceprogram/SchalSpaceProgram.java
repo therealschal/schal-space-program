@@ -20,9 +20,12 @@ public final class SchalSpaceProgram implements ModInitializer {
         ModBlocks.register();
         ModScreenHandlers.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
+                entries -> entries.add(ModBlocks.JOB_TERMINAL_ITEM)
+        );
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(
                 entries -> {
-                    entries.add(ModBlocks.JOB_TERMINAL_ITEM);
                     entries.add(ModBlocks.LUNAR_REGOLITH_ITEM);
+                    entries.add(ModBlocks.MOON_STONE_ITEM);
                 }
         );
         CreditCommands.register();
