@@ -68,6 +68,19 @@ Weitere Einrichtungen:
 NPCs sollen Raumhäfen selbstständig aufbauen, erweitern und weiterentwickeln können. Die Entwicklung richtet sich nach Verkehr, Nachfrage, verfügbaren Ressourcen und Wirtschaft.
 
 ## 1.2 Permanente Raumstation
+### Schichtbetrieb und Feierabend auf dem ASTRA SPACE HUB
+
+Die NPC-Besatzung und das Stationspersonal sollen in geregelten Schichten arbeiten und erkennbare Freizeitphasen haben.
+
+- NPCs besitzen Arbeitszeiten, Schichtpläne, Pausen und Ruhezeiten passend zu ihrem Beruf.
+- Bei Schichtwechseln werden Arbeitsplätze und Aufgaben an die nächste Besatzung übergeben.
+- In ruhigeren Abend- und Nachtphasen nimmt der Betrieb in manchen Hangars ab, während Kantinen und Aufenthaltsräume stärker besucht werden.
+- NPCs können außerhalb ihrer Arbeitszeit Freizeitkleidung tragen, essen, sich unterhalten oder gemeinsam entspannen.
+- Spieler können während bestimmter Schichtwechsel und Nachtzeiten besondere Frachtaufträge oder kurzfristige Transportangebote entdecken.
+- Aufträge richten sich nach Bedarf, Personalverfügbarkeit und Stationsbetrieb; lukrative Nachtaufträge sind nicht garantiert.
+
+Das System soll den ASTRA SPACE HUB wie einen bewohnten Arbeitsplatz mit eigenem Tagesrhythmus wirken lassen und ist noch geplant.
+
 
 **Name: ASTRA SPACE HUB**
 
@@ -107,6 +120,18 @@ Beide Großstädte erhalten ein eigenes öffentliches Nahverkehrsnetz, damit Bew
 Die U-Bahnen und Monorails sind als geplantes Stadtverkehrssystem vorgesehen und noch nicht implementiert.
 
 ## 1.3 Minecraft-Mond
+### Akustik im Vakuum und Übergänge durch Luftschleusen
+
+Die Geräuschkulisse soll sich abhängig davon verändern, ob sich Spieler innerhalb eines druckbeaufschlagten Bereichs oder draußen im Vakuum befinden.
+
+- Außerhalb der Druckkuppeln von LUNARIA und auf der Mondoberfläche werden Umgebungsgeräusche stark gedämpft beziehungsweise passend zur Vakuumumgebung ausgeblendet.
+- Im Raumanzug bleiben ausgewählte eigene Geräusche hörbar, darunter Atemgeräusche und gedämpfte Schritt- beziehungsweise Stiefelvibrationen.
+- Funkkommunikation mit Axo und anderen Crewmitgliedern bleibt über den Raumanzug-Kommunikationskanal hörbar.
+- Beim Durchqueren einer Luftschleuse kehrt die normale Geräuschkulisse des Innenraums passend zum Druckaufbau zurück.
+- Die Übergänge sollen weich und situationsabhängig sein, ohne wichtige Warnsignale oder Kommunikationshinweise unhörbar zu machen.
+
+Das Akustiksystem ist geplant und noch nicht implementiert.
+
 
 **Name der großen Mondstadt: LUNARIA**
 
@@ -1084,6 +1109,19 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 ---
 
 # 14. Benutzeroberfläche und Terminals
+### Digitale Bordkarten, Reise-Pass und Besucherstempel
+
+Spieler erhalten ein digitales Reise-Logbuch, das besuchte Raumhäfen, Städte und Außenposten dokumentiert.
+
+- Beim Einchecken, bei der Zollkontrolle oder bei der Ankunft kann ein digitaler Bordkarten- beziehungsweise Reiseeintrag erstellt werden.
+- Besuchte Ziele wie ZENITHPOLIS, ASTRA SPACE HUB und LUNARIA erhalten eigene Einträge oder Stempel.
+- Spätere Ziele, darunter Mars und abgelegene Außenposten, können ebenfalls gesammelt werden.
+- Einträge können Reisezeit, Ziel, Route und besuchte Einrichtung festhalten.
+- Spieler können ihre gesammelten Reiseeinträge mit Freunden vergleichen und sehen, wer bereits mehr oder abgelegenere Orte besucht hat.
+- Das Logbuch wird pro Spieler gespeichert und im Multiplayer korrekt synchronisiert.
+
+Das Reise-Pass-System ist geplant und noch nicht implementiert.
+
 
 Das Mod soll verschiedene Menüs, Anzeigen und interaktive Terminals besitzen:
 
