@@ -35,7 +35,7 @@ Kleinere Entwicklungs- und Build-Tests finden währenddessen weiterhin statt. De
 
 ### Raumhafen-Gastronomie und Spezialitäten
 
-Die Restaurants und Kantinen in Zenithpolis, Lunaria und Astra Space Hub bieten regionale Speisen und Getränke an. Einige Spezialitäten können kleine, zeitlich begrenzte Vorteile für den nächsten Einsatz gewähren.
+Die Restaurants und Kantinen in Zenithpolis, New Luno City und Astral Space Hub bieten regionale Speisen und Getränke an. Einige Spezialitäten können kleine, zeitlich begrenzte Vorteile für den nächsten Einsatz gewähren.
 
 - Regionale Weltraum-Spezialitäten, beispielsweise Mond-Kristall-Drinks oder spezielle Schwerelosigkeits-Rationen.
 - Kleine, nützliche Buffs können etwa den Sauerstoffverbrauch eines Raumanzugs reduzieren oder Reparaturarbeiten beschleunigen.
@@ -68,7 +68,7 @@ Weitere Einrichtungen:
 NPCs sollen Raumhäfen selbstständig aufbauen, erweitern und weiterentwickeln können. Die Entwicklung richtet sich nach Verkehr, Nachfrage, verfügbaren Ressourcen und Wirtschaft.
 
 ## 1.2 Permanente Raumstation
-### Schichtbetrieb und Feierabend auf dem ASTRA SPACE HUB
+### Schichtbetrieb und Feierabend auf dem ASTRAL SPACE HUB
 
 Die NPC-Besatzung und das Stationspersonal sollen in geregelten Schichten arbeiten und erkennbare Freizeitphasen haben.
 
@@ -79,12 +79,12 @@ Die NPC-Besatzung und das Stationspersonal sollen in geregelten Schichten arbeit
 - Spieler können während bestimmter Schichtwechsel und Nachtzeiten besondere Frachtaufträge oder kurzfristige Transportangebote entdecken.
 - Aufträge richten sich nach Bedarf, Personalverfügbarkeit und Stationsbetrieb; lukrative Nachtaufträge sind nicht garantiert.
 
-Das System soll den ASTRA SPACE HUB wie einen bewohnten Arbeitsplatz mit eigenem Tagesrhythmus wirken lassen und ist noch geplant.
+Das System soll den ASTRAL SPACE HUB wie einen bewohnten Arbeitsplatz mit eigenem Tagesrhythmus wirken lassen und ist noch geplant.
 
 
-**Name: ASTRA SPACE HUB**
+**Name: ASTRAL SPACE HUB**
 
-Die dauerhaft bewohnte Haupt-Raumstation trägt den Namen **ASTRA SPACE HUB**. Ihr offizielles Logo ist das festgelegte weiße geometrische A mit Orbit-Ring und kleinem Stern. Das Logo bleibt weiß und hebt sich von der metallgrauen und silbernen Stationshülle ab; es kann unter anderem an Terminals, Hangareingängen und Raumschiffen angebracht werden.
+Die dauerhaft bewohnte Haupt-Raumstation trägt den Namen **ASTRAL SPACE HUB**. Ihr offizielles Logo ist das ausgewählte futuristische ASTRAL-SPACE-HUB-Logo: der Schriftzug „ASTRAL“ in eisigem Weiß mit blauen Leuchtakzenten, ein Sternsymbol mit umlaufenden Orbit-Bögen und „SPACE HUB“ als ergänzender Schriftzug. Es wird unter anderem an Terminals, Hangareingängen, Stationsbereichen und Raumschiffen angebracht.
 
 Eine große, dauerhaft bewohnte Raumstation mit:
 
@@ -106,7 +106,7 @@ Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
 
 **ZENITHPOLIS** ist die große futuristische Metropole auf der Overworld. Sie ist ein bedeutender urbaner Standort im SCHAL SPACE PROGRAM und besitzt eine Verbindung zur Raumfahrt-Infrastruktur und zum Raumverkehrsnetz. Weitere Stadtviertel, Einrichtungen und Details werden im Verlauf der Planung ausgearbeitet.
 
-### Städtischer Nahverkehr in Zenithpolis und Lunaria
+### Städtischer Nahverkehr in Zenithpolis und New Luno City
 
 Beide Großstädte erhalten ein eigenes öffentliches Nahverkehrsnetz, damit Bewohner und Besucher schnell zwischen Stadtvierteln, Raumhäfen und wichtigen Einrichtungen reisen können.
 
@@ -115,7 +115,7 @@ Beide Großstädte erhalten ein eigenes öffentliches Nahverkehrsnetz, damit Bew
 - **Stationen und Umstiege:** Haltestellen besitzen Bahnsteige, Zugänge, Beschilderung und Umsteigemöglichkeiten zwischen Linien.
 - **NPC-Verkehr:** NPC-Bewohner und Besucher nutzen die Verkehrsmittel selbstständig passend zu ihren Zielen und Tagesabläufen.
 - **Spieler:** Spieler können die Züge als reguläre Passagiere nutzen.
-- **Stadtunterschiede:** Streckenführung, Stationendesign und Liniennetz werden an die jeweilige Stadt angepasst. In Lunaria werden die Anlagen in die Mondstadt und ihre Kuppel- beziehungsweise Druckbereiche integriert.
+- **Stadtunterschiede:** Streckenführung, Stationendesign und Liniennetz werden an die jeweilige Stadt angepasst. In New Luno City werden die Anlagen in die Mondstadt und ihre Kuppel- beziehungsweise Druckbereiche integriert.
 
 Die U-Bahnen und Monorails sind als geplantes Stadtverkehrssystem vorgesehen und noch nicht implementiert.
 
@@ -124,7 +124,7 @@ Die U-Bahnen und Monorails sind als geplantes Stadtverkehrssystem vorgesehen und
 
 Die Geräuschkulisse soll sich abhängig davon verändern, ob sich Spieler innerhalb eines druckbeaufschlagten Bereichs oder draußen im Vakuum befinden.
 
-- Außerhalb der Druckkuppeln von LUNARIA und auf der Mondoberfläche werden Umgebungsgeräusche stark gedämpft beziehungsweise passend zur Vakuumumgebung ausgeblendet.
+- Außerhalb der Druckkuppeln von NEW LUNO CITY und auf der Mondoberfläche werden Umgebungsgeräusche stark gedämpft beziehungsweise passend zur Vakuumumgebung ausgeblendet.
 - Im Raumanzug bleiben ausgewählte eigene Geräusche hörbar, darunter Atemgeräusche und gedämpfte Schritt- beziehungsweise Stiefelvibrationen.
 - Funkkommunikation mit Axo und anderen Crewmitgliedern bleibt über den Raumanzug-Kommunikationskanal hörbar.
 - Beim Durchqueren einer Luftschleuse kehrt die normale Geräuschkulisse des Innenraums passend zum Druckaufbau zurück.
@@ -133,14 +133,14 @@ Die Geräuschkulisse soll sich abhängig davon verändern, ob sich Spieler inner
 Das Akustiksystem ist geplant und noch nicht implementiert.
 
 
-**Name der großen Mondstadt: LUNARIA**
+**Name der großen Mondstadt: NEW LUNO CITY**
 
-LUNARIA ist die große futuristische Metropole auf dem Mond. Sie soll als bedeutender bewohnter Standort mit Wohnkuppeln, Stadtvierteln, Forschungszentren, Bergbauanlagen und einem eigenen Raumhafen entstehen. Die Stadt ist in das Raumverkehrsnetz zwischen Overworld und ASTRA SPACE HUB eingebunden.
+NEW LUNO CITY ist die große futuristische Metropole auf dem Mond. Sie soll als bedeutender bewohnter Standort mit Wohnkuppeln, Stadtvierteln, Forschungszentren, Bergbauanlagen und einem eigenen Raumhafen entstehen. Die Stadt ist in das Raumverkehrsnetz zwischen Overworld und ASTRAL SPACE HUB eingebunden.
 
 ### Offizielle Stadtlogos
 
 - **ZENITHPOLIS:** Das Logo zeigt eine futuristische Skyline mit einem besonders hohen zentralen Wolkenkratzer. Die Farbgestaltung verwendet Blau, Silber und Gold und unterstreicht den modernen, bedeutenden Charakter der großen Overworld-Metropole.
-- **LUNARIA:** Das Logo zeigt eine Mondsichel über einer futuristischen Kuppelstadt. Silber und Hellblau prägen das Design und stellen den Bezug zur Mondstadt her.
+- **NEW LUNO CITY:** Das Logo zeigt eine Mondsichel über einer futuristischen Kuppelstadt. Silber und Hellblau prägen das Design und stellen den Bezug zur Mondstadt her.
 
 
 Eine eigene Mondwelt mit:
@@ -212,7 +212,7 @@ Die Dimension `schal_space_program:moon` verwendet jetzt einen eigenen registrie
 
 ### Kleinere Städte und Siedlungen – zufällig generierte Namen
 
-Neben ZENITHPOLIS und LUNARIA gibt es kleinere Städte, Siedlungen und Außenposten. Ihre Namen werden bei der Weltgenerierung zufällig aus passenden Namensbausteinen zusammengesetzt. Die folgenden Namen sind Beispiele für mögliche Generierungen und keine fest platzierten Hauptstädte:
+Neben ZENITHPOLIS und NEW LUNO CITY gibt es kleinere Städte, Siedlungen und Außenposten. Ihre Namen werden bei der Weltgenerierung zufällig aus passenden Namensbausteinen zusammengesetzt. Die folgenden Namen sind Beispiele für mögliche Generierungen und keine fest platzierten Hauptstädte:
 
 **Overworld – mögliche Städtenamen:**
 - Aetherfall
@@ -242,9 +242,9 @@ Im Universum gibt es sechs große Fraktionen, die eigene NPC-Mitglieder, Interes
 
 - **THE FIRST EXPANSE**
 - **NOVA LEGION**
-- **BLUE HORIZON**
+- **BLUE ASCENDANCY**
 - **SOLAR FRONT**
-- **STARWARDEN**
+- **STARFORGE**
 - **THE OUTER RING**
 
 Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter ausgearbeitet. Fraktionen können miteinander konkurrieren, Bündnisse eingehen, kooperieren oder in besonderen dynamischen Kriegsereignissen gegeneinander kämpfen.
@@ -254,9 +254,9 @@ Die genaue Spezialisierung und politische Ausrichtung jeder Fraktion wird weiter
 
 - **SOLAR FRONT:** Das Logo zeigt eine Sonne als zentrales Symbol.
 - **NOVA LEGION:** Das Logo zeigt eine Supernova als zentrales Symbol.
-- **STARWARDEN:** Das Logo zeigt einen silbernen Stern innerhalb eines Schildes. Der Stern steht für Weltraum und Orientierung, der Schild für Schutz und Verteidigung. Cyanfarbene Akzente können den futuristischen Look ergänzen.
+- **STARFORGE:** Das Logo zeigt einen silbernen Stern innerhalb eines Schildes. Der Stern steht für Weltraum und Orientierung, der Schild für Schutz und Verteidigung. Cyanfarbene Akzente können den futuristischen Look ergänzen.
 - **THE FIRST EXPANSE:** Das Logo zeigt Zenithpolis als zentrales Motiv.
-- **BLUE HORIZON:** Das Logo zeigt einen blauen Himmel mit einer strahlenden Sonne als zentrales Motiv.
+- **BLUE ASCENDANCY:** Das Logo zeigt einen blauen Himmel mit einer strahlenden Sonne als zentrales Motiv.
 - **THE OUTER RING:** Das Logo zeigt einen Planeten mit deutlich sichtbaren Ringen – angelehnt an einen Saturn.
 
 Weitere Fraktionslogos werden festgelegt, sobald ihre Designs entschieden sind.
@@ -591,12 +591,12 @@ Die Außenkamera kann um das Schiff gedreht und gezoomt werden. Sie folgt der ta
 
 ### Raumanzüge und Sauerstoff-Management
 
-Auf dem Mond und bei Weltraum-Spaziergängen außerhalb von Astra Space Hub benötigen Spieler und NPCs geeignete Raumanzüge. Raumanzüge verfügen über einen begrenzten Sauerstoffvorrat, der während des Aufenthalts außerhalb sicherer, unter Druck stehender Bereiche verbraucht wird.
+Auf dem Mond und bei Weltraum-Spaziergängen außerhalb von Astral Space Hub benötigen Spieler und NPCs geeignete Raumanzüge. Raumanzüge verfügen über einen begrenzten Sauerstoffvorrat, der während des Aufenthalts außerhalb sicherer, unter Druck stehender Bereiche verbraucht wird.
 
 - Raumanzüge schützen vor der lebensfeindlichen Umgebung auf dem Mond und im freien Weltraum.
 - Der Sauerstoffvorrat ist begrenzt und muss rechtzeitig nachgefüllt werden.
-- Astra Space Hub erhält Luftschleusen und Sauerstoff-Nachfüllstationen.
-- Lunarias bewohnbare Kuppeln und Außenbereiche erhalten eigene Luftschleusen und Nachfüllmöglichkeiten.
+- Astral Space Hub erhält Luftschleusen und Sauerstoff-Nachfüllstationen.
+- New Luno Citys bewohnbare Kuppeln und Außenbereiche erhalten eigene Luftschleusen und Nachfüllmöglichkeiten.
 - Das Verlassen und Betreten sicherer Bereiche soll über passende Schleusenabläufe erfolgen.
 - Sauerstoffverbrauch und Nachfüllung sollen für Spieler und NPCs nachvollziehbar und performant simuliert werden.
 
@@ -1114,7 +1114,7 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 Spieler erhalten ein digitales Reise-Logbuch, das besuchte Raumhäfen, Städte und Außenposten dokumentiert.
 
 - Beim Einchecken, bei der Zollkontrolle oder bei der Ankunft kann ein digitaler Bordkarten- beziehungsweise Reiseeintrag erstellt werden.
-- Besuchte Ziele wie ZENITHPOLIS, ASTRA SPACE HUB und LUNARIA erhalten eigene Einträge oder Stempel.
+- Besuchte Ziele wie ZENITHPOLIS, ASTRAL SPACE HUB und NEW LUNO CITY erhalten eigene Einträge oder Stempel.
 - Spätere Ziele, darunter Mars und abgelegene Außenposten, können ebenfalls gesammelt werden.
 - Einträge können Reisezeit, Ziel, Route und besuchte Einrichtung festhalten.
 - Spieler können ihre gesammelten Reiseeinträge mit Freunden vergleichen und sehen, wer bereits mehr oder abgelegenere Orte besucht hat.
