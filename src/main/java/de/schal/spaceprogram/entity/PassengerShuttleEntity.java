@@ -161,7 +161,7 @@ public final class PassengerShuttleEntity extends Entity {
                 if (!this.getPassengerList().isEmpty()) {
                     // Remember that the shuttle has actually been boarded.
                     this.hadPassengers = true;
-                    this.dataTracker.set(ANIMATION_TICK, 100);
+                    this.dataTracker.set(ANIMATION_TICK, 0);
                 } else if (this.hadPassengers) {
                     // Depart only after everyone has left the shuttle.
                     tick++;
