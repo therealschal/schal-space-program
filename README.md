@@ -106,6 +106,21 @@ Eine eigene Mondwelt mit:
 
 Mondbasen sollen Handel, Forschung, Reparaturen, Versorgung und Expeditionen unterstützen.
 
+### Dynamische Fußspuren und Regolith-Partikel
+
+Die lockere Regolith-Oberfläche (Mondgestein/Mondsand) soll dynamische Spuren von Spielern und NPCs aufnehmen:
+
+- Spieler hinterlassen beim Laufen erkennbare Stiefelabdrücke im Regolith.
+- Auch laufende NPCs hinterlassen passende Fußspuren.
+- Die Abdrücke orientieren sich an Bewegungsrichtung und Schrittfolge.
+- Beim Auftreten werden kleine Regolith-Partikel aufgewirbelt.
+- Beim Springen und Landen kann eine etwas größere, kurzlebige Staubwolke entstehen.
+- Die Partikel sollen sich passend zur geringeren Mondgravitation bewegen.
+- Rover können später eigene Reifenspuren und Staubaufwirbelungen hinterlassen.
+- Spuren entstehen nur auf geeignetem lockerem Regolith, nicht auf massivem Mondstein.
+- Anzahl, Lebensdauer und Aktualisierung der Spuren sowie Partikeleffekte werden begrenzt, damit das System auch auf schwächerer Hardware performant bleibt.
+
+Diese Effekte sind geplant und noch nicht implementiert.
 
 ### Mondhöhlen, Mond-Erze und Weltraum-Schmiedeamboss
 
@@ -1014,6 +1029,24 @@ Geplante Maßnahmen:
 - Einstellbare Leistungsstufen und Simulationsbudgets.
 - Server-authoritative Zustände und clientseitige Darstellung von Animationen.
 - Messung von Server-Tickzeit und Client-Framerate.
+
+### Geplante Grafikmodi
+
+Zusätzlich zu den Simulationsbudgets soll es später auswählbare Grafikmodi geben. Beide Modi verwenden dieselbe Spielwelt und dieselben Gameplay-Systeme; sie unterscheiden sich nur in der clientseitigen Darstellung.
+
+**Performance-Modus:**
+- Für schwächere Geräte ausgelegt.
+- Die Erde am Mondhimmel wird als leichtgewichtige 2D-Darstellung gerendert.
+- Partikel- und Grafikeffekte werden sparsam eingesetzt.
+- Visuelle Details und Effekte werden so begrenzt, dass die Framerate möglichst stabil bleibt.
+
+**Advanced-Modus:**
+- Für leistungsfähigere Geräte.
+- Die Erde am Mondhimmel wird als detaillierter 3D-Planet dargestellt.
+- Höher aufgelöste Texturen und zusätzliche visuelle Details.
+- Aufwendigere Partikel und Grafikeffekte, soweit die Hardware sie bewältigt.
+
+Die Auswahl soll manuell möglich sein; eine optionale automatische Empfehlung anhand der verfügbaren Hardware kann später ergänzt werden. Der Advanced-Modus ist eine spätere Grafik-Erweiterung und keine Voraussetzung für V1. Die Grafikmodi sind geplant und noch nicht implementiert.
 
 ---
 
