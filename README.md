@@ -1108,6 +1108,48 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 ---
 
+## Schal Industries – Online-Bestellungen und persönliche Lieferungen
+
+Über den **In-Home-Laptop** können Spieler Produkte bei Schal Industries bestellen, Lieferungen verfolgen und frühere Bestellungen einsehen. Bestellte Waren werden von Cargo Ships transportiert und durch Liefermitarbeiter zugestellt.
+
+### Lieferarten
+
+- **Hauslieferung:** Das Cargo Ship landet an einem geeigneten Ort in der Nähe des Hauses. Ein Liefermitarbeiter nimmt das Paket und bringt es bis zur Haustür.
+- **Hangar-Lieferung:** Große oder sperrige Waren – insbesondere Möbel – werden grundsätzlich zum Hangar des Spielers geliefert. Die Möbel werden nicht einfach vor der Tür abgestellt.
+
+### Persönliche Hauslieferung
+
+1. Das Cargo Ship landet an einem geeigneten Lieferpunkt.
+2. Ein Mitarbeiter holt das Paket aus dem Schiff und geht zur Haustür.
+3. Der Mitarbeiter klingelt und wartet, ob der Spieler die Tür öffnet.
+4. Ist der Spieler da, wird das Paket persönlich übergeben.
+5. Ist niemand erreichbar, legt der Mitarbeiter das Paket an einem geeigneten, sicheren Ablageplatz ab und meldet die Zustellung.
+6. Der In-Home-Laptop erhält eine Benachrichtigung mit Bestellnummer und Lieferstatus.
+
+### Möbeltransport zum Hangar – gemeinsames Trage-Minispiel
+
+Bei einer Möbelbestellung wird die Lieferung zum Hangar gebracht. Ist der Spieler dort anwesend, tragen die Liefermitarbeiter das Möbelstück gemeinsam mit ihm zum gewünschten Ablage- beziehungsweise Aufstellort.
+
+- Die Mitarbeiter sprechen den Spieler an und fragen, ob er beim Tragen helfen möchte.
+- Beim gemeinsamen Transport startet ein kleines kooperatives Minispiel.
+- Spieler und Mitarbeiter müssen das Möbelstück gemeinsam und abgestimmt bewegen, beispielsweise durch passende Eingaben und das Beachten von Hindernissen auf dem Weg.
+- Gute Zusammenarbeit sorgt für einen ruhigeren, schnelleren Transport. Unkoordiniertes Tragen kann den Transport verlangsamen oder einen kurzen Stopp zum Neu-Ausrichten auslösen.
+- Das Minispiel soll fair und entspannt bleiben: Es gibt keinen Zeitdruck, der die Lieferung dauerhaft scheitern lässt.
+- Am Ziel wird das Möbelstück abgestellt; je nach Produkt kann anschließend die gewünschte Position ausgewählt oder das Möbel gemeinsam ausgerichtet werden.
+- Ist der Spieler bei der Hangar-Lieferung nicht anwesend, stellen die Mitarbeiter die Möbel ordentlich in einem festgelegten Lieferbereich des Hangars ab und senden eine Benachrichtigung.
+
+### Lieferstatus und NPC-Abläufe
+
+- Der In-Home-Laptop zeigt Bestellstatus, voraussichtliche Ankunft und abgeschlossene Lieferungen an.
+- Liefermitarbeiter holen Waren aus dem Cargo Ship, führen die Zustellung aus und melden den Abschluss ihrer Tour.
+- Nach der Lieferung kehren sie zum Schiff zurück; das Cargo Ship kann anschließend wieder abfliegen.
+- Große oder sperrige Produkte werden automatisch als Hangar-Lieferung eingeplant.
+- Lieferungen und NPC-Abläufe in nicht geladenen Bereichen werden ressourcenschonend im Hintergrund simuliert.
+
+Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltransport-Minispiels ist **geplant und noch nicht implementiert**.
+
+---
+
 # 14. Benutzeroberfläche und Terminals
 ### Digitale Bordkarten, Reise-Pass und Besucherstempel
 
@@ -1247,6 +1289,7 @@ Die eigene Fabric-Mod soll in getrennte, erweiterbare Module gegliedert werden.
 | Axo | KI-Begleiter, Befehle, Inventar und Karriere |
 | Crew | Rollen, Schichtpläne, Einstellung und Verwaltung |
 | Fracht | Container, Lager, Lieferungen und Logistik |
+| Schal Industries | Online-Bestellungen, Cargo-Ship-Lieferungen, Hauszustellung und gemeinsamer Möbeltransport |
 | Wirtschaft | Händler, Preise, Nachfrage und Handelsrouten |
 | Karriere | Berufe, Erfahrung, Credits, Verträge und Ruf |
 | Bekanntheit | Besucher, Fans, Bewunderer und rufbasierte NPC-Reaktionen |
