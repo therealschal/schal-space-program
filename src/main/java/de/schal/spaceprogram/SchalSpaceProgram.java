@@ -8,6 +8,7 @@ import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.item.ModItems;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
 import de.schal.spaceprogram.worldgen.MoonChunkGenerator;
+import de.schal.spaceprogram.worldgen.SpaceChunkGenerator;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -34,6 +35,8 @@ public final class SchalSpaceProgram implements ModInitializer {
         ModItems.register();
         Registry.register(Registries.CHUNK_GENERATOR,
                 Identifier.of(MOD_ID, "moon"), MoonChunkGenerator.CODEC);
+        Registry.register(Registries.CHUNK_GENERATOR,
+                Identifier.of(MOD_ID, "space"), SpaceChunkGenerator.CODEC);
         ModScreenHandlers.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
                 entries -> {
