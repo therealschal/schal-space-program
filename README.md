@@ -1188,11 +1188,12 @@ Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltranspo
 - ATC sieht diese bereits angegebenen Informationen in der Liefermeldung. Der ATC-Spieler muss den angegebenen Hangar und die Raumnummer prüfen beziehungsweise für die Ankunft zuweisen und die Lieferdaten anschließend an **Schal Industries** weiterleiten.
 - Dadurch weiß das Cargo Ship, für welche Person und welchen Hangar beziehungsweise Raum die Bestellung bestimmt ist. ATC koordiniert weiterhin den passenden Landeplatz und den anfliegenden Cargo-Ship-Verkehr.
 - Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
-- **Spieler im ATC-Beruf übernehmen diese Aufgabe nur, wenn NPC-ATC sie nicht bereits selbst erledigt hat.** Ist ein NPC-ATC zuständig und hat die Bestellung vollständig zugeordnet und an Schal Industries weitergeleitet, muss der Spieler nichts doppelt bearbeiten.
-- Ist kein NPC-ATC verfügbar oder hat NPC-ATC die Meldung noch nicht bearbeitet, muss der ATC-Spieler die Bestellung übernehmen: Namen der bestellenden Person prüfen, deren Hangar und Raumnummer auswählen und die bestätigten Lieferdaten an Schal Industries senden.
+- **NPC-Besteller können ihre Lieferdaten selbst angeben:** Bei einer Bestellung können sie ihren Namen beziehungsweise ihre Identität sowie den gewünschten Hangar und die zugehörige Raumnummer direkt übermitteln.
+- Sind alle Angaben vollständig und hat das NPC-Bestellsystem die Lieferdaten bereits korrekt an Schal Industries übermittelt, muss der ATC-Spieler nichts erneut eintragen.
+- **Fehlen die Angaben, wurden sie nicht übermittelt oder konnte der NPC die Zuordnung nicht selbst abschließen, muss ATC übernehmen:** Der ATC-Spieler sieht den Namen des Bestellers, wählt dessen Hangar und trägt die passende Raumnummer ein. Anschließend sendet er diese Lieferzuordnung an Schal Industries.
 - Ignoriert der Spieler eine noch offene, bearbeitbare Meldung ohne gültigen Grund, erhält er **Minuspunkte für seine ATC-Leistung**. Die Bewertung berücksichtigt, ob tatsächlich Zeit und Gelegenheit zur Bearbeitung bestanden und ob Sicherheitsgründe oder ein Notfall Vorrang hatten.
-- Eine korrekt abgeschlossene Koordination zählt positiv zur ATC-Leistungsbewertung. NPC-ATC und Spieler-ATC sollen dieselbe Aufgabe nicht doppelt erledigen.
-- Die ATC-Meldung und die Lieferkoordination gelten auch für NPC-Bestellungen und NPC-gesteuerte Cargo Ships.
+- Eine korrekt abgeschlossene Koordination zählt positiv zur ATC-Leistungsbewertung. Bereits vollständig übermittelte NPC-Angaben werden nicht doppelt bearbeitet.
+- Das gilt für Bestellungen von NPCs und Spielern sowie für die dazugehörigen Schal-Industries-Cargo-Ships.
 
 ---
 
