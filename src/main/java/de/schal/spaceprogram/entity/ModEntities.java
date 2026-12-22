@@ -12,7 +12,7 @@ public final class ModEntities {
             Registries.ENTITY_TYPE,
             Identifier.of(SchalSpaceProgram.MOD_ID, "passenger_shuttle"),
             EntityType.Builder.create(PassengerShuttleEntity::new, SpawnGroup.MISC)
-                    .dimensions(16.0F, 5.0F)
+                    .dimensions(14.0F, 5.0F)
                     .maxTrackingRange(128)
                     .trackingTickInterval(3)
                     .build("schal_space_program:passenger_shuttle")
