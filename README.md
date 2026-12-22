@@ -557,6 +557,20 @@ Das System soll Erkundung und Außenmissionen planbarer machen, ohne unnötige W
 
 ## 3.6 Freundschaften, Crew-Wohnungen und Einladungen
 
+### Bord-Entertainment und Kantine
+
+Auch während längerer Flüge sollen Passagiere und Crew das Schiff als bewohnten Ort erleben können. Dafür erhalten größere Schiffe Aufenthaltsbereiche und einfache Unterhaltungsmöglichkeiten.
+
+- Eine Kantine bietet Weltraum-Proviant und passende Getränke an.
+- Spieler und NPC-Crewmitglieder können während geeigneter Flugphasen essen und Zeit in Gemeinschaftsbereichen verbringen.
+- Ein Schiffscomputer bietet kleine, optionale Minispiele zur Unterhaltung an.
+- Eine Live-Flugkarte zeigt die Route sowie bekannte aktive Schiffe und den Verkehr im System.
+- Die Flugkarte aktualisiert sich mit den verfügbaren Verkehrsdaten und kann zur Orientierung und Beobachtung genutzt werden.
+- Kantine, Computer und Gemeinschaftsbereiche sollen in begehbaren Schiffen als echte interaktive Räume umgesetzt werden.
+
+Die Funktionen sollen während Langstreckenflügen – etwa zur Mondwelt und in einer späteren Mars-Erweiterung – für mehr Bordleben sorgen. Sie dürfen die eigentliche Flugsteuerung durch den NPC-Captain nicht ersetzen und sollen die Leistung auf schwächeren Geräten berücksichtigen.
+
+
 Crew-Mitglieder sind nicht nur Arbeitskräfte, sondern können echte Freunde des Spielers werden. Beziehungen entwickeln sich durch gemeinsame Reisen, Gespräche, Missionen und den Alltag an Bord.
 
 - Jedes Crew-Mitglied kann eine eigene Persönlichkeit, Vorlieben, Interessen und eine individuelle Beziehung zum Spieler besitzen.
@@ -954,6 +968,21 @@ Medizinische Abläufe werden ohne grafische Verletzungsdarstellung umgesetzt und
 ---
 
 # 12. Mechaniker, Wartung und Bergung
+
+## 12.1 Schrottsammler und Schiffsw rack-Bergung
+
+Nach Fraktionskämpfen, Schiffsabstürzen oder Meteoritenschauern können Wrackteile im Orbit treiben oder auf dem Mond zurückbleiben. Spieler und NPCs können solche Fundstellen mit geeigneten Bergungs- und Schrottsammlerschiffen untersuchen und verwerten.
+
+- Der Schrottsammler ist ein eigener spielbarer Beruf für Spieler und NPCs.
+- Bergungsschiffe können Wrackteile sichern und verwertbare Komponenten ausbauen.
+- Mögliche Funde sind alte Reaktorkerne, Schildkomponenten, Metalllegierungen und andere Schiffsteile.
+- Geborgene Materialien und Komponenten können an Werften, Händler oder Fraktionen verkauft oder für Reparaturen und andere Projekte verwendet werden.
+- Art und Wert der Beute hängen vom Wrack, seinem Zustand und seiner Herkunft ab.
+- Spezialisierte Bergungsschiffe verschiedener Hersteller und Fraktionen sind vorgesehen, beispielsweise Modelle von IRONCLAD Industries.
+- Bergungsaufträge können nach Kriegen, Abstürzen und Weltraumereignissen entstehen.
+
+Bergung soll mit dem bestehenden Fracht-, Wirtschafts-, Fraktions- und Wartungssystem verbunden sein. Seltene Komponenten sollen besondere Funde bleiben und nicht garantiert in jedem Wrack vorkommen.
+
 
 Mechaniker-Berufe sind für Spieler und NPCs verfügbar.
 
