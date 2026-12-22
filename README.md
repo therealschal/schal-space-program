@@ -1147,6 +1147,18 @@ Ein erfolgreicher Build ist nicht automatisch ein bestätigter Ingame-Fix. Unbes
 
 V1 konzentriert sich auf den vollständigen Funktionsumfang, der in den vorherigen Abschnitten dieser README beschrieben ist. Die folgenden Erweiterungen sind für spätere Versionen vorgesehen und gehören ausdrücklich **nicht** zum V1-Umfang.
 
+## Fest eingeplante Gewitter auf der Erde
+
+Gewitter auf der Overworld gehören fest zum geplanten Funktionsumfang von SCHAL SPACE PROGRAM. Sie werden unabhängig davon aufgenommen, ob die spätere optionale Tornado-/Staubwirbel-Erweiterung für die Erde umgesetzt wird.
+
+- Gewitter können die Sicht und die Wetterbedingungen an Raumhäfen beeinflussen.
+- ATC kann Starts und Landungen bei gefährlichen Bedingungen verzögern oder vorübergehend ablehnen.
+- NPC-Piloten reagieren vorsichtiger, warten auf bessere Bedingungen oder nutzen geeignete Ausweichlandeplätze.
+- Passagiere erhalten Informationen über Verspätungen; Frachttransporte können sich ebenfalls verzögern.
+- Wetter und Flugverkehr sollen zusammenarbeiten, damit Gewitter spürbare, aber faire Auswirkungen auf den Betrieb haben.
+
+Diese Gewitter sind fest eingeplant und keine optionale Community-Abstimmung. Die genaue Umsetzung und Versionszuordnung wird im Entwicklungsverlauf festgelegt.
+
 ## V2 – Mars-Erweiterung
 
 Nach V1 soll eine eigene Mars-Erweiterung folgen. Mars erhält eine eigene Welt beziehungsweise Dimension mit passenden Landschaften, Erkundungsorten und einem eigenständigen Wettersystem.
