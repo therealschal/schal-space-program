@@ -51,7 +51,9 @@ public final class SpaceChunkGenerator extends ChunkGenerator {
             StructureAccessor structureAccessor,
             Chunk chunk
     ) {
-        // Deliberately leave every block as air.
+        // Keep the surrounding dimension empty, but generate the orbital set piece
+        // deterministically in the chunks that intersect the Earth and station.
+        SpaceStationGenerator.generate(chunk);
         return CompletableFuture.completedFuture(chunk);
     }
 
