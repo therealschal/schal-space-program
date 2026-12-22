@@ -1186,6 +1186,9 @@ Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltranspo
 - **ATC erhält automatisch eine Liefermeldung**, sobald eine Schal-Industries-Bestellung für den jeweiligen Raumhafen, Hangar oder Landeplatz eingeht.
 - Die Meldung enthält mindestens den vorgesehenen Lieferort und die relevanten Lieferinformationen. ATC kann dadurch einen passenden Landeplatz beziehungsweise Hangar einplanen und den anfliegenden Cargo-Ship-Verkehr koordinieren.
 - Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
+- **Spieler im ATC-Beruf übernehmen diese Aufgabe selbst:** Geht eine Schal-Industries-Liefermeldung ein, muss der ATC-Spieler sie bearbeiten, den Lieferverkehr koordinieren und dem Cargo Ship einen geeigneten Landeplatz beziehungsweise Hangar zuweisen oder freigeben.
+- Ignoriert der Spieler die Meldung oder lässt eine bearbeitbare Lieferung ohne gültigen Grund unbearbeitet, erhält er **Minuspunkte für seine ATC-Leistung**. Die Bewertung berücksichtigt, ob tatsächlich Zeit und Gelegenheit zur Bearbeitung bestanden und ob Sicherheitsgründe oder ein Notfall Vorrang hatten.
+- Eine korrekt koordinierte Lieferung zählt positiv zur ATC-Leistungsbewertung. NPC-ATC übernimmt die Koordination, wenn kein Spieler für den betreffenden Kontrollbereich zuständig ist.
 - Die ATC-Meldung und die Lieferkoordination gelten auch für NPC-Bestellungen und NPC-gesteuerte Cargo Ships.
 
 ---
