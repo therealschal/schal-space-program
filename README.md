@@ -1142,7 +1142,37 @@ Jeder Bugfix erhält einen nachvollziehbaren Status:
 
 Ein erfolgreicher Build ist nicht automatisch ein bestätigter Ingame-Fix. Unbestätigte Änderungen werden nicht als vollständig behoben ausgegeben.
 
-# 20. Build und Entwicklung
+
+# 20. Roadmap nach V1
+
+V1 konzentriert sich auf den vollständigen Funktionsumfang, der in den vorherigen Abschnitten dieser README beschrieben ist. Die folgenden Erweiterungen sind für spätere Versionen vorgesehen und gehören ausdrücklich **nicht** zum V1-Umfang.
+
+## V2 – Mars-Erweiterung
+
+Nach V1 soll eine eigene Mars-Erweiterung folgen. Mars erhält eine eigene Welt beziehungsweise Dimension mit passenden Landschaften, Erkundungsorten und einem eigenständigen Wettersystem.
+
+Geplante Mars-Wetterfunktionen:
+
+- Ein eigenes Wettersystem, das unabhängig vom Wetter der Overworld und des Mondes arbeitet.
+- Regionale Unterschiede bei Wetter und Wind.
+- Staubstürme mit veränderter Sicht und Auswirkungen auf Außenaktivitäten.
+- Staubablagerungen und weitere passende Umwelteffekte.
+- Staubwirbel und tornadoähnliche Mars-Wetterereignisse, sofern sie technisch sinnvoll und performant umgesetzt werden können.
+- Wetterabhängige Anpassungen für Raumhäfen und Flugbetrieb, zum Beispiel Einschränkungen bei besonders schlechter Sicht.
+
+Die konkreten Wettertypen und ihre Auswirkungen werden während der V2-Entwicklung ausgearbeitet. Mars und sein Wettersystem sind nachgelagerte Erweiterungen und keine Voraussetzung für V1.
+
+## V2.1 – Optionale Wetter-Erweiterung für die Erde
+
+Wenn die tornadoähnlichen Staubwirbel auf dem Mars technisch gut funktionieren und Spieler sich eine entsprechende Erweiterung für die Erde wünschen, kann das System in V2.1 angepasst und auf der Overworld ergänzt werden.
+
+- Die Übertragung auf die Erde ist abhängig von technischer Umsetzbarkeit und dem Feedback der Spieler.
+- Das Erd-Wettersystem soll dabei passend zur Overworld umgesetzt werden und nicht einfach die Mars-Wetterkonfiguration übernehmen.
+- Mögliche Auswirkungen auf Sicht, Raumhafenbetrieb und ATC werden bei der Umsetzung berücksichtigt.
+
+Die Erweiterung ist ausdrücklich optional und noch nicht fest zugesagt. Sie wird erst nach V2 und anhand der Spielerwünsche entschieden.
+
+# 21. Build und Entwicklung
 
 Voraussetzungen:
 
@@ -1162,7 +1192,7 @@ GitHub Actions baut das Projekt bei entsprechenden Pushes und stellt das erzeugt
 
 ---
 
-# 21. Aktuelle Tests
+# 22. Aktuelle Tests
 
 ## Job Terminal
 
