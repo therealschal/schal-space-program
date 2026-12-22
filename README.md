@@ -33,6 +33,19 @@ Kleinere Entwicklungs- und Build-Tests finden währenddessen weiterhin statt. De
 
 ## 1.1 Raumhäfen auf der Erde / Overworld
 
+### Raumhafen-Gastronomie und Spezialitäten
+
+Die Restaurants und Kantinen in Zenithpolis, Lunaria und Astra Space Hub bieten regionale Speisen und Getränke an. Einige Spezialitäten können kleine, zeitlich begrenzte Vorteile für den nächsten Einsatz gewähren.
+
+- Regionale Weltraum-Spezialitäten, beispielsweise Mond-Kristall-Drinks oder spezielle Schwerelosigkeits-Rationen.
+- Kleine, nützliche Buffs können etwa den Sauerstoffverbrauch eines Raumanzugs reduzieren oder Reparaturarbeiten beschleunigen.
+- Effekte, Dauer und Stärke hängen von der jeweiligen Speise oder dem Getränk ab.
+- Buffs sollen ergänzend wirken und keine Ausrüstung, Fähigkeiten oder Teamarbeit ersetzen.
+- Die Angebote unterscheiden sich je nach Standort und können Teil der lokalen Wirtschaft und NPC-Routinen sein.
+
+Die Effekte sollen ausgewogen und klar angezeigt werden. Mehrere gleiche Effekte sollen nicht unbegrenzt stapelbar sein.
+
+
 Es soll mehrere Größen und Klassen von Raumhäfen geben:
 
 - **Klasse 1 – Außenposten:** kleiner Außenposten mit einem Landeplatz, Lager und wenigen NPCs.
@@ -357,6 +370,21 @@ Jedes regulär betriebene Spielerschiff benötigt einen NPC-Captain/Piloten und 
 - Ein Schiff ohne Commander kann keine normale spielergesteuerte Flottenmission beginnen.
 
 ## 2.4 Schiffseigentum und Flotten
+
+### Schiffsversicherung und Blackbox-Nachweise
+
+Eigene Schiffe können gegen bestimmte Schäden und Totalverluste versichert werden. Der Versicherungsschutz muss vor einem Vorfall abgeschlossen werden und hängt vom gewählten Vertrag ab.
+
+- Versicherungsverträge können unterschiedliche Deckung, Selbstbeteiligungen und Kosten besitzen.
+- Nach einem versicherten Verlust kann die Versicherung einen Nachweis zum Unfallhergang verlangen.
+- Dafür kann die Blackbox des Schiffs aus dem Wrack geborgen und bei einer zuständigen Stelle ausgewertet werden.
+- Blackbox-Daten enthalten beispielsweise Flugroute, Systemstatus und aufgezeichnete Warnmeldungen vor dem Vorfall.
+- Die Daten helfen dabei, Unfälle, technische Defekte und absichtliche Beschädigungen voneinander zu unterscheiden.
+- Spieler können Bergungsaufträge annehmen oder selbst zum Wrack fliegen, um die Blackbox zu sichern.
+- Ohne verwertbare Nachweise kann sich die Prüfung verzögern oder die Auszahlung je nach Vertrag eingeschränkt sein.
+
+Versicherung, Wrackbergung und Blackbox-Auswertung sollen mit dem Schiffsbesitz, dem Schrottsammler-Beruf und dem Fraktionssystem zusammenarbeiten.
+
 
 Spieler können Schiffe mit Ingame-Credits erwerben, zum Beispiel über Händler, Terminals und Aufträge.
 
@@ -934,6 +962,21 @@ Für Performance werden nur wenige wichtige Teile als echte bewegliche Objekte s
 
 # 11. Rettung, Medizin und Notfallsystem
 
+## 11.1 Notfall-Evakuierung und Rettungskapseln im Multiplayer
+
+Schiffe erhalten für schwere Notfälle geeignete Rettungskapseln. Wenn ein Schiff im Koop-Modus stark beschädigt wird und kritische Systeme – beispielsweise der Reaktor – einen gefährlichen Zustand erreichen, kann die Crew gemeinsam evakuiert werden.
+
+- Spieler und NPC-Crew können bei einem geeigneten Notfall die Rettungskapseln erreichen und das Schiff verlassen.
+- Rettungskapseln bringen ihre Insassen in einen sicheren Abstand zum beschädigten Schiff.
+- Über den Notruf-Funk können die Überlebenden ihre Position und den Rettungsbedarf melden.
+- NPC-Rettungsschiffe können auf den Notruf reagieren und die Gruppe aufnehmen.
+- Andere Spieler und befreundete Crews können ebenfalls zur Hilfe kommen und eine Bergung durchführen.
+- Gerettete Spieler können anschließend zu einem Raumhafen oder einer geeigneten Station transportiert werden.
+- Rettungskapseln, Notrufe und Rettungsstatus müssen im Multiplayer für alle Beteiligten synchronisiert sein.
+
+Die Evakuierung soll eine koordinierte Koop-Situation schaffen. Sie ist kein Ersatz für vorbeugende Wartung, Sicherheitsabläufe oder eine funktionierende Rettungsorganisation.
+
+
 Spieler und NPCs können Notrufe senden.
 
 Ein Notruf enthält unter anderem:
@@ -997,6 +1040,21 @@ Mechaniker-Berufe sind für Spieler und NPCs verfügbar.
 ---
 
 # 13. Mond-Erkundung und Rover
+
+## 13.1 Astronomie- und Tiefenraum-Scanner
+
+Forschungsschiffe erhalten Teleskop- und Scannerterminals, mit denen Spieler und NPC-Forschungsteams den Orbit und den Mond nach interessanten Entdeckungen absuchen können.
+
+- Scans können vom Orbit oder von geeigneten Standorten auf dem Mond durchgeführt werden.
+- Mögliche Entdeckungen sind bislang unbekannte Anomalien, verlassene oder treibende Geisterschiffe und seltene Asteroidenfelder.
+- Entdeckungen werden mit Koordinaten, Scan-Daten und einer Einschätzung der Fundart dokumentiert.
+- Spieler können verwertbare Entdeckungsdaten an Bergungsunternehmen, Bergbaufirmen oder Forschungseinrichtungen verkaufen.
+- Bergungs- und Bergbauunternehmen können daraus neue Aufträge und Fundstellen ableiten.
+- Forschungsschiffe von Herstellern wie ORBITAL Frontier können für solche Missionen spezialisiert sein.
+- Seltene Funde sollen nicht bei jedem Scan garantiert sein; Scannerqualität, Gebiet und Auftrag beeinflussen die Ergebnisse.
+
+Das System verbindet Erkundung, Forschung, Bergung und Wirtschaft und soll auch für NPC-Forschungsschiffe funktionieren.
+
 
 - Rover für Spieler und NPC-Expeditionen.
 - Krater untersuchen und Gelände kartieren.
