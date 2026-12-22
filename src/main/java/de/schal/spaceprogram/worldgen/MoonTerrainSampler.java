@@ -119,17 +119,20 @@ public final class MoonTerrainSampler {
     }
 
     /**
-     * Smooth large-scale crater-density field. Low-density areas become broad
-     * crater-free plains; high-density areas contain more overlapping impacts.
-     * It is sampled in world coordinates, so density does not reset at chunk borders.
+     * Smooth large-scale crater-density field. Regional variation remains visible,
+     * but every region keeps a substantial baseline chance of receiving craters.
+     * This prevents enormous crater-free plains while allowing some areas to be
+     * noticeably more cratered than others. It is sampled in world coordinates,
+     * so density does not reset at chunk borders.
      */
     private static double craterDensityAt(long worldSeed, int regionX, int regionZ) {
         double regionalNoise = valueNoise2D(
                 worldSeed, regionX / 4.5, regionZ / 4.5, CRATER_DENSITY_SALT);
         double activity = (regionalNoise + 1.0) * 0.5;
         double normalized = clamp((activity - 0.28) / 0.55, 0.0, 1.0);
-        // Smoothstep avoids sharp borders between crater-poor and crater-rich areas.
-        return normalized * normalized * (3.0 - 2.0 * normalized);
+        // Smoothstep keeps transitions gradual; the 0.65 floor prevents craterless regions.
+        double regionalVariation = normalized * normalized * (3.0 - 2.0 * normalized);
+        return 0.65 + regionalVariation * 0.35;
     }
 
     private static double valueNoise2D(long seed, double x, double z, long salt) {
