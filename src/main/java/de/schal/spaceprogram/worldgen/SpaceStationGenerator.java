@@ -146,6 +146,126 @@ public final class SpaceStationGenerator {
             }
         }
 
+        BlockState interior = stationInteriorBlock(dx, dy, dz);
+        if (interior != null) return interior;
+        return null;
+    }
+
+    /**
+     * Furnishes the station's main public spaces with simple vanilla block props.
+     * All props are deterministic and are generated only in the chunks they occupy.
+     */
+    private static BlockState stationInteriorBlock(int dx, int dy, int dz) {
+        // Main concourse: information counters, seating and illuminated floor guides.
+        if (Math.abs(dx) <= 8 && Math.abs(dz) <= 8 && dy >= -4 && dy <= 4) {
+            if (dy == -4 && Math.abs(dx) <= 1 && Math.abs(dz) <= 7) {
+                return Blocks.CYAN_TERRACOTTA.getDefaultState();
+            }
+            if (dy == -4 && Math.abs(dz) == 7 && Math.floorMod(dx, 3) == 0) {
+                return Blocks.YELLOW_CONCRETE.getDefaultState();
+            }
+            if (dy == -4 && Math.abs(dx) == 7 && Math.floorMod(dz, 3) == 0) {
+                return Blocks.YELLOW_CONCRETE.getDefaultState();
+            }
+            // Two information desks on either side of the central walkway.
+            if (dy == -4 && Math.abs(dx) == 6 && Math.abs(dz) <= 2) {
+                return Blocks.QUARTZ_BLOCK.getDefaultState();
+            }
+            if (dy == -3 && Math.abs(dx) == 6 && Math.abs(dz) <= 2) {
+                return Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState();
+            }
+            // Waiting benches, kept clear of the central walking route.
+            if (dy == -4 && Math.abs(dx) >= 3 && Math.abs(dx) <= 5
+                    && Math.abs(dz) >= 4 && Math.abs(dz) <= 6) {
+                return Blocks.SMOOTH_STONE_SLAB.getDefaultState();
+            }
+            if (dy == -3 && Math.abs(dx) >= 3 && Math.abs(dx) <= 5
+                    && Math.abs(dz) >= 4 && Math.abs(dz) <= 6) {
+                return Blocks.CYAN_CARPET.getDefaultState();
+            }
+            // Ceiling lights in a regular pattern.
+            if (dy == 4 && Math.floorMod(dx, 4) == 0 && Math.floorMod(dz, 4) == 0) {
+                return Blocks.SEA_LANTERN.getDefaultState();
+            }
+        }
+
+        // Passenger terminal: rows of seats and a check-in counter.
+        int terminalY = dy - 13;
+        if (inside(dx, terminalY, dz, 12, 4, 8)) {
+            if (terminalY == -2 && Math.abs(dx) <= 9 && Math.abs(dz) <= 5
+                    && Math.floorMod(dx, 3) == 0 && Math.abs(dz) >= 3) {
+                return Blocks.SMOOTH_STONE_SLAB.getDefaultState();
+            }
+            if (terminalY == -1 && Math.abs(dx) <= 9 && Math.abs(dz) <= 5
+                    && Math.floorMod(dx, 3) == 0 && Math.abs(dz) >= 3) {
+                return Blocks.BLUE_CARPET.getDefaultState();
+            }
+            if (terminalY == -2 && dz == -6 && Math.abs(dx) <= 5) {
+                return Blocks.QUARTZ_BLOCK.getDefaultState();
+            }
+            if (terminalY == -1 && dz == -6 && Math.abs(dx) <= 5) {
+                return Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState();
+            }
+        }
+
+        // Crew quarters: compact beds and personal lockers.
+        int crewY = dy + 13;
+        if (inside(dx, crewY, dz, 10, 4, 8)) {
+            if (crewY == -2 && Math.abs(dx) >= 5 && Math.abs(dx) <= 8
+                    && Math.abs(dz) <= 4 && Math.floorMod(dz, 2) == 0) {
+                return Blocks.WHITE_BED.getDefaultState();
+            }
+            if (crewY == -2 && Math.abs(dx) == 8 && Math.abs(dz) <= 5) {
+                return Blocks.IRON_BLOCK.getDefaultState();
+            }
+        }
+
+        // Cargo centre: marked sorting lanes and storage crates.
+        int cargoX = dx - 18;
+        if (inside(cargoX, dy, dz, 8, 5, 8)) {
+            if (dy == -4 && Math.abs(dz) <= 1) return Blocks.YELLOW_CONCRETE.getDefaultState();
+            if (dy == -4 && Math.abs(cargoX) >= 5 && Math.abs(dz) >= 4
+                    && Math.floorMod(cargoX + dz, 3) == 0) {
+                return Blocks.BARREL.getDefaultState();
+            }
+        }
+
+        // Workshop: workbenches and tool-storage blocks.
+        int workshopX = dx + 18;
+        if (inside(workshopX, dy, dz, 8, 5, 8)) {
+            if (dy == -4 && Math.abs(workshopX) <= 5 && Math.abs(dz) == 5) {
+                return Blocks.IRON_BLOCK.getDefaultState();
+            }
+            if (dy == -3 && Math.abs(workshopX) <= 5 && Math.abs(dz) == 5) {
+                return Blocks.CRAFTING_TABLE.getDefaultState();
+            }
+            if (dy == -4 && Math.abs(workshopX) >= 6 && Math.abs(dz) >= 5) {
+                return Blocks.BARREL.getDefaultState();
+            }
+        }
+
+        // Medical bay: central treatment beds and clean white floor markings.
+        int medicalZ = dz - 22;
+        if (inside(dx, dy, medicalZ, 7, 4, 6)) {
+            if (dy == -3 && Math.abs(dx) <= 4 && Math.abs(medicalZ) <= 2
+                    && Math.floorMod(dx, 3) == 0) {
+                return Blocks.WHITE_BED.getDefaultState();
+            }
+            if (dy == -3 && Math.abs(dx) == 5 && Math.abs(medicalZ) <= 3) {
+                return Blocks.LIGHT_BLUE_CONCRETE.getDefaultState();
+            }
+        }
+
+        // Shops and service pod: display counters along the inner wall.
+        int shopZ = dz + 22;
+        if (inside(dx, dy, shopZ, 7, 4, 6)) {
+            if (dy == -3 && shopZ <= -3 && Math.abs(dx) <= 5) {
+                return Blocks.SMOOTH_QUARTZ.getDefaultState();
+            }
+            if (dy == -2 && shopZ <= -3 && Math.abs(dx) <= 5) {
+                return Blocks.GLASS.getDefaultState();
+            }
+        }
         return null;
     }
 
