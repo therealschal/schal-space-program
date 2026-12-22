@@ -6,6 +6,12 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.PositionFlag;
+import net.minecraft.world.World;
 import net.minecraft.text.Text;
 
 import java.util.Locale;
@@ -30,6 +36,9 @@ public final class CitizenCommands {
             "pilot"
     );
 
+    private static final RegistryKey<World> SPACE_WORLD = RegistryKey.of(
+            RegistryKeys.WORLD, Identifier.of("schal_space_program", "space"));
+
     private CitizenCommands() {}
 
     public static void register() {
@@ -52,9 +61,22 @@ public final class CitizenCommands {
                                                                 StringArgumentType.getString(context, "name"),
                                                                 StringArgumentType.getString(context, "profession")
                                                         )))))
-                                .then(literal("list").executes(context -> list(context.getSource()))))
+                                .then(literal("list").executes(context -> list(context.getSource())))
+                                .then(literal("space").executes(context -> teleportToSpace(context.getSource()))))
                 )
         );
+    }
+
+    private static int teleportToSpace(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerWorld space = source.getServer().getWorld(SPACE_WORLD);
+        if (space == null) {
+            source.sendError(Text.literal("Die Weltraumdimension ist nicht verfügbar."));
+            return 0;
+        }
+        var player = source.getPlayerOrThrow();
+        player.teleport(space, 110.5, 96.0, 0.5, java.util.Set.of(), player.getYaw(), player.getPitch());
+        source.sendFeedback(() -> Text.literal("Willkommen in der Weltraumdimension. ASTRAL SPACE HUB befindet sich in deiner Nähe."), false);
+        return 1;
     }
 
     private static String normalizeProfession(String rawProfession) {
