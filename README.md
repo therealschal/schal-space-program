@@ -1112,6 +1112,40 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 Über den **In-Home-Laptop** können Spieler Produkte bei Schal Industries bestellen, Lieferungen verfolgen und frühere Bestellungen einsehen. Bestellte Waren werden von Cargo Ships transportiert und durch Liefermitarbeiter zugestellt.
 
+### Home Laptop, WLAN-Router und mobiles Internet
+
+Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, das beim Benutzen direkt ein Menü öffnet. Spieler können ihn auf geeigneten Oberflächen, beispielsweise einem Schreibtisch, platzieren und als dauerhaftes Möbel- beziehungsweise Technikobjekt in ihrer Wohnung oder ihrem Hangar verwenden.
+
+- **Zwei sichtbare Zustände:** Der Laptop kann zugeklappt oder aufgeklappt sein. Beim Platzieren ist er standardmäßig zugeklappt.
+- **Rechtsklick auf den zugeklappten Laptop:** Klappt den Laptop auf.
+- **Rechtsklick auf den aufgeklappten Laptop:** Öffnet die Laptop-Oberfläche beziehungsweise den Desktop.
+- **Sneaken + Rechtsklick auf den aufgeklappten Laptop:** Schließt den Laptop und lässt ihn als geschlossenen Block stehen.
+- **Erneut Sneaken + Rechtsklick auf den geschlossenen Laptop:** Hebt ihn auf und gibt das Home-Laptop-Item zurück. Schließen und Aufheben sind bewusst zwei getrennte Aktionen.
+- Das Modell zeigt im geöffneten Zustand Bildschirm und Tastatur; im geschlossenen Zustand ist der Deckel heruntergeklappt.
+
+**WLAN-Router**
+
+- Für den Internetzugang kann ein eigener WLAN-Router als platzierbares Item beziehungsweise Block aufgestellt werden.
+- Ein Home Laptop in Reichweite eines eingeschalteten und funktionsfähigen Routers kann dessen WLAN-Verbindung nutzen.
+- Router können sich später in Reichweite, Qualität und unterstützter Anzahl gleichzeitiger Verbindungen unterscheiden.
+- Ohne WLAN-Verbindung und ohne aktive mobile Verbindung bleiben Internetdienste offline.
+
+**SIM-Karte und mobiles Internet**
+
+- Der Home Laptop kann alternativ eine SIM-Karte aufnehmen.
+- Mit einer aktiven SIM-Karte und einem gültigen Datentarif kann der Laptop auch ohne WLAN-Router auf Internetdienste zugreifen.
+- WLAN und mobile Daten sind voneinander unabhängige Verbindungswege. Ist das WLAN nicht verfügbar, kann eine aktive SIM-Karte weiterhin Internet bereitstellen.
+- Der Spieler soll erkennen können, ob der Laptop über WLAN, mobile Daten oder gar nicht verbunden ist.
+
+**Online- und Offline-Funktionen**
+
+- Mit Internetverbindung können Spieler den Schal-Industries-Online-Shop öffnen, Produkte bestellen, Downloads durchführen und einen Internetbrowser beziehungsweise weitere Online-Dienste nutzen.
+- Ohne Internetverbindung sind diese Online-Funktionen nicht verfügbar. Die lokale Laptop-Oberfläche und ausdrücklich dafür vorgesehene Offline-Funktionen bleiben weiterhin nutzbar.
+- Bestellungen, Lieferstatus und weitere Online-Daten werden über die Internetverbindung synchronisiert.
+
+Das Home-Laptop-, WLAN- und SIM-System ist **geplant und noch nicht implementiert**.
+
+
 **Offizielles Schal-Industries-Logo**
 
 **Unternehmensslogan:** *„Your order. Our mission. Always delivered.“*
