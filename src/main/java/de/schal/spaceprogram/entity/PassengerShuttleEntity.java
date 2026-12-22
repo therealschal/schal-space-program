@@ -43,6 +43,7 @@ public final class PassengerShuttleEntity extends Entity {
     private double takeoffStartY;
     private boolean landingStarted;
     private boolean hadPassengers;
+    private boolean departureArmed;
 
     public PassengerShuttleEntity(EntityType<?> type, World world) {
         super(type, world);
@@ -78,6 +79,7 @@ public final class PassengerShuttleEntity extends Entity {
         this.takeoffStartY = nbt.getDouble("TakeoffStartY");
         this.landingStarted = nbt.getBoolean("LandingStarted");
         this.hadPassengers = nbt.getBoolean("HadPassengers");
+        this.departureArmed = nbt.getBoolean("DepartureArmed");
         this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
         this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
     }
@@ -89,6 +91,7 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putDouble("TakeoffStartY", this.takeoffStartY);
         nbt.putBoolean("LandingStarted", this.landingStarted);
         nbt.putBoolean("HadPassengers", this.hadPassengers);
+        nbt.putBoolean("DepartureArmed", this.departureArmed);
         nbt.putInt("AnimationTick", this.getAnimationTick());
         nbt.putInt("FlightPhase", this.getFlightPhase());
     }
@@ -109,7 +112,12 @@ public final class PassengerShuttleEntity extends Entity {
         if (player.hasVehicle()) {
             return ActionResult.PASS;
         }
-        return player.startRiding(this) ? ActionResult.SUCCESS : ActionResult.PASS;
+        if (player.startRiding(this)) {
+            this.departureArmed = true;
+            this.dataTracker.set(ANIMATION_TICK, 0);
+            return ActionResult.SUCCESS;
+        }
+        return ActionResult.PASS;
     }
 
     @Override
@@ -157,22 +165,19 @@ public final class PassengerShuttleEntity extends Entity {
                 this.landingStarted = false;
             }
         } else if (phase == PHASE_LANDED) {
-            if (this.getWorld().getRegistryKey() == World.OVERWORLD) {
-                if (!this.getPassengerList().isEmpty()) {
-                    // Remember that the shuttle has actually been boarded.
-                    this.hadPassengers = true;
+            if (this.departureArmed && !this.getPassengerList().isEmpty()) {
+                // A summoned shuttle departs shortly after the passengers board.
+                tick++;
+                if (tick >= 40) {
+                    this.takeoffStartY = this.getY();
+                    this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
                     this.dataTracker.set(ANIMATION_TICK, 0);
-                } else if (this.hadPassengers) {
-                    // Depart only after everyone has left the shuttle.
-                    tick++;
-                    if (tick >= 40) {
-                        this.takeoffStartY = this.getY();
-                        this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
-                        this.dataTracker.set(ANIMATION_TICK, 0);
-                    } else {
-                        this.dataTracker.set(ANIMATION_TICK, tick);
-                    }
+                } else {
+                    this.dataTracker.set(ANIMATION_TICK, tick);
                 }
+            } else if (this.getPassengerList().isEmpty()) {
+                // Boarding a landed shuttle arms a fresh trip.
+                this.dataTracker.set(ANIMATION_TICK, 0);
             }
         } else if (phase == PHASE_TAKEOFF) {
             tick++;
@@ -182,20 +187,30 @@ public final class PassengerShuttleEntity extends Entity {
             this.setPosition(this.getX(), this.takeoffStartY + eased * 80.0D, this.getZ());
             this.setPitch((float) (-18.0D * Math.sin(progress * Math.PI)));
             if (tick >= 100) {
-                this.travelToMoon();
+                this.travelToOtherWorld();
             }
         }
         this.setVelocity(0.0D, 0.0D, 0.0D);
     }
 
-    private void travelToMoon() {
+    private void travelToOtherWorld() {
         MinecraftServer server = this.getServer();
-        if (server == null || !(this.getWorld() instanceof ServerWorld) ||
-                this.getWorld().getRegistryKey() != World.OVERWORLD) {
+        if (server == null || !(this.getWorld() instanceof ServerWorld source)) {
             return;
         }
-        ServerWorld moon = server.getWorld(MOON_WORLD_KEY);
-        if (moon == null) {
+
+        RegistryKey<World> sourceKey = source.getRegistryKey();
+        RegistryKey<World> destinationKey;
+        if (sourceKey == World.OVERWORLD) {
+            destinationKey = MOON_WORLD_KEY;
+        } else if (sourceKey == MOON_WORLD_KEY) {
+            destinationKey = World.OVERWORLD;
+        } else {
+            return;
+        }
+
+        ServerWorld destination = server.getWorld(destinationKey);
+        if (destination == null) {
             return;
         }
 
@@ -203,20 +218,20 @@ public final class PassengerShuttleEntity extends Entity {
         double z = this.getZ();
         int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
         int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
-        int surfaceY = moon.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
+        int surfaceY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
         double landingY = surfaceY + 1.0D;
         double arrivalY = landingY + 42.0D;
 
-        PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), moon);
+        PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
         arrival.refreshPositionAndAngles(x, arrivalY, z, this.getYaw(), 0.0F);
         arrival.beginLanding(landingY);
-        moon.spawnEntity(arrival);
+        destination.spawnEntity(arrival);
 
         List<Entity> passengers = List.copyOf(this.getPassengerList());
         for (Entity passenger : passengers) {
             passenger.stopRiding();
             if (passenger instanceof ServerPlayerEntity player) {
-                player.teleport(moon, x, arrivalY + 2.0D, z, this.getYaw(), 0.0F);
+                player.teleport(destination, x, arrivalY + 2.0D, z, this.getYaw(), 0.0F);
                 player.startRiding(arrival);
             }
         }
