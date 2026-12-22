@@ -10,7 +10,6 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.PositionFlag;
 import net.minecraft.world.World;
 import net.minecraft.text.Text;
 
@@ -42,29 +41,30 @@ public final class CitizenCommands {
     private CitizenCommands() {}
 
     public static void register() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                dispatcher.register(literal("spp")
-                        .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
-                                .then(literal("create")
-                                        .then(argument("name", StringArgumentType.string())
-                                                .then(argument("profession", StringArgumentType.word())
-                                                        .executes(context -> createRecord(
-                                                                context.getSource(),
-                                                                StringArgumentType.getString(context, "name"),
-                                                                StringArgumentType.getString(context, "profession")
-                                                        )))))
-                                .then(literal("spawn")
-                                        .then(argument("name", StringArgumentType.string())
-                                                .then(argument("profession", StringArgumentType.word())
-                                                        .executes(context -> spawnCitizen(
-                                                                context.getSource(),
-                                                                StringArgumentType.getString(context, "name"),
-                                                                StringArgumentType.getString(context, "profession")
-                                                        )))))
-                                .then(literal("list").executes(context -> list(context.getSource())))
-                                .then(literal("space").executes(context -> teleportToSpace(context.getSource()))))
-                )
-        );
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register(literal("spp")
+                    .then(literal("space").requires(source -> source.hasPermissionLevel(2))
+                            .executes(context -> teleportToSpace(context.getSource())))
+                    .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
+                            .then(literal("create")
+                                    .then(argument("name", StringArgumentType.string())
+                                            .then(argument("profession", StringArgumentType.word())
+                                                    .executes(context -> createRecord(
+                                                            context.getSource(),
+                                                            StringArgumentType.getString(context, "name"),
+                                                            StringArgumentType.getString(context, "profession")
+                                                    )))))
+                            .then(literal("spawn")
+                                    .then(argument("name", StringArgumentType.string())
+                                            .then(argument("profession", StringArgumentType.word())
+                                                    .executes(context -> spawnCitizen(
+                                                            context.getSource(),
+                                                            StringArgumentType.getString(context, "name"),
+                                                            StringArgumentType.getString(context, "profession")
+                                                    )))))
+                            .then(literal("list").executes(context -> list(context.getSource()))))
+            );
+        });
     }
 
     private static int teleportToSpace(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
