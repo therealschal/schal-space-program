@@ -1126,6 +1126,10 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 5. Ist niemand erreichbar, legt der Mitarbeiter das Paket an einem geeigneten, sicheren Ablageplatz ab und meldet die Zustellung.
 6. Der In-Home-Laptop erhält eine Benachrichtigung mit Bestellnummer und Lieferstatus.
 
+- **Verabschieden:** Nach der Übergabe kann der Spieler die Liefermitarbeiter freundlich verabschieden, zum Beispiel mit einer kurzen Gruß- oder Winke-Interaktion.
+- **Trinkgeld geben:** Der Spieler kann den Mitarbeitern freiwillig Trinkgeld in Spiel-Credits geben. Die Höhe bestimmt der Spieler selbst; Trinkgeld ist optional und hat keinen Einfluss darauf, ob die Lieferung erfolgreich abgeschlossen wird.
+- Die Mitarbeiter reagieren passend auf die Verabschiedung oder das Trinkgeld und bedanken sich, bevor sie zu ihrem Cargo Ship zurückkehren.
+
 ### Möbeltransport zum Hangar – gemeinsames Trage-Minispiel
 
 Bei einer Möbelbestellung wird die Lieferung zum Hangar gebracht. Ist der Spieler dort anwesend, tragen die Liefermitarbeiter das Möbelstück gemeinsam mit ihm zum gewünschten Ablage- beziehungsweise Aufstellort.
