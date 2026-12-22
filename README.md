@@ -93,6 +93,19 @@ Die Station soll dauerhaft von NPCs bewohnt und betrieben werden.
 
 **ZENITHPOLIS** ist die große futuristische Metropole auf der Overworld. Sie ist ein bedeutender urbaner Standort im SCHAL SPACE PROGRAM und besitzt eine Verbindung zur Raumfahrt-Infrastruktur und zum Raumverkehrsnetz. Weitere Stadtviertel, Einrichtungen und Details werden im Verlauf der Planung ausgearbeitet.
 
+### Städtischer Nahverkehr in Zenithpolis und Lunaria
+
+Beide Großstädte erhalten ein eigenes öffentliches Nahverkehrsnetz, damit Bewohner und Besucher schnell zwischen Stadtvierteln, Raumhäfen und wichtigen Einrichtungen reisen können.
+
+- **U-Bahnen:** Unterirdische Linien verbinden Wohnviertel, Einkaufsbereiche, Arbeitsplätze, Forschungszentren und wichtige Verkehrsknoten.
+- **Monorails:** Erhöhte Strecken ergänzen die U-Bahn und verbinden größere Stadtbereiche sowie wichtige Ziele oberirdisch.
+- **Stationen und Umstiege:** Haltestellen besitzen Bahnsteige, Zugänge, Beschilderung und Umsteigemöglichkeiten zwischen Linien.
+- **NPC-Verkehr:** NPC-Bewohner und Besucher nutzen die Verkehrsmittel selbstständig passend zu ihren Zielen und Tagesabläufen.
+- **Spieler:** Spieler können die Züge als reguläre Passagiere nutzen.
+- **Stadtunterschiede:** Streckenführung, Stationendesign und Liniennetz werden an die jeweilige Stadt angepasst. In Lunaria werden die Anlagen in die Mondstadt und ihre Kuppel- beziehungsweise Druckbereiche integriert.
+
+Die U-Bahnen und Monorails sind als geplantes Stadtverkehrssystem vorgesehen und noch nicht implementiert.
+
 ## 1.3 Minecraft-Mond
 
 **Name der großen Mondstadt: LUNARIA**
