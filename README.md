@@ -1183,8 +1183,11 @@ Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltranspo
 - NPCs können Schal Industries genauso wie Spieler nutzen: Sie bestellen Möbel, Einrichtungsgegenstände und weitere Waren für ihre Wohnungen, Hangars oder Arbeitsbereiche.
 - NPCs verfolgen ihre Bestellungen, nehmen Lieferungen entgegen und können beim gemeinsamen Möbeltransport-Minispiel mithelfen.
 - NPCs können selbst miteinander interagieren: Mitarbeiter liefern Waren an NPC-Haushalte oder Einrichtungen, und Bewohner richten ihre Räume nach und nach ein.
-- **ATC erhält automatisch eine Liefermeldung**, sobald eine Schal-Industries-Bestellung für den jeweiligen Raumhafen, Hangar oder Landeplatz eingeht.
-- Die Meldung enthält mindestens den vorgesehenen Lieferort und die relevanten Lieferinformationen. ATC kann dadurch einen passenden Landeplatz beziehungsweise Hangar einplanen und den anfliegenden Cargo-Ship-Verkehr koordinieren.
+- **ATC erhält automatisch eine Liefermeldung**, sobald eine Schal-Industries-Bestellung für den jeweiligen Raumhafen eingeht.
+- Die Meldung zeigt den **Namen der bestellenden Person** sowie die zugehörigen Bestell- und Lieferinformationen.
+- Der ATC-Spieler muss den **Hangar der bestellenden Person** auswählen und zusätzlich die zugehörige **Raumnummer** festlegen beziehungsweise bestätigen.
+- Anschließend sendet ATC die bestätigten Lieferdaten an **Schal Industries**, damit das Cargo Ship weiß, zu welcher Person und zu welchem Hangar beziehungsweise Raum die Bestellung gebracht werden soll.
+- Erst nach dieser Zuordnung kann die Lieferung für den passenden Landeplatz beziehungsweise Hangar eingeplant und der anfliegende Cargo-Ship-Verkehr koordiniert werden.
 - Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
 - **Spieler im ATC-Beruf übernehmen diese Aufgabe selbst:** Geht eine Schal-Industries-Liefermeldung ein, muss der ATC-Spieler sie bearbeiten, den Lieferverkehr koordinieren und dem Cargo Ship einen geeigneten Landeplatz beziehungsweise Hangar zuweisen oder freigeben.
 - Ignoriert der Spieler die Meldung oder lässt eine bearbeitbare Lieferung ohne gültigen Grund unbearbeitet, erhält er **Minuspunkte für seine ATC-Leistung**. Die Bewertung berücksichtigt, ob tatsächlich Zeit und Gelegenheit zur Bearbeitung bestanden und ob Sicherheitsgründe oder ein Notfall Vorrang hatten.
