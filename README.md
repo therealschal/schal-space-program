@@ -1113,6 +1113,35 @@ Ein Eintrag in dieser README oder in einem Planungsdokument bedeutet nicht, dass
 
 ---
 
+
+## 19.1 Bugfixes, Stabilität und offene Fehler
+
+Neben neuen Funktionen werden bestehende Systeme laufend auf Fehler geprüft. Bugfixes werden getrennt von geplanten Features dokumentiert, damit nachvollziehbar bleibt, was bereits im Code korrigiert wurde und was noch auf einen Test wartet.
+
+### Dokumentierte Korrekturen
+
+- **Mond-Rendering:** Wolken- und Wetterdarstellung werden clientseitig in der Mond-Dimension unterdrückt. Der GitHub-Actions-Build für diese Änderung war erfolgreich. Ein erfolgreicher Build bestätigt jedoch noch nicht jeden Ingame-Fall.
+- **Erde-Textur am Mondhimmel:** Die Erzeugung der Earth-Textur wurde verzögert, damit Grafikressourcen erst während des Renderns und nicht zu früh beim Start angelegt werden. Die Änderung wurde erfolgreich gebaut.
+
+### Offene Prüfungen
+
+- **Shuttle-Hitbox:** Größe und Ausrichtung müssen mit dem sichtbaren Modell verglichen und im Spiel getestet werden.
+- **Mondlandung:** Ankunftshöhe und Bodenkontakt müssen in einer frisch generierten Mondwelt geprüft werden.
+- **Mondkrater:** Die Verteilung muss in mehreren Regionen kontrolliert werden, damit nicht versehentlich große kraterarme Bereiche entstehen.
+- **Mondhimmel:** Position von Erde und Sonne sowie mögliche Überlagerungen müssen visuell geprüft werden.
+- **Mondwetter:** Neben der ausgeblendeten Darstellung muss noch separat bestätigt werden, dass kein serverseitiger Wetterzyklus auf dem Mond aktiv bleibt.
+
+### Statusregeln
+
+Jeder Bugfix erhält einen nachvollziehbaren Status:
+
+- **Untersucht:** Die mögliche Ursache wird im Quellcode geprüft.
+- **Korrigiert:** Eine konkrete Codeänderung wurde committed.
+- **Build erfolgreich:** GitHub Actions hat den betreffenden Commit erfolgreich gebaut.
+- **Ingame bestätigt:** Der Fehler wurde mit dem gebauten Mod-JAR im Spiel überprüft.
+
+Ein erfolgreicher Build ist nicht automatisch ein bestätigter Ingame-Fix. Unbestätigte Änderungen werden nicht als vollständig behoben ausgegeben.
+
 # 20. Build und Entwicklung
 
 Voraussetzungen:
