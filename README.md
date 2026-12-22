@@ -1114,7 +1114,7 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 **Offizielles Schal-Industries-Logo**
 
-Das Unternehmenslogo zeigt einen **Diamanten mit einer Box als Symbol**. Das Diamantmotiv bildet das markante äußere Erkennungszeichen, während die Box im beziehungsweise am Symbol für Bestellungen, Waren und Lieferungen steht. Das Logo erscheint unter anderem auf dem In-Home-Laptop, Bestellbestätigungen, Verpackungen, Liefer-Cargo-Ships und den Uniformen der Mitarbeiter.
+Das Unternehmenslogo zeigt einen **Diamanten mit einer Box als Symbol, um den ein Schal gewickelt ist**. Der Schal umrahmt den Diamanten als unverwechselbares Markenzeichen und stellt zugleich den Bezug zum Namen Schal Industries her. Die Box steht für Bestellungen, Waren und Lieferungen. Das Logo erscheint unter anderem auf dem In-Home-Laptop, Bestellbestätigungen, Verpackungen, Liefer-Cargo-Ships und den Uniformen der Mitarbeiter.
 
 ### Lieferarten
 
