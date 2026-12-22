@@ -135,6 +135,19 @@ public final class SpaceStationGenerator {
             if (dy == 20) return Blocks.SEA_LANTERN.getDefaultState();
         }
 
+        // Longitudinal corridors connect the central concourse to both hangars.
+        if (Math.abs(dz) <= 2 && Math.abs(dx) >= 10 && Math.abs(dx) <= 29
+                && Math.abs(dy) <= 2) {
+            if (dy == -2) return Blocks.SMOOTH_STONE.getDefaultState();
+            if (Math.abs(dz) == 2) return Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
+            if (dy == 2 && Math.floorMod(x, 6) == 0) {
+                return Blocks.SEA_LANTERN.getDefaultState();
+            }
+            if (dy == 0 && Math.floorMod(x, 5) == 0 && dz == 0) {
+                return Blocks.CYAN_CARPET.getDefaultState();
+            }
+        }
+
         // Short connecting corridors between the modules.
         if (Math.abs(dx) <= 2 && Math.abs(dz) <= 14 && Math.abs(dy) <= 2) {
             if (dy == -2) return Blocks.SMOOTH_STONE.getDefaultState();
