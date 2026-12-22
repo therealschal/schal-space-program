@@ -1177,6 +1177,17 @@ Das Schal-Industries-Rufsystem ist **geplant und noch nicht implementiert**.
 
 Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltransport-Minispiels ist **geplant und noch nicht implementiert**.
 
+
+### NPC-Bestellungen und ATC-Koordination
+
+- NPCs können Schal Industries genauso wie Spieler nutzen: Sie bestellen Möbel, Einrichtungsgegenstände und weitere Waren für ihre Wohnungen, Hangars oder Arbeitsbereiche.
+- NPCs verfolgen ihre Bestellungen, nehmen Lieferungen entgegen und können beim gemeinsamen Möbeltransport-Minispiel mithelfen.
+- NPCs können selbst miteinander interagieren: Mitarbeiter liefern Waren an NPC-Haushalte oder Einrichtungen, und Bewohner richten ihre Räume nach und nach ein.
+- **ATC erhält automatisch eine Liefermeldung**, sobald eine Schal-Industries-Bestellung für den jeweiligen Raumhafen, Hangar oder Landeplatz eingeht.
+- Die Meldung enthält mindestens den vorgesehenen Lieferort und die relevanten Lieferinformationen. ATC kann dadurch einen passenden Landeplatz beziehungsweise Hangar einplanen und den anfliegenden Cargo-Ship-Verkehr koordinieren.
+- Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
+- Die ATC-Meldung und die Lieferkoordination gelten auch für NPC-Bestellungen und NPC-gesteuerte Cargo Ships.
+
 ---
 
 # 14. Benutzeroberfläche und Terminals
