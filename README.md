@@ -1142,6 +1142,20 @@ Bei einer Möbelbestellung wird die Lieferung zum Hangar gebracht. Ist der Spiel
 - Am Ziel wird das Möbelstück abgestellt; je nach Produkt kann anschließend die gewünschte Position ausgewählt oder das Möbel gemeinsam ausgerichtet werden.
 - Ist der Spieler bei der Hangar-Lieferung nicht anwesend, stellen die Mitarbeiter die Möbel ordentlich in einem festgelegten Lieferbereich des Hangars ab und senden eine Benachrichtigung.
 
+### Ruf bei Schal Industries – die gute Seite des Unternehmens
+
+Spieler können sich bei Schal Industries einen persönlichen Ruf aufbauen. Dieser Ruf hängt davon ab, wie sie mit dem Unternehmen und seinen Mitarbeitern umgehen und welche positiven Erfahrungen sie im Laufe der Zeit sammeln.
+
+- Freundlicher und respektvoller Umgang mit Liefermitarbeitern, höfliche Verabschiedungen und faire Trinkgelder können den persönlichen Ruf bei Schal Industries verbessern.
+- Auch zuverlässige Zusammenarbeit bei Möbeltransporten und ein fairer Umgang mit dem Lieferteam zählen zu den positiven Interaktionen.
+- Mit steigendem Ruf können sich zusätzliche kleine Vorteile freischalten, zum Beispiel gelegentliche Geschenke, kleine Bestellrabatte oder besondere Kundenangebote.
+- Höhere Rufstufen können seltene Überraschungen oder persönliche Dankeschöns von Schal Industries ermöglichen.
+- Belohnungen bleiben ausgewogen: Der Ruf bietet nette Extras, soll aber keine Pflicht sein und keinen großen spielerischen Vorteil gegenüber anderen Spielern erzeugen.
+- Unfreundliches Verhalten kann den Ruf beeinflussen; einzelne Situationen sollen aber nicht übermäßig bestraft werden.
+- Der Ruf wird separat gespeichert und ist an die Beziehung des Spielers zu Schal Industries gebunden. Er ist nicht automatisch mit dem Ruf bei Fraktionen oder anderen Unternehmen identisch.
+
+Das Schal-Industries-Rufsystem ist **geplant und noch nicht implementiert**.
+
 ### Lieferstatus und NPC-Abläufe
 
 - Der In-Home-Laptop zeigt Bestellstatus, voraussichtliche Ankunft und abgeschlossene Lieferungen an.
