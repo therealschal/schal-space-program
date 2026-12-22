@@ -1188,11 +1188,11 @@ Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltranspo
 - ATC sieht diese bereits angegebenen Informationen in der Liefermeldung. Der ATC-Spieler muss den angegebenen Hangar und die Raumnummer prüfen beziehungsweise für die Ankunft zuweisen und die Lieferdaten anschließend an **Schal Industries** weiterleiten.
 - Dadurch weiß das Cargo Ship, für welche Person und welchen Hangar beziehungsweise Raum die Bestellung bestimmt ist. ATC koordiniert weiterhin den passenden Landeplatz und den anfliegenden Cargo-Ship-Verkehr.
 - Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
-- **NPC-Besteller können ihre Lieferdaten selbst angeben:** Bei einer Bestellung können sie ihren Namen beziehungsweise ihre Identität sowie den gewünschten Hangar und die zugehörige Raumnummer direkt übermitteln.
-- Sind alle Angaben vollständig und hat das NPC-Bestellsystem die Lieferdaten bereits korrekt an Schal Industries übermittelt, muss der ATC-Spieler nichts erneut eintragen.
-- **Fehlen die Angaben, wurden sie nicht übermittelt oder konnte der NPC die Zuordnung nicht selbst abschließen, muss ATC übernehmen:** Der ATC-Spieler sieht den Namen des Bestellers, wählt dessen Hangar und trägt die passende Raumnummer ein. Anschließend sendet er diese Lieferzuordnung an Schal Industries.
-- Ignoriert der Spieler eine noch offene, bearbeitbare Meldung ohne gültigen Grund, erhält er **Minuspunkte für seine ATC-Leistung**. Die Bewertung berücksichtigt, ob tatsächlich Zeit und Gelegenheit zur Bearbeitung bestanden und ob Sicherheitsgründe oder ein Notfall Vorrang hatten.
-- Eine korrekt abgeschlossene Koordination zählt positiv zur ATC-Leistungsbewertung. Bereits vollständig übermittelte NPC-Angaben werden nicht doppelt bearbeitet.
+- **NPC-Besteller können ihre Lieferdaten selbst angeben:** Bei einer Bestellung können sie ihre Identität sowie den gewünschten Hangar und die zugehörige Raumnummer direkt übermitteln.
+- Sind alle Angaben vollständig und bereits korrekt an Schal Industries übermittelt, muss die ATC-Schicht nichts erneut eintragen.
+- **Fehlen Angaben oder hat der NPC die Zuordnung nicht selbst abgeschlossen, übernimmt die Person, die gerade den ATC-Beruf ausübt.** Das gilt gleichermaßen, wenn ATC von einem NPC oder einem Spieler besetzt wird: Die zuständige ATC-Person sieht den Namen des Bestellers, wählt dessen Hangar und trägt die passende Raumnummer ein. Anschließend sendet sie die Lieferzuordnung an Schal Industries.
+- Die Pflicht zur Bearbeitung und die Leistungsbewertung gelten für den jeweiligen ATC-Dienst unabhängig davon, ob ein NPC oder ein Spieler die Rolle übernimmt. Werden offene, bearbeitbare Meldungen ohne gültigen Grund ignoriert, erhält die zuständige ATC-Person beziehungsweise der ATC-Dienst **Minuspunkte für die ATC-Leistung**. Sicherheitsgründe und Notfälle haben weiterhin Vorrang.
+- Eine korrekt abgeschlossene Koordination zählt positiv zur ATC-Leistungsbewertung. Bereits vollständig übermittelte Bestellerangaben werden nicht doppelt bearbeitet.
 - Das gilt für Bestellungen von NPCs und Spielern sowie für die dazugehörigen Schal-Industries-Cargo-Ships.
 
 ---
