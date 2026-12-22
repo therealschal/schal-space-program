@@ -99,7 +99,7 @@ public final class SpaceStationGenerator {
         }
 
         // Two large hangars, with open internal bays and solid side/roof structure.
-        BlockState hangar = hangarBlock(dx, dy, dz, x, z);
+        BlockState hangar = hangarBlock(dx, dy, dz);
         if (hangar != null) return hangar;
 
         // Passenger terminal and crew quarters on the upper side of the hub.
@@ -141,7 +141,7 @@ public final class SpaceStationGenerator {
             if (Math.abs(dx) == 2 || Math.abs(dz) == 14) {
                 return Blocks.IRON_BLOCK.getDefaultState();
             }
-            if (dy == 2 && Math.floorMod(worldX + worldZ, 7) == 0) {
+            if (dy == 2 && Math.floorMod(x + z, 7) == 0) {
                 return Blocks.SEA_LANTERN.getDefaultState();
             }
         }
@@ -149,7 +149,7 @@ public final class SpaceStationGenerator {
         return null;
     }
 
-    private static BlockState hangarBlock(int dx, int dy, int dz, int worldX, int worldZ) {
+    private static BlockState hangarBlock(int dx, int dy, int dz) {
         // West and east hangars are deliberately wide enough for large shuttle models.
         boolean west = dx >= -48 && dx <= -29 && Math.abs(dz) <= 17;
         boolean east = dx >= 29 && dx <= 48 && Math.abs(dz) <= 17;
