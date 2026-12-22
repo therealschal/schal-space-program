@@ -1148,6 +1148,10 @@ Bei einer Möbelbestellung wird die Lieferung zum Hangar gebracht. Ist der Spiel
 - Liefermitarbeiter holen Waren aus dem Cargo Ship, führen die Zustellung aus und melden den Abschluss ihrer Tour.
 - Nach der Lieferung kehren sie zum Schiff zurück; das Cargo Ship kann anschließend wieder abfliegen.
 - Große oder sperrige Produkte werden automatisch als Hangar-Lieferung eingeplant.
+- **Dynamische Cargo-Ship-Größe:** Die Größe des Liefer-Cargo-Ships richtet sich nach dem Umfang der Bestellung. Kleine Bestellungen werden mit kleinen Lieferfahrzeugen transportiert; größere Warenmengen benötigen entsprechend größere Cargo Ships.
+- Die Auswahl berücksichtigt unter anderem Anzahl, Gesamtvolumen und Gewicht der bestellten Produkte sowie besondere Anforderungen wie Möbel oder sperrige Waren.
+- Bei besonders großen Bestellungen kann ein großes Frachtschiff mit mehr Laderaum und einer entsprechend größeren Crew eingesetzt werden. Das Schiff landet weiterhin nur mit sichtbarer Landeanimation, wenn es im Sichtfeld des Spielers ist; außerhalb davon wird der Transport ressourcenschonend simuliert.
+- Die Schiffsgröße soll zur tatsächlichen Ladung passen und nicht allein durch die Anzahl einzelner Bestellpositionen bestimmt werden.
 - **Sichtbare Lande- und Abhebeanimationen:** Cargo Ships führen bei Schal-Industries-Lieferungen vollständige, sichtbare Lande- und Startanimationen aus. Das Schiff nähert sich, sinkt kontrolliert ab und setzt auf; nach Abschluss der Lieferung hebt es wieder ab und fliegt davon.
 - Diese aufwendigeren Animationen werden nur abgespielt, wenn sich das Cargo Ship im Sichtfeld beziehungsweise in der relevanten Nähe des Spielers befindet. Außerhalb davon wird der Flug ressourcenschonend im Hintergrund als einfacher Liefer- und Positionsstatus simuliert.
 - Die Sichtbarkeitsprüfung soll unnötige Animationen und Entity-Aktivität vermeiden, ohne den tatsächlichen Lieferfortschritt zu unterbrechen.
