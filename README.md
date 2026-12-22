@@ -333,6 +333,20 @@ Die technische Modell- und Umsetzungsplanung steht in [docs/large-passenger-shut
 
 ## 2.3 NPC-Piloten und Commander
 
+### Funk-Durchsagen und Bord-Atmosphäre
+
+Passagier- und Transportschiffe erhalten ein dynamisches Durchsagesystem über ihre Bordlautsprecher. NPC-Captains und Crewmitglieder informieren Passagiere passend zur aktuellen Flugphase.
+
+- Begrüßung und Sicherheitsinformationen vor dem Start.
+- Durchsagen zu Startfreigabe, Abflug, Flugroute und erwarteter Ankunft.
+- Informationen zu Verzögerungen, Umleitungen oder besonderen Ereignissen während des Flugs.
+- Ankündigung des bevorstehenden Anflugs und der Landung.
+- Die Texte berücksichtigen den tatsächlichen Flugstatus und aktuelle Bedingungen, statt immer dieselbe Ansage abzuspielen.
+- Während der Reise können Passagiere aus den Kabinenfenstern hinaussehen: Beim Flug zum Mond wird die Erde zunehmend kleiner und der Mond sichtbar größer.
+
+Die Ansagen sollen die Bord-Atmosphäre stärken und mit ATC, Wetter, Flugverkehr und den tatsächlichen Reisephasen zusammenarbeiten. Beispielhafte Ansagen sind nur Illustrationen; konkrete Texte werden im Spiel dynamisch ausgewählt.
+
+
 Jedes regulär betriebene Spielerschiff benötigt einen NPC-Captain/Piloten und einen Commander.
 
 - **Captain / Ship Pilot:** NPC, der das Schiff physisch fliegt und Start, Flug, Anflug, Landung und Andocken übernimmt.
@@ -508,6 +522,20 @@ Während der Spieler in einem Schiff sitzt, kann er zwischen zwei Ansichten wech
 Die Außenkamera kann um das Schiff gedreht und gezoomt werden. Sie folgt der tatsächlichen Schiffsposition und -ausrichtung und soll Kollisionen mit Wänden und Umgebung vermeiden. Die Kamera ändert nicht die Flugsteuerung: Der NPC-Captain bleibt am Steuer.
 
 ## 3.4 Energie und Lebenserhaltung
+
+### Raumanzüge und Sauerstoff-Management
+
+Auf dem Mond und bei Weltraum-Spaziergängen außerhalb von Astra Space Hub benötigen Spieler und NPCs geeignete Raumanzüge. Raumanzüge verfügen über einen begrenzten Sauerstoffvorrat, der während des Aufenthalts außerhalb sicherer, unter Druck stehender Bereiche verbraucht wird.
+
+- Raumanzüge schützen vor der lebensfeindlichen Umgebung auf dem Mond und im freien Weltraum.
+- Der Sauerstoffvorrat ist begrenzt und muss rechtzeitig nachgefüllt werden.
+- Astra Space Hub erhält Luftschleusen und Sauerstoff-Nachfüllstationen.
+- Lunarias bewohnbare Kuppeln und Außenbereiche erhalten eigene Luftschleusen und Nachfüllmöglichkeiten.
+- Das Verlassen und Betreten sicherer Bereiche soll über passende Schleusenabläufe erfolgen.
+- Sauerstoffverbrauch und Nachfüllung sollen für Spieler und NPCs nachvollziehbar und performant simuliert werden.
+
+Das System soll Erkundung und Außenmissionen planbarer machen, ohne unnötige Wartezeiten oder unfaire Überraschungen zu erzeugen.
+
 
 - Reaktor oder Energiequelle versorgt Triebwerke, Schilde, Beleuchtung, Sensoren und Lebenserhaltung.
 - Energieverbrauch und Reserven werden angezeigt.
@@ -697,6 +725,20 @@ Ruf soll sich also lohnen: Ein Spieler, der sich einen guten Namen aufbaut, verd
 - Refueler.
 
 ### Sicherheit und Taktik
+
+#### Zoll- und Sicherheitskontrollen an Raumhäfen
+
+Raumhäfen und wichtige Grenzübergänge zwischen Fraktionszonen erhalten Zoll- und Sicherheitskontrollen für Passagiere und Fracht.
+
+- NPC-Sicherheitskräfte kontrollieren Passagiere und untersuchen ausgewählte Fracht vor dem Boarding oder vor dem Verlassen einer Fraktionszone.
+- Scanner können verbotene Waren und Schmuggelware erkennen.
+- Fraktionen können eigene Einfuhr- und Ausfuhrregeln sowie Listen verbotener Güter besitzen.
+- Bei auffälligen Funden können zusätzliche Kontrollen, Beschlagnahmungen oder weitere Sicherheitsmaßnahmen folgen.
+- Spieler können selbst als **Security Officer** an Kontrollpunkten und Gates arbeiten.
+- Sicherheitskontrollen sollen mit Passagierterminals, Frachtverwaltung, Fraktionsruf und den jeweiligen Regeln der Zielzone verbunden sein.
+
+Kontrollen sollen nachvollziehbar und fair ablaufen. Nicht jede Fracht wird automatisch als verdächtig behandelt; Umfang und Häufigkeit hängen von den geltenden Regeln und der jeweiligen Situation ab.
+
 - Turret Operator.
 - Security Officer.
 - Tactical Officer.
