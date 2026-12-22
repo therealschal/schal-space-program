@@ -157,9 +157,18 @@ public final class PassengerShuttleEntity extends Entity {
             tick = Math.min(tick + 1, 100);
             this.dataTracker.set(ANIMATION_TICK, tick);
             double progress = Math.min(tick / 100.0D, 1.0D);
-            double eased = progress * progress * (3.0D - 2.0D * progress);
-            this.setPosition(this.getX(), this.landingStartY + (this.landingTargetY - this.landingStartY) * eased, this.getZ());
+            // Fast initial descent, then gradually slow before touchdown.
+            double easedDescent = 1.0D - Math.pow(1.0D - progress, 3.0D);
+            this.setPosition(this.getX(),
+                    this.landingStartY + (this.landingTargetY - this.landingStartY) * easedDescent,
+                    this.getZ());
+
+            // Nose-down approach, smoothly leveling out near the ground.
+            double levelProgress = Math.max(0.0D, Math.min(1.0D, (progress - 0.62D) / 0.38D));
+            double levelEase = levelProgress * levelProgress * (3.0D - 2.0D * levelProgress);
+            this.setPitch((float) (-48.0D * (1.0D - levelEase)));
             if (tick >= 100) {
+                this.setPitch(0.0F);
                 this.dataTracker.set(FLIGHT_PHASE, PHASE_LANDED);
                 this.dataTracker.set(ANIMATION_TICK, 100);
                 this.landingStarted = false;
@@ -182,10 +191,20 @@ public final class PassengerShuttleEntity extends Entity {
         } else if (phase == PHASE_TAKEOFF) {
             tick++;
             this.dataTracker.set(ANIMATION_TICK, tick);
-            double progress = Math.min(tick / 100.0D, 1.0D);
-            double eased = progress * progress;
-            this.setPosition(this.getX(), this.takeoffStartY + eased * 80.0D, this.getZ());
-            this.setPitch((float) (-18.0D * Math.sin(progress * Math.PI)));
+            if (tick <= 20) {
+                // Lift straight up first, keeping the shuttle level.
+                double liftProgress = tick / 20.0D;
+                double liftEase = liftProgress * liftProgress * (3.0D - 2.0D * liftProgress);
+                this.setPosition(this.getX(), this.takeoffStartY + 4.0D * liftEase, this.getZ());
+                this.setPitch(0.0F);
+            } else {
+                // Rotate nose-up, then accelerate into the sky.
+                double turnProgress = Math.max(0.0D, Math.min(1.0D, (tick - 20.0D) / 25.0D));
+                double turnEase = turnProgress * turnProgress * (3.0D - 2.0D * turnProgress);
+                this.setPitch((float) (32.0D * turnEase));
+                double climbProgress = Math.max(0.0D, (tick - 20.0D) / 80.0D);
+                this.setPosition(this.getX(), this.takeoffStartY + 4.0D + 76.0D * climbProgress * climbProgress, this.getZ());
+            }
             if (tick >= 100) {
                 this.travelToOtherWorld();
             }
