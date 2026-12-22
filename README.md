@@ -1114,6 +1114,10 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 **Offizielles Schal-Industries-Logo**
 
+**Unternehmensslogan:** *„Your order. Our mission. Always delivered.“*
+
+Der Slogan steht für den Anspruch von Schal Industries, jede Bestellung als eigenen Auftrag zu behandeln und Waren zuverlässig bis zum vorgesehenen Lieferort zu bringen.
+
 Das Unternehmenslogo zeigt einen **Diamanten mit einer Box als Symbol, um den ein Schal gewickelt ist**. Der Schal umrahmt den Diamanten als unverwechselbares Markenzeichen und stellt zugleich den Bezug zum Namen Schal Industries her. Die Box steht für Bestellungen, Waren und Lieferungen. Das Logo erscheint unter anderem auf dem In-Home-Laptop, Bestellbestätigungen, Verpackungen, Liefer-Cargo-Ships und den Uniformen der Mitarbeiter.
 
 ### Lieferarten
