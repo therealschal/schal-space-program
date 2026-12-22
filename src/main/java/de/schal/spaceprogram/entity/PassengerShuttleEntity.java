@@ -111,7 +111,10 @@ public final class PassengerShuttleEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return this.getFlightPhase() == PHASE_LANDED && this.getPassengerList().size() < 15;
+        int phase = this.getFlightPhase();
+        // Moon arrivals transfer passengers while the shuttle is still descending.
+        return (phase == PHASE_LANDING || phase == PHASE_LANDED)
+                && this.getPassengerList().size() < 15;
     }
 
     @Override
