@@ -1184,10 +1184,9 @@ Das Schal-Industries-Bestell- und Liefersystem einschließlich des Möbeltranspo
 - NPCs verfolgen ihre Bestellungen, nehmen Lieferungen entgegen und können beim gemeinsamen Möbeltransport-Minispiel mithelfen.
 - NPCs können selbst miteinander interagieren: Mitarbeiter liefern Waren an NPC-Haushalte oder Einrichtungen, und Bewohner richten ihre Räume nach und nach ein.
 - **ATC erhält automatisch eine Liefermeldung**, sobald eine Schal-Industries-Bestellung für den jeweiligen Raumhafen eingeht.
-- Die Meldung zeigt den **Namen der bestellenden Person** sowie die zugehörigen Bestell- und Lieferinformationen.
-- Der ATC-Spieler muss den **Hangar der bestellenden Person** auswählen und zusätzlich die zugehörige **Raumnummer** festlegen beziehungsweise bestätigen.
-- Anschließend sendet ATC die bestätigten Lieferdaten an **Schal Industries**, damit das Cargo Ship weiß, zu welcher Person und zu welchem Hangar beziehungsweise Raum die Bestellung gebracht werden soll.
-- Erst nach dieser Zuordnung kann die Lieferung für den passenden Landeplatz beziehungsweise Hangar eingeplant und der anfliegende Cargo-Ship-Verkehr koordiniert werden.
+- Die bestellende Person – Spieler oder NPC – gibt bei der Bestellung selbst ihre Lieferdaten an: **Name, Hangar und Raumnummer**. NPCs können ihre eigenen Angaben also eigenständig auswählen und übermitteln.
+- ATC sieht diese bereits angegebenen Informationen in der Liefermeldung. Der ATC-Spieler muss den angegebenen Hangar und die Raumnummer prüfen beziehungsweise für die Ankunft zuweisen und die Lieferdaten anschließend an **Schal Industries** weiterleiten.
+- Dadurch weiß das Cargo Ship, für welche Person und welchen Hangar beziehungsweise Raum die Bestellung bestimmt ist. ATC koordiniert weiterhin den passenden Landeplatz und den anfliegenden Cargo-Ship-Verkehr.
 - Schal-Industries-Lieferungen werden im normalen ATC-Ablauf bevorzugt berücksichtigt, damit bestellte Waren zuverlässig an ihrem vorgesehenen Ort ankommen. Sicherheitsabstände und akuter Flugverkehr bleiben dabei wichtig.
 - **Spieler im ATC-Beruf übernehmen diese Aufgabe nur, wenn NPC-ATC sie nicht bereits selbst erledigt hat.** Ist ein NPC-ATC zuständig und hat die Bestellung vollständig zugeordnet und an Schal Industries weitergeleitet, muss der Spieler nichts doppelt bearbeiten.
 - Ist kein NPC-ATC verfügbar oder hat NPC-ATC die Meldung noch nicht bearbeitet, muss der ATC-Spieler die Bestellung übernehmen: Namen der bestellenden Person prüfen, deren Hangar und Raumnummer auswählen und die bestätigten Lieferdaten an Schal Industries senden.
