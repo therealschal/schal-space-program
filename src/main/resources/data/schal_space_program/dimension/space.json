@@ -1,0 +1,10 @@
+{
+  "type": "schal_space_program:space",
+  "generator": {
+    "type": "schal_space_program:space",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "schal_space_program:space_void"
+    }
+  }
+}
