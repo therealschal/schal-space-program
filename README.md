@@ -1112,6 +1112,10 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 Über den **In-Home-Laptop** können Spieler Produkte bei Schal Industries bestellen, Lieferungen verfolgen und frühere Bestellungen einsehen. Bestellte Waren werden von Cargo Ships transportiert und durch Liefermitarbeiter zugestellt.
 
+**Offizielles Schal-Industries-Logo**
+
+Das Unternehmenslogo zeigt einen **Diamanten mit einer Box als Symbol**. Das Diamantmotiv bildet das markante äußere Erkennungszeichen, während die Box im beziehungsweise am Symbol für Bestellungen, Waren und Lieferungen steht. Das Logo erscheint unter anderem auf dem In-Home-Laptop, Bestellbestätigungen, Verpackungen, Liefer-Cargo-Ships und den Uniformen der Mitarbeiter.
+
 ### Lieferarten
 
 - **Hauslieferung:** Das Cargo Ship landet an einem geeigneten Ort in der Nähe des Hauses. Ein Liefermitarbeiter nimmt das Paket und bringt es bis zur Haustür.
