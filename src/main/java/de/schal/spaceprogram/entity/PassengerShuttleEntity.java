@@ -42,6 +42,7 @@ public final class PassengerShuttleEntity extends Entity {
     private double landingTargetY;
     private double takeoffStartY;
     private boolean landingStarted;
+    private boolean hadPassengers;
 
     public PassengerShuttleEntity(EntityType<?> type, World world) {
         super(type, world);
@@ -76,6 +77,7 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingTargetY = nbt.getDouble("LandingTargetY");
         this.takeoffStartY = nbt.getDouble("TakeoffStartY");
         this.landingStarted = nbt.getBoolean("LandingStarted");
+        this.hadPassengers = nbt.getBoolean("HadPassengers");
         this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
         this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
     }
@@ -86,6 +88,7 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putDouble("LandingTargetY", this.landingTargetY);
         nbt.putDouble("TakeoffStartY", this.takeoffStartY);
         nbt.putBoolean("LandingStarted", this.landingStarted);
+        nbt.putBoolean("HadPassengers", this.hadPassengers);
         nbt.putInt("AnimationTick", this.getAnimationTick());
         nbt.putInt("FlightPhase", this.getFlightPhase());
     }
@@ -154,14 +157,21 @@ public final class PassengerShuttleEntity extends Entity {
                 this.landingStarted = false;
             }
         } else if (phase == PHASE_LANDED) {
-            if (!this.getPassengerList().isEmpty() && this.getWorld().getRegistryKey() == World.OVERWORLD) {
-                tick++;
-                if (tick >= 40) {
-                    this.takeoffStartY = this.getY();
-                    this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
-                    this.dataTracker.set(ANIMATION_TICK, 0);
-                } else {
-                    this.dataTracker.set(ANIMATION_TICK, tick);
+            if (this.getWorld().getRegistryKey() == World.OVERWORLD) {
+                if (!this.getPassengerList().isEmpty()) {
+                    // Remember that the shuttle has actually been boarded.
+                    this.hadPassengers = true;
+                    this.dataTracker.set(ANIMATION_TICK, 100);
+                } else if (this.hadPassengers) {
+                    // Depart only after everyone has left the shuttle.
+                    tick++;
+                    if (tick >= 40) {
+                        this.takeoffStartY = this.getY();
+                        this.dataTracker.set(FLIGHT_PHASE, PHASE_TAKEOFF);
+                        this.dataTracker.set(ANIMATION_TICK, 0);
+                    } else {
+                        this.dataTracker.set(ANIMATION_TICK, tick);
+                    }
                 }
             }
         } else if (phase == PHASE_TAKEOFF) {
