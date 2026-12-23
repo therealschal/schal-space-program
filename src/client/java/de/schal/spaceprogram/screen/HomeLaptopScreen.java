@@ -47,7 +47,8 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
     }
 
     private void drawStartupScreen(DrawContext context, int left, int top) {
-        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF07131F);
+        // Light-blue SchalOS boot background.
+        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF91D8F2);
 
         int centerX = left + backgroundWidth / 2;
         int logoY = top + 70;
@@ -66,14 +67,14 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
 
         Text logo = Text.literal("SchalOS");
         context.drawText(textRenderer, logo, centerX - textRenderer.getWidth(logo) / 2,
-                logoY + 5, 0xFFFFFFFF, true);
+                logoY + 5, 0xFF12344A, true);
 
         Text status = Text.translatable("screen.schal_space_program.laptop_starting");
         context.drawText(textRenderer, status, centerX - textRenderer.getWidth(status) / 2,
-                top + 139, 0xFF9BCBD3, false);
-        context.fill(centerX - 55, top + 158, centerX + 55, top + 160, 0xFF244454);
+                top + 139, 0xFF174B68, false);
+        context.fill(centerX - 55, top + 158, centerX + 55, top + 160, 0xFF6CB8D8);
         int progress = Math.min(110, startupTicks * 110 / STARTUP_TICKS);
-        context.fill(centerX - 55, top + 158, centerX - 55 + progress, top + 160, 0xFF20C8D8);
+        context.fill(centerX - 55, top + 158, centerX - 55 + progress, top + 160, 0xFF1679C5);
     }
 
     private void drawTile(DrawContext context, int x, int y, Text label) {
