@@ -1,6 +1,45 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/light_blue_concrete"
-  }
+    "particle": "schal_space_program:block/wifi_router",
+    "body": "schal_space_program:block/wifi_router",
+    "antenna": "schal_space_program:block/wifi_router"
+  },
+  "elements": [
+    {
+      "from": [1, 1, 3],
+      "to": [15, 5, 13],
+      "faces": {
+        "north": {"uv": [0, 0, 32, 24], "texture": "#body"},
+        "south": {"uv": [0, 0, 32, 24], "texture": "#body"},
+        "east": {"uv": [32, 0, 48, 24], "texture": "#body"},
+        "west": {"uv": [32, 0, 48, 24], "texture": "#body"},
+        "up": {"uv": [0, 24, 32, 40], "texture": "#body"},
+        "down": {"uv": [40, 24, 56, 40], "texture": "#body"}
+      }
+    },
+    {
+      "from": [3, 5, 7],
+      "to": [4, 15, 8],
+      "faces": {
+        "north": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "south": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "east": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "west": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "up": {"uv": [32, 24, 40, 32], "texture": "#antenna"},
+        "down": {"uv": [32, 40, 40, 48], "texture": "#antenna"}
+      }
+    },
+    {
+      "from": [12, 5, 7],
+      "to": [13, 15, 8],
+      "faces": {
+        "north": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "south": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "east": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "west": {"uv": [32, 24, 40, 40], "texture": "#antenna"},
+        "up": {"uv": [32, 24, 40, 32], "texture": "#antenna"},
+        "down": {"uv": [32, 40, 40, 48], "texture": "#antenna"}
+      }
+    }
+  ]
 }
