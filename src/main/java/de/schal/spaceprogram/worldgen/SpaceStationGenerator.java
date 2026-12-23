@@ -140,8 +140,10 @@ public final class SpaceStationGenerator {
                 && Math.abs(dy) <= 2) {
             if (dy == -2) return Blocks.SMOOTH_STONE.getDefaultState();
             if (Math.abs(dz) == 2) return Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
-            if (dy == 2 && Math.floorMod(x, 6) == 0) {
-                return Blocks.SEA_LANTERN.getDefaultState();
+            if (dy == 2) {
+                return Math.floorMod(x, 6) == 0
+                        ? Blocks.SEA_LANTERN.getDefaultState()
+                        : Blocks.IRON_BLOCK.getDefaultState();
             }
             if (dy == 0 && Math.floorMod(x, 5) == 0 && dz == 0) {
                 return Blocks.CYAN_CARPET.getDefaultState();
@@ -291,15 +293,6 @@ public final class SpaceStationGenerator {
         int localX = west ? dx + 39 : dx - 39;
         if (Math.abs(dy) > 6 || Math.abs(dz) > 17) return null;
 
-        // Hangar floor, roof and side walls.
-        if (dy == -6) {
-            if (Math.floorMod(xor(localX, dz), 9) == 0) return Blocks.YELLOW_CONCRETE.getDefaultState();
-            return Blocks.SMOOTH_STONE.getDefaultState();
-        }
-        if (dy == 6 || Math.abs(dz) == 17) {
-            return Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
-        }
-
         // The outer end is the hangar mouth; leave a clear opening framed in cyan.
         boolean outerMouth = west ? dx == -48 : dx == 48;
         if (outerMouth) {
@@ -307,6 +300,15 @@ public final class SpaceStationGenerator {
                 return Blocks.CYAN_CONCRETE.getDefaultState();
             }
             return null;
+        }
+
+        // Hangar floor, roof and side walls.
+        if (dy == -6) {
+            if (Math.floorMod(xor(localX, dz), 9) == 0) return Blocks.YELLOW_CONCRETE.getDefaultState();
+            return Blocks.SMOOTH_STONE.getDefaultState();
+        }
+        if (dy == 6 || Math.abs(dz) == 17) {
+            return Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
         }
 
         // Hangar interior lights and structural ribs.
