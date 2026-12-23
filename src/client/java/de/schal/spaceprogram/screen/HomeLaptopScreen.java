@@ -170,8 +170,7 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
     }
 
     @Override
-    public void tick() {
-        super.tick();
+    protected void handledScreenTick() {
         if (stage == Stage.STARTUP && ++startupTicks >= STARTUP_TICKS) {
             stage = Stage.REGISTER;
             init();
