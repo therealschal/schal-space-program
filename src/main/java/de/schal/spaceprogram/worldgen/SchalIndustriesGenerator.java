@@ -80,21 +80,21 @@ public final class SchalIndustriesGenerator {
                 if (!campus && !railApproach) continue;
 
                 // Prepare a level construction pad while preserving terrain below it.
-                for (int y = baseY - 1; y <= baseY + 64; y++) {
+                pos.set(x, baseY - 1, z);
+                world.setBlockState(pos, Blocks.SMOOTH_STONE.getDefaultState(), Block.NOTIFY_ALL);
+                pos.set(x, baseY, z);
+                world.setBlockState(pos, Blocks.LIGHT_GRAY_CONCRETE.getDefaultState(), Block.NOTIFY_ALL);
+                for (int y = baseY + 1; y <= baseY + 64; y++) {
                     pos.set(x, y, z);
-                    if (y == baseY - 1) {
-                        world.setBlockState(pos, Blocks.SMOOTH_STONE.getDefaultState(), Block.NOTIFY_ALL);
-                    } else if (y == baseY) {
-                        world.setBlockState(pos, Blocks.LIGHT_GRAY_CONCRETE.getDefaultState(), Block.NOTIFY_ALL);
-                    } else {
+                    if (!world.getBlockState(pos).isAir()) {
                         world.setBlockState(pos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
                     }
                 }
 
                 if (railApproach) {
-                    place(world, pos, x, baseY, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
+                    place(world, pos, x, baseY + 1, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
                     if (Math.floorMod(dx, 8) == 0) {
-                        place(world, pos, x, baseY + 1, z - 2, Blocks.SEA_LANTERN);
+                        place(world, pos, x, baseY + 2, z - 2, Blocks.SEA_LANTERN);
                     }
                     continue;
                 }
@@ -140,9 +140,9 @@ public final class SchalIndustriesGenerator {
                 // Regional station on the north-west edge of the campus.
                 if (inside(dx, dz, -150, -72, -130, -78)) {
                     if (dz >= -112 && dz <= -96) {
-                        place(world, pos, x, baseY + 1, z, Blocks.SMOOTH_STONE);
+                        place(world, pos, x, baseY, z, Blocks.SMOOTH_STONE);
                         if (Math.abs(dz + 104) <= 1) {
-                            place(world, pos, x, baseY + 2, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
+                            place(world, pos, x, baseY + 1, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
                         }
                     }
                     if (dx == -150 || dx == -72) {
