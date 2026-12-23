@@ -47,6 +47,16 @@ public final class ModBlocks {
             new BlockItem(JOB_TERMINAL, new Item.Settings())
     );
 
+    public static final HomeLaptopBlock HOME_LAPTOP = Registry.register(
+            Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "home_laptop"),
+            new HomeLaptopBlock(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.IRON_BLOCK)
+                    .strength(2.0F).nonOpaque())
+    );
+    public static final Item HOME_LAPTOP_ITEM = Registry.register(
+            Registries.ITEM, Identifier.of(SchalSpaceProgram.MOD_ID, "home_laptop"),
+            new BlockItem(HOME_LAPTOP, new Item.Settings())
+    );
+
     private ModBlocks() {}
     public static void register() {
         SchalSpaceProgram.LOGGER.info("Registering blocks for " + SchalSpaceProgram.MOD_ID);
