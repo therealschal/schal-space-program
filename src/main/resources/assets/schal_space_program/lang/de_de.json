@@ -31,5 +31,18 @@
   "screen.schal_space_program.laptop_settings": "Einstellungen",
   "screen.schal_space_program.laptop_browser": "Browser",
   "screen.schal_space_program.laptop_shop": "Shop",
-  "screen.schal_space_program.laptop_starting": "SchalOS wird gestartet..."
+  "screen.schal_space_program.laptop_starting": "SchalOS wird gestartet...",
+  "screen.schal_space_program.username": "Benutzername",
+  "screen.schal_space_program.password": "Passwort",
+  "screen.schal_space_program.repeat_password": "Passwort wiederholen",
+  "screen.schal_space_program.create_account": "Konto erstellen",
+  "screen.schal_space_program.login": "Anmelden",
+  "screen.schal_space_program.welcome_back": "Willkommen zurück",
+  "screen.schal_space_program.fill_fields": "Bitte beide Felder ausfüllen.",
+  "screen.schal_space_program.password_too_short": "Das Passwort muss mindestens 6 Zeichen haben.",
+  "screen.schal_space_program.password_mismatch": "Die Passwörter stimmen nicht überein.",
+  "screen.schal_space_program.account_created": "Konto erstellt! Bitte melde dich an.",
+  "screen.schal_space_program.login_failed": "Benutzername oder Passwort ist falsch.",
+  "screen.schal_space_program.account_hint": "Registrierung und Anmeldung sind vorläufige lokale Prototypen.",
+  "screen.schal_space_program.laptop_logout": "Abmelden"
 }
