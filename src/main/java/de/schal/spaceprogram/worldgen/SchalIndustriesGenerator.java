@@ -3,6 +3,7 @@ package de.schal.spaceprogram.worldgen;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.enums.RailShape;
 import net.minecraft.block.RailBlock;
@@ -258,9 +259,14 @@ public final class SchalIndustriesGenerator {
 
     private static void place(ServerWorld world, BlockPos.Mutable pos,
                               int x, int y, int z, Block block) {
+        place(world, pos, x, y, z, block.getDefaultState());
+    }
+
+    private static void place(ServerWorld world, BlockPos.Mutable pos,
+                              int x, int y, int z, BlockState state) {
         if (y >= world.getBottomY() && y < world.getTopY()) {
             pos.set(x, y, z);
-            world.setBlockState(pos, block.getDefaultState(), Block.NOTIFY_ALL);
+            world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
     }
 
