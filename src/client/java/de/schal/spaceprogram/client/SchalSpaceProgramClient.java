@@ -3,6 +3,7 @@ package de.schal.spaceprogram.client;
 import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.render.MoonSkyRenderer;
 import de.schal.spaceprogram.render.PassengerShuttleRenderer;
+import de.schal.spaceprogram.screen.HomeLaptopScreen;
 import de.schal.spaceprogram.screen.JobTerminalScreen;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
 import net.fabricmc.api.ClientModInitializer;
@@ -18,6 +19,7 @@ public final class SchalSpaceProgramClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HandledScreens.register(ModScreenHandlers.JOB_TERMINAL, JobTerminalScreen::new);
+        HandledScreens.register(ModScreenHandlers.HOME_LAPTOP, HomeLaptopScreen::new);
         EntityRendererRegistry.register(ModEntities.PASSENGER_SHUTTLE, PassengerShuttleRenderer::new);
         MoonSkyRenderer.initialize();
 
@@ -26,10 +28,7 @@ public final class SchalSpaceProgramClient implements ClientModInitializer {
                 Identifier.of("schal_space_program", "moon")
         );
 
-        // The Moon has no atmosphere: suppress vanilla cloud and weather visuals.
-        DimensionRenderingRegistry.registerCloudRenderer(moonWorld, context -> {
-        });
-        DimensionRenderingRegistry.registerWeatherRenderer(moonWorld, context -> {
-        });
+        DimensionRenderingRegistry.registerCloudRenderer(moonWorld, context -> {});
+        DimensionRenderingRegistry.registerWeatherRenderer(moonWorld, context -> {});
     }
 }
