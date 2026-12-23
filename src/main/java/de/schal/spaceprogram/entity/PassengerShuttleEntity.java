@@ -174,6 +174,13 @@ public final class PassengerShuttleEntity extends Entity {
                 ? MOON_WORLD_KEY
                 : RegistryKey.of(RegistryKeys.WORLD, Identifier.of("schal_space_program", "space"));
         if (this.getWorld().getRegistryKey().equals(target)) return false;
+        // Validate the target before boarding so a missing dimension can never
+        // leave the player attached to a shuttle that climbs forever.
+        MinecraftServer server = this.getServer();
+        if (server == null || server.getWorld(target) == null) {
+            player.sendMessage(Text.literal("Ziel nicht verfügbar. Die Dimension wurde nicht geladen."), false);
+            return false;
+        }
         if (!player.startRiding(this)) return false;
         this.requestedDestination = destination;
         this.departureArmed = true;
@@ -317,6 +324,19 @@ public final class PassengerShuttleEntity extends Entity {
 
         ServerWorld destination = server.getWorld(destinationKey);
         if (destination == null) {
+            // Recover passengers instead of retrying at high altitude forever.
+            for (Entity passenger : List.copyOf(this.getPassengerList())) {
+                passenger.stopRiding();
+                if (passenger instanceof ServerPlayerEntity player) {
+                    player.teleport(source, this.getX(), source.getTopY(
+                            Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+                            BlockPos.ofFloored(this.getX(), this.getY(), this.getZ()).getX(),
+                            BlockPos.ofFloored(this.getX(), this.getY(), this.getZ()).getZ()) + 1.0D,
+                            this.getZ(), this.getYaw(), 0.0F);
+                    player.sendMessage(Text.literal("Flug abgebrochen: Ziel-Dimension nicht verfügbar."), false);
+                }
+            }
+            this.discard();
             return;
         }
 
@@ -331,23 +351,39 @@ public final class PassengerShuttleEntity extends Entity {
         } else {
             int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
             int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
+            // Ensure the destination terrain chunk exists before querying its height.
+            destination.getChunk(blockX >> 4, blockZ >> 4);
             int surfaceY = destination.getTopY(
                     Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-            landingY = surfaceY - 0.55D;
+            landingY = surfaceY + 1.0D;
         }
         double arrivalY = landingY + 42.0D;
 
         PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
         arrival.refreshPositionAndAngles(x, arrivalY, z, this.getYaw(), 0.0F);
         arrival.beginLanding(landingY);
-        destination.spawnEntity(arrival);
+        if (!destination.spawnEntity(arrival)) {
+            for (Entity passenger : List.copyOf(this.getPassengerList())) {
+                passenger.stopRiding();
+                if (passenger instanceof ServerPlayerEntity player) {
+                    player.teleport(source, this.getX(), this.getY() + 2.0D, this.getZ(),
+                            this.getYaw(), 0.0F);
+                    player.sendMessage(Text.literal("Flug abgebrochen: Shuttle konnte nicht erstellt werden."), false);
+                }
+            }
+            this.discard();
+            return;
+        }
 
         List<Entity> passengers = List.copyOf(this.getPassengerList());
         for (Entity passenger : passengers) {
             passenger.stopRiding();
             if (passenger instanceof ServerPlayerEntity player) {
-                player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
-                player.startRiding(arrival);
+                boolean moved = player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
+                if (moved && !player.startRiding(arrival)) {
+                    player.teleport(destination, x + 2.0D, landingY + 1.0D, z,
+                            this.getYaw(), 0.0F);
+                }
             }
         }
         this.discard();
