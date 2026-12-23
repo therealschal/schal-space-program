@@ -12,6 +12,12 @@ public final class SchalGameRules {
     }
 
     /**
+     * Forces class initialization so the gamerule is registered during mod startup.
+     */
+    public static void initialize() {
+    }
+
+    /**
      * When enabled, the free tier of Schal Music may show in-game advertisements.
      * Premium remains ad-free regardless of this setting.
      */
