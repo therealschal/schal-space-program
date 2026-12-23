@@ -15,7 +15,6 @@ import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
-import net.minecraft.util.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -59,13 +58,13 @@ public final class HomeLaptopBlock extends Block {
         boolean isOpen = state.get(OPEN);
         if (!isOpen && !player.isSneaking()) {
             world.setBlockState(pos, state.with(OPEN, true), 3);
-            player.sendMessage(Text.translatable("message.schal_space_program.laptop_opened"), true);
+            player.sendMessage(net.minecraft.text.Text.translatable("message.schal_space_program.laptop_opened"), true);
             return ActionResult.SUCCESS;
         }
 
         if (isOpen && player.isSneaking()) {
             world.setBlockState(pos, state.with(OPEN, false), 3);
-            player.sendMessage(Text.translatable("message.schal_space_program.laptop_closed"), true);
+            player.sendMessage(net.minecraft.text.Text.translatable("message.schal_space_program.laptop_closed"), true);
             return ActionResult.SUCCESS;
         }
 
@@ -73,9 +72,9 @@ public final class HomeLaptopBlock extends Block {
             ItemStack laptop = new ItemStack(this);
             if (player.getInventory().insertStack(laptop)) {
                 world.removeBlock(pos, false);
-                player.sendMessage(Text.translatable("message.schal_space_program.laptop_picked_up"), true);
+                player.sendMessage(net.minecraft.text.Text.translatable("message.schal_space_program.laptop_picked_up"), true);
             } else {
-                player.sendMessage(Text.translatable("message.schal_space_program.inventory_full"), true);
+                player.sendMessage(net.minecraft.text.Text.translatable("message.schal_space_program.inventory_full"), true);
             }
             return ActionResult.SUCCESS;
         }
