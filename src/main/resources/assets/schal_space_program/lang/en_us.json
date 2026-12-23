@@ -66,4 +66,15 @@
   "screen.schal_space_program.music_premium": "Premium",
   "screen.schal_space_program.music_premium_coming": "Premium subscriptions are coming later.",
   "screen.schal_space_program.music_ad_supported": "Schal Music Free – Ad space"
-}
+  "block.schal_space_program.wifi_router": "Wi-Fi Router",
+  "item.schal_space_program.sim_card": "SIM Card",
+  "screen.schal_space_program.network_title": "Wi-Fi & Network",
+  "screen.schal_space_program.network_router_status": "Router: Detection will come with router range.",
+  "screen.schal_space_program.network_sim_status": "SIM card: Installation and data plan are coming later.",
+  "screen.schal_space_program.network_searching": "Connection: Searching for available networks...",
+  "screen.schal_space_program.network_offline": "Connection: Offline",
+  "screen.schal_space_program.network_prototype": "These settings are currently a UI prototype.",
+  "screen.schal_space_program.network_wifi_on": "Wi-Fi: On",
+  "screen.schal_space_program.network_wifi_off": "Wi-Fi: Off",
+  "screen.schal_space_program.network_mobile_on": "Mobile data: On",
+  "screen.schal_space_program.network_mobile_off": "Mobile data: Off"\n}
