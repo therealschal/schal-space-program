@@ -44,6 +44,13 @@ public final class PassengerShuttleEntity extends Entity {
     private boolean landingStarted;
     private boolean hadPassengers;
     private boolean departureArmed;
+    private double npcStartX;
+    private double npcStartY;
+    private double npcStartZ;
+    private double npcEndX;
+    private double npcEndY;
+    private double npcEndZ;
+    private int npcRouteDuration = 2400;
 
     public PassengerShuttleEntity(EntityType<?> type, World world) {
         super(type, world);
@@ -56,6 +63,19 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingStarted = true;
         this.dataTracker.set(FLIGHT_PHASE, PHASE_LANDING);
         this.dataTracker.set(ANIMATION_TICK, 0);
+    }
+
+    public void beginNpcPatrol(double endX, double endY, double endZ, int durationTicks) {
+        this.npcStartX = this.getX();
+        this.npcStartY = this.getY();
+        this.npcStartZ = this.getZ();
+        this.npcEndX = endX;
+        this.npcEndY = endY;
+        this.npcEndZ = endZ;
+        this.npcRouteDuration = Math.max(200, durationTicks);
+        this.dataTracker.set(FLIGHT_PHASE, 3);
+        this.dataTracker.set(ANIMATION_TICK, 0);
+        this.setNoGravity(true);
     }
 
     public int getAnimationTick() {
@@ -80,6 +100,13 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingStarted = nbt.getBoolean("LandingStarted");
         this.hadPassengers = nbt.getBoolean("HadPassengers");
         this.departureArmed = nbt.getBoolean("DepartureArmed");
+        this.npcStartX = nbt.getDouble("NpcStartX");
+        this.npcStartY = nbt.getDouble("NpcStartY");
+        this.npcStartZ = nbt.getDouble("NpcStartZ");
+        this.npcEndX = nbt.getDouble("NpcEndX");
+        this.npcEndY = nbt.getDouble("NpcEndY");
+        this.npcEndZ = nbt.getDouble("NpcEndZ");
+        this.npcRouteDuration = Math.max(200, nbt.getInt("NpcRouteDuration"));
         this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
         this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
     }
@@ -92,6 +119,13 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putBoolean("LandingStarted", this.landingStarted);
         nbt.putBoolean("HadPassengers", this.hadPassengers);
         nbt.putBoolean("DepartureArmed", this.departureArmed);
+        nbt.putDouble("NpcStartX", this.npcStartX);
+        nbt.putDouble("NpcStartY", this.npcStartY);
+        nbt.putDouble("NpcStartZ", this.npcStartZ);
+        nbt.putDouble("NpcEndX", this.npcEndX);
+        nbt.putDouble("NpcEndY", this.npcEndY);
+        nbt.putDouble("NpcEndZ", this.npcEndZ);
+        nbt.putInt("NpcRouteDuration", this.npcRouteDuration);
         nbt.putInt("AnimationTick", this.getAnimationTick());
         nbt.putInt("FlightPhase", this.getFlightPhase());
     }
@@ -208,6 +242,32 @@ public final class PassengerShuttleEntity extends Entity {
             if (tick >= 100) {
                 this.travelToOtherWorld();
             }
+        } else if (phase == 3) {
+            tick++;
+            if (tick >= this.npcRouteDuration) {
+                double oldStartX = this.npcStartX;
+                double oldStartY = this.npcStartY;
+                double oldStartZ = this.npcStartZ;
+                this.npcStartX = this.npcEndX;
+                this.npcStartY = this.npcEndY;
+                this.npcStartZ = this.npcEndZ;
+                this.npcEndX = oldStartX;
+                this.npcEndY = oldStartY;
+                this.npcEndZ = oldStartZ;
+                tick = 0;
+            }
+            this.dataTracker.set(ANIMATION_TICK, tick);
+            double progress = tick / (double) this.npcRouteDuration;
+            double eased = progress * progress * (3.0D - 2.0D * progress);
+            double nextX = this.npcStartX + (this.npcEndX - this.npcStartX) * eased;
+            double nextY = this.npcStartY + (this.npcEndY - this.npcStartY) * eased;
+            double nextZ = this.npcStartZ + (this.npcEndZ - this.npcStartZ) * eased;
+            double dx = this.npcEndX - this.npcStartX;
+            double dz = this.npcEndZ - this.npcStartZ;
+            this.setYaw((float) Math.toDegrees(Math.atan2(-dx, dz)));
+            this.setPitch((float) Math.toDegrees(Math.atan2(this.npcEndY - this.npcStartY,
+                    Math.max(0.001D, Math.sqrt(dx * dx + dz * dz)))));
+            this.setPosition(nextX, nextY, nextZ);
         }
         this.setVelocity(0.0D, 0.0D, 0.0D);
     }
