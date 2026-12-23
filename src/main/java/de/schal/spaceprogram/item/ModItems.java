@@ -13,6 +13,13 @@ public final class ModItems {
             new ShuttleCallItem(new Item.Settings().maxCount(1))
     );
 
+
+    public static final Item SIM_CARD = Registry.register(
+            Registries.ITEM,
+            Identifier.of(SchalSpaceProgram.MOD_ID, "sim_card"),
+            new Item(new Item.Settings().maxCount(1))
+    );
+
     private ModItems() {
     }
 
