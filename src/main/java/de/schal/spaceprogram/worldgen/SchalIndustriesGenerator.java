@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.enums.RailShape;
+import net.minecraft.block.RailBlock;
 import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -88,7 +90,7 @@ public final class SchalIndustriesGenerator {
                 }
 
                 if (railApproach) {
-                    place(world, pos, x, baseY, z, Blocks.RAIL);
+                    place(world, pos, x, baseY, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
                     if (Math.floorMod(dx, 8) == 0) {
                         place(world, pos, x, baseY + 1, z - 2, Blocks.SEA_LANTERN);
                     }
@@ -138,7 +140,7 @@ public final class SchalIndustriesGenerator {
                     if (dz >= -112 && dz <= -96) {
                         place(world, pos, x, baseY + 1, z, Blocks.SMOOTH_STONE);
                         if (Math.abs(dz + 104) <= 1) {
-                            place(world, pos, x, baseY + 2, z, Blocks.RAIL);
+                            place(world, pos, x, baseY + 2, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
                         }
                     }
                     if (dx == -150 || dx == -72) {
@@ -198,14 +200,16 @@ public final class SchalIndustriesGenerator {
                                  Block wall, Block glass) {
         boolean edge = Math.abs(localX) == 42 || Math.abs(localZ) == 40;
         if (edge) {
-            for (int y = 1; y <= height; y++) {
+            for (int y = 1; y < height; y++) {
                 boolean windowBand = y % 5 != 0;
                 place(world, pos, x, baseY + y, z,
                         windowBand ? glass : wall);
             }
-        } else if (Math.floorMod(localX, 12) == 0 && Math.floorMod(localZ, 12) == 0) {
-            place(world, pos, x, baseY + height, z, Blocks.SEA_LANTERN);
         }
+        // Flat roof with a regular skylight pattern.
+        place(world, pos, x, baseY + height, z,
+                Math.floorMod(localX, 12) == 0 && Math.floorMod(localZ, 12) == 0
+                        ? Blocks.SEA_LANTERN : wall);
         if (Math.abs(localX) <= 42 && Math.abs(localZ) <= 40 && height > 0) {
             if (localX == 0 && localZ == 0) {
                 place(world, pos, x, baseY + 1, z, Blocks.QUARTZ_BLOCK);
@@ -241,9 +245,10 @@ public final class SchalIndustriesGenerator {
                         ? Blocks.BLUE_CONCRETE : Blocks.LIGHT_GRAY_CONCRETE);
             }
         }
-        if (Math.abs(lx) <= 50 && Math.abs(lz) <= 48 && Math.floorMod(dx, 10) == 0
-                && Math.floorMod(dz, 10) == 0) {
-            place(world, pos, x, baseY + 22, z, Blocks.SEA_LANTERN);
+        if (Math.abs(lx) <= 50 && Math.abs(lz) <= 48) {
+            place(world, pos, x, baseY + 23, z,
+                    Math.floorMod(dx, 10) == 0 && Math.floorMod(dz, 10) == 0
+                            ? Blocks.SEA_LANTERN : Blocks.LIGHT_GRAY_CONCRETE);
         }
     }
 
