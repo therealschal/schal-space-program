@@ -181,7 +181,7 @@ public final class PassengerShuttleEntity extends Entity {
 
     @Override
     public Vec3d getPassengerRidingPos(Entity passenger) {
-        return new Vec3d(this.getX(), this.getY() + 2.0D, this.getZ());
+        return new Vec3d(this.getX(), this.getY() + 0.72D, this.getZ());
     }
 
     @Override
@@ -214,10 +214,8 @@ public final class PassengerShuttleEntity extends Entity {
                     this.landingStartY + (this.landingTargetY - this.landingStartY) * easedDescent,
                     this.getZ());
 
-            // Nose-down approach, smoothly leveling out near the ground.
-            double levelProgress = Math.max(0.0D, Math.min(1.0D, (progress - 0.62D) / 0.38D));
-            double levelEase = levelProgress * levelProgress * (3.0D - 2.0D * levelProgress);
-            this.setPitch((float) (-48.0D * (1.0D - levelEase)));
+            // Keep the cabin level during descent; tilting the entity also tilts passengers.
+            this.setPitch(0.0F);
             if (tick >= 100) {
                 this.setPitch(0.0F);
                 this.dataTracker.set(FLIGHT_PHASE, PHASE_LANDED);
@@ -315,7 +313,7 @@ public final class PassengerShuttleEntity extends Entity {
         int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
         int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
         int surfaceY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-        double landingY = surfaceY + 1.0D;
+        double landingY = surfaceY - 0.55D;
         double arrivalY = landingY + 42.0D;
 
         PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
@@ -327,7 +325,7 @@ public final class PassengerShuttleEntity extends Entity {
         for (Entity passenger : passengers) {
             passenger.stopRiding();
             if (passenger instanceof ServerPlayerEntity player) {
-                player.teleport(destination, x, arrivalY + 2.0D, z, this.getYaw(), 0.0F);
+                player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
                 player.startRiding(arrival);
             }
         }
