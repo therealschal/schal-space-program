@@ -57,6 +57,17 @@ public final class ModBlocks {
             new BlockItem(HOME_LAPTOP, new Item.Settings())
     );
 
+
+    public static final Block WIFI_ROUTER = Registry.register(
+            Registries.BLOCK, Identifier.of(SchalSpaceProgram.MOD_ID, "wifi_router"),
+            new Block(AbstractBlock.Settings.copy(net.minecraft.block.Blocks.IRON_BLOCK)
+                    .strength(2.5F).nonOpaque())
+    );
+    public static final Item WIFI_ROUTER_ITEM = Registry.register(
+            Registries.ITEM, Identifier.of(SchalSpaceProgram.MOD_ID, "wifi_router"),
+            new BlockItem(WIFI_ROUTER, new Item.Settings())
+    );
+
     private ModBlocks() {}
     public static void register() {
         SchalSpaceProgram.LOGGER.info("Registering blocks for " + SchalSpaceProgram.MOD_ID);
