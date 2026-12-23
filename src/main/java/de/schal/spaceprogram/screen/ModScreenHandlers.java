@@ -13,6 +13,11 @@ public final class ModScreenHandlers {
             Identifier.of(SchalSpaceProgram.MOD_ID, "job_terminal"),
             new ScreenHandlerType<>(JobTerminalScreenHandler::new, FeatureFlags.VANILLA_FEATURES)
     );
+    public static final ScreenHandlerType<HomeLaptopScreenHandler> HOME_LAPTOP = Registry.register(
+            Registries.SCREEN_HANDLER,
+            Identifier.of(SchalSpaceProgram.MOD_ID, "home_laptop"),
+            new ScreenHandlerType<>(HomeLaptopScreenHandler::new, FeatureFlags.VANILLA_FEATURES)
+    );
 
     private ModScreenHandlers() {}
 
