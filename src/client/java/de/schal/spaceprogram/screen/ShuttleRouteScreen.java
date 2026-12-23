@@ -32,7 +32,7 @@ public final class ShuttleRouteScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context);
+        this.renderBackground(context, mouseX, mouseY, delta);
         int left = (this.width - 240) / 2;
         int top = this.height / 2 - 48;
         context.fill(left, top, left + 240, top + 104, 0xEE101B28);
