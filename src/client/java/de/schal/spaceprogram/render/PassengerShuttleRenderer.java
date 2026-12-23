@@ -21,6 +21,9 @@ public final class PassengerShuttleRenderer extends EntityRenderer<PassengerShut
     private final PassengerShuttleModel glass;
     private final PassengerShuttleModel cyan;
     private final PassengerShuttleModel dark;
+    private final NpcShipModel fighter;
+    private final NpcShipModel largePassenger;
+    private final NpcShipModel cargo;
 
     public PassengerShuttleRenderer(EntityRendererFactory.Context context) {
         super(context);
@@ -33,6 +36,9 @@ public final class PassengerShuttleRenderer extends EntityRenderer<PassengerShut
                 PassengerShuttleModel.getTexturedModelData(PassengerShuttleModel.Part.CYAN).createModel());
         this.dark = new PassengerShuttleModel(
                 PassengerShuttleModel.getTexturedModelData(PassengerShuttleModel.Part.DARK).createModel());
+        this.fighter = new NpcShipModel(NpcShipModel.getTexturedModelData(NpcShipModel.ShipClass.FIGHTER).createModel());
+        this.largePassenger = new NpcShipModel(NpcShipModel.getTexturedModelData(NpcShipModel.ShipClass.LARGE_PASSENGER).createModel());
+        this.cargo = new NpcShipModel(NpcShipModel.getTexturedModelData(NpcShipModel.ShipClass.CARGO).createModel());
     }
 
     @Override
@@ -45,13 +51,30 @@ public final class PassengerShuttleRenderer extends EntityRenderer<PassengerShut
         // ModelPart cuboids are already converted from model pixels to blocks.
         // Applying another 1/16 scale here made the shuttle 16 times too small.
 
-        renderPart(this.hull, HULL_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
-        renderPart(this.dark, DARK_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
-        renderPart(this.glass, GLASS_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
-        renderPart(this.cyan, CYAN_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+        if (entity.getFlightPhase() == 3) {
+            NpcShipModel selected = switch (entity.getNpcShipClass()) {
+                case PassengerShuttleEntity.NPC_FIGHTER -> this.fighter;
+                case PassengerShuttleEntity.NPC_CARGO -> this.cargo;
+                default -> this.largePassenger;
+            };
+            renderNpcPart(selected, HULL_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+        } else {
+            renderPart(this.hull, HULL_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+            renderPart(this.dark, DARK_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+            renderPart(this.glass, GLASS_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+            renderPart(this.cyan, CYAN_TEXTURE, entity, matrices, vertexConsumers, light, tickDelta);
+        }
 
         matrices.pop();
         super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
+    }
+
+    private static void renderNpcPart(NpcShipModel model, Identifier texture,
+                                      PassengerShuttleEntity entity, MatrixStack matrices,
+                                      VertexConsumerProvider vertexConsumers, int light, float tickDelta) {
+        model.setAngles(entity, 0.0F, 0.0F, tickDelta, 0.0F, 0.0F);
+        VertexConsumer vertices = vertexConsumers.getBuffer(RenderLayer.getEntityCutoutNoCull(texture));
+        model.render(matrices, vertices, light, OverlayTexture.DEFAULT_UV, 0xFFFFFFFF);
     }
 
     private static void renderPart(PassengerShuttleModel model, Identifier texture,
