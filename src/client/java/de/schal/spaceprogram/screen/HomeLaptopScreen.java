@@ -10,7 +10,7 @@ import net.minecraft.text.Text;
 
 public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandler> {
     private static final int STARTUP_TICKS = 50;
-    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP, MUSIC, SETTINGS }
+    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP, MUSIC, SETTINGS, NETWORK }
 
     private Stage stage = Stage.STARTUP;
     private int startupTicks;
@@ -22,6 +22,8 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
     private String notice = "";
     private int selectedTrack = 0;
     private boolean musicPlaying = false;
+    private boolean wifiEnabled = true;
+    private boolean mobileDataEnabled = false;
 
     public HomeLaptopScreen(HomeLaptopScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
@@ -51,7 +53,7 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
                     .dimensions(width / 2 - 48, height / 2 + 72, 96, 20).build());
         } else if (stage == Stage.SETTINGS) {
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_wifi"),
-                    button -> notice = "screen.schal_space_program.settings_wifi_info")
+                    button -> { stage = Stage.NETWORK; notice = ""; init(); })
                     .dimensions(width / 2 - 82, height / 2 - 48, 164, 20).build());
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_display"),
                     button -> notice = "screen.schal_space_program.settings_display_info")
@@ -64,6 +66,20 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
                     .dimensions(width / 2 - 82, height / 2 + 30, 164, 20).build());
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
                     button -> { stage = Stage.DESKTOP; notice = ""; init(); })
+                    .dimensions(width / 2 - 42, height / 2 + 73, 84, 20).build());
+        } else if (stage == Stage.NETWORK) {
+            addDrawableChild(ButtonWidget.builder(Text.translatable(wifiEnabled
+                    ? "screen.schal_space_program.network_wifi_on"
+                    : "screen.schal_space_program.network_wifi_off"),
+                    button -> { wifiEnabled = !wifiEnabled; init(); })
+                    .dimensions(width / 2 - 82, height / 2 - 42, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable(mobileDataEnabled
+                    ? "screen.schal_space_program.network_mobile_on"
+                    : "screen.schal_space_program.network_mobile_off"),
+                    button -> { mobileDataEnabled = !mobileDataEnabled; init(); })
+                    .dimensions(width / 2 - 82, height / 2 - 12, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
+                    button -> { stage = Stage.SETTINGS; notice = ""; init(); })
                     .dimensions(width / 2 - 42, height / 2 + 73, 84, 20).build());
         } else if (stage == Stage.MUSIC) {
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
@@ -185,6 +201,10 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
                     top + 152, 0xFFFFFFFF, false);
             return;
         }
+        if (stage == Stage.NETWORK) {
+            drawNetworkScreen(context, left, top);
+            return;
+        }
         if (stage == Stage.MUSIC) {
             drawMusicScreen(context, left, top);
             return;
@@ -228,6 +248,25 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
             context.drawText(textRenderer, message, width / 2 - textRenderer.getWidth(message) / 2,
                     top + 151, 0xFFFFFFFF, false);
         }
+    }
+
+
+    private void drawNetworkScreen(DrawContext context, int left, int top) {
+        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF91D8F2);
+        context.fill(left + 8, top + 8, left + backgroundWidth - 8, top + backgroundHeight - 8, 0xFF1679C5);
+        Text title = Text.translatable("screen.schal_space_program.network_title");
+        context.drawText(textRenderer, title, width / 2 - textRenderer.getWidth(title) / 2,
+                top + 12, 0xFFFFFFFF, true);
+        Text wifi = Text.translatable("screen.schal_space_program.network_router_status");
+        context.drawText(textRenderer, wifi, left + 18, top + 37, 0xFFFFFFFF, false);
+        Text sim = Text.translatable("screen.schal_space_program.network_sim_status");
+        context.drawText(textRenderer, sim, left + 18, top + 65, 0xFFFFFFFF, false);
+        Text connection = Text.translatable(wifiEnabled || mobileDataEnabled
+                ? "screen.schal_space_program.network_searching"
+                : "screen.schal_space_program.network_offline");
+        context.drawText(textRenderer, connection, left + 18, top + 104, 0xFFFFFFFF, false);
+        Text note = Text.translatable("screen.schal_space_program.network_prototype");
+        context.drawText(textRenderer, note, left + 18, top + 132, 0xFFD8F3FF, false);
     }
 
     private void drawMusicScreen(DrawContext context, int left, int top) {
