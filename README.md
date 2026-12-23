@@ -1114,6 +1114,8 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 ### Home Laptop, WLAN-Router und mobiles Internet
 
+Das Betriebssystem des Home Laptops heißt **SchalOS**. Es bildet die Desktop-Oberfläche und soll später eigene Apps, Einstellungen und Online-Funktionen bereitstellen.
+
 Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, das beim Benutzen direkt ein Menü öffnet. Spieler können ihn auf geeigneten Oberflächen, beispielsweise einem Schreibtisch, platzieren und als dauerhaftes Möbel- beziehungsweise Technikobjekt in ihrer Wohnung oder ihrem Hangar verwenden. Er muss mit Spiel-Credits gekauft werden und ist nicht kostenlos zum Spielstart verfügbar.
 
 **Wie Spieler ihren ersten Home Laptop bekommen**
