@@ -1120,6 +1120,8 @@ Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, da
 
 - In der Hauptstadt **ZENITHPOLIS** auf der Overworld gibt es öffentliche Schal-Industries-Bestellgeräte. Spieler können dort den Shop öffnen und Produkte bestellen, auch wenn sie noch keinen eigenen Laptop besitzen.
 - Diese Bestellgeräte stehen an den **Schal-Industries-Landepads**. Die Landepads dienen als ausgewiesene Anlaufstellen für Schal-Industries-Cargo-Ships und deren Lieferbetrieb.
+- **Kartenanmeldung:** Bevor der Shop geöffnet wird, steckt der Spieler seine Ingame-Bankkarte in das Bestellgerät und gibt seinen persönlichen PIN ein. Erst nach erfolgreicher Prüfung wird der Zugang zum Bestellmenü freigeschaltet.
+- Das Bestellgerät zeigt anschließend den Shop und das verfügbare Credit-Guthaben des Spielers an. Die Anmeldung verwendet ausschließlich die im Spiel verwaltete Bankkarte und PIN-Daten, keine echten Zahlungsdaten.
 - Die Bestellgeräte bieten Zugriff auf den Shop, ohne dass der Spieler vorher einen Laptop besitzen oder eine eigene Internetverbindung einrichten muss.
 - Der Home Laptop wird dort gegen Credits gekauft und anschließend von Schal Industries geliefert. Die passende Lieferart richtet sich nach Größe und Lieferort; große Technikgeräte können zum Hangar geliefert werden.
 - Sobald der Spieler einen Home Laptop besitzt und ihn mit dem Internet verbunden hat, kann er denselben Schal-Industries-Shop bequem direkt über den Laptop öffnen und weitere Laptops sowie andere Produkte bestellen.
