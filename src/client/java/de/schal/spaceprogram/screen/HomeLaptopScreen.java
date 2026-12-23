@@ -1,0 +1,51 @@
+package de.schal.spaceprogram.screen;
+
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.text.Text;
+
+public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandler> {
+    public HomeLaptopScreen(HomeLaptopScreenHandler handler, PlayerInventory inventory, Text title) {
+        super(handler, inventory, title);
+        this.backgroundWidth = 286;
+        this.backgroundHeight = 190;
+    }
+
+    @Override
+    protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
+        int left = (width - backgroundWidth) / 2;
+        int top = (height - backgroundHeight) / 2;
+
+        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF101923);
+        context.fill(left, top, left + backgroundWidth, top + 3, 0xFF20C8D8);
+        context.fill(left, top + 25, left + backgroundWidth, top + 26, 0xFF35515D);
+        context.fill(left + 12, top + 39, left + 274, top + 177, 0xFF172936);
+
+        // Static desktop tiles are visual placeholders until the app system is implemented.
+        drawTile(context, left + 25, top + 53, "Files");
+        drawTile(context, left + 91, top + 53, "Settings");
+        drawTile(context, left + 157, top + 53, "Browser");
+        drawTile(context, left + 223, top + 53, "Shop");
+        context.fill(left + 18, top + 160, left + 268, top + 173, 0xFF0B151D);
+    }
+
+    private void drawTile(DrawContext context, int x, int y, String ignored) {
+        context.fill(x, y, x + 48, y + 48, 0xFF294653);
+        context.fill(x + 13, y + 10, x + 35, y + 31, 0xFF20C8D8);
+        context.fill(x + 8, y + 37, x + 40, y + 39, 0xFF9BCBD3);
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context, mouseX, mouseY, delta);
+        super.render(context, mouseX, mouseY, delta);
+        int left = (width - backgroundWidth) / 2;
+        int top = (height - backgroundHeight) / 2;
+        context.drawText(textRenderer, Text.literal("SCHAL OS"), left + 12, top + 9, 0xFFFFFF, false);
+        context.drawText(textRenderer, Text.translatable("screen.schal_space_program.laptop_offline"),
+                left + 18, top + 145, 0xA8D9DF, false);
+        context.drawText(textRenderer, Text.translatable("screen.schal_space_program.laptop_desktop"),
+                left + 18, top + 29, 0xFFFFFF, false);
+    }
+}
