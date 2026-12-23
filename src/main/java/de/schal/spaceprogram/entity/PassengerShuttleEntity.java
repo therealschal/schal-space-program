@@ -31,6 +31,12 @@ public final class PassengerShuttleEntity extends Entity {
             DataTracker.registerData(PassengerShuttleEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> FLIGHT_PHASE =
             DataTracker.registerData(PassengerShuttleEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    private static final TrackedData<Integer> NPC_SHIP_CLASS =
+            DataTracker.registerData(PassengerShuttleEntity.class, TrackedDataHandlerRegistry.INTEGER);
+
+    public static final int NPC_FIGHTER = 0;
+    public static final int NPC_LARGE_PASSENGER = 1;
+    public static final int NPC_CARGO = 2;
 
     private static final int PHASE_LANDING = 0;
     private static final int PHASE_LANDED = 1;
@@ -86,10 +92,19 @@ public final class PassengerShuttleEntity extends Entity {
         return this.dataTracker.get(FLIGHT_PHASE);
     }
 
+    public void setNpcShipClass(int shipClass) {
+        this.dataTracker.set(NPC_SHIP_CLASS, Math.max(NPC_FIGHTER, Math.min(NPC_CARGO, shipClass)));
+    }
+
+    public int getNpcShipClass() {
+        return this.dataTracker.get(NPC_SHIP_CLASS);
+    }
+
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         builder.add(ANIMATION_TICK, 0);
         builder.add(FLIGHT_PHASE, PHASE_LANDING);
+        builder.add(NPC_SHIP_CLASS, NPC_LARGE_PASSENGER);
     }
 
     @Override
@@ -109,6 +124,7 @@ public final class PassengerShuttleEntity extends Entity {
         this.npcRouteDuration = Math.max(200, nbt.getInt("NpcRouteDuration"));
         this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
         this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
+        this.dataTracker.set(NPC_SHIP_CLASS, nbt.getInt("NpcShipClass"));
     }
 
     @Override
@@ -128,6 +144,7 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putInt("NpcRouteDuration", this.npcRouteDuration);
         nbt.putInt("AnimationTick", this.getAnimationTick());
         nbt.putInt("FlightPhase", this.getFlightPhase());
+        nbt.putInt("NpcShipClass", this.getNpcShipClass());
     }
 
     @Override
