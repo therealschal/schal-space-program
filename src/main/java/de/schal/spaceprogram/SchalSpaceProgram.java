@@ -19,12 +19,10 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public final class SchalSpaceProgram implements ModInitializer {
     public static final String MOD_ID = "schal_space_program";
-    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger(MOD_ID);
     private static final RegistryKey<World> MOON_WORLD = RegistryKey.of(
             RegistryKeys.WORLD, Identifier.of(MOD_ID, "moon"));
 
@@ -41,6 +39,7 @@ public final class SchalSpaceProgram implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
                 entries -> {
                     entries.add(ModBlocks.JOB_TERMINAL_ITEM);
+                    entries.add(ModBlocks.HOME_LAPTOP_ITEM);
                     entries.add(ModItems.SHUTTLE_CALL);
                 }
         );
@@ -54,8 +53,6 @@ public final class SchalSpaceProgram implements ModInitializer {
         CitizenCommands.register();
         CitizenSimulation.register();
 
-        // The Moon has no atmosphere or weather. Keep its world weather clear
-        // without changing the Overworld or any other dimension.
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             if (MOON_WORLD.equals(world.getRegistryKey())) {
                 world.setWeather(12_000, 0, false, false);
