@@ -102,7 +102,10 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
         int phase = entity.getFlightPhase();
         float gear;
         float ramp;
-        if (phase == 2) {
+        if (phase == 3) {
+            gear = 0.0F;
+            ramp = 0.0F;
+        } else if (phase == 2) {
             ramp = 1.0F - Math.min(1.0F, tick / 20.0F);
             gear = 1.0F - Math.max(0.0F, Math.min(1.0F, (tick - 18.0F) / 42.0F));
         } else {
