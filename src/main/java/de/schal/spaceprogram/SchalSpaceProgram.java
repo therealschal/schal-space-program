@@ -6,6 +6,10 @@ import de.schal.spaceprogram.command.CitizenCommands;
 import de.schal.spaceprogram.data.CitizenSimulation;
 import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.item.ModItems;
+import de.schal.spaceprogram.data.SchalOsAccountState;
+import de.schal.spaceprogram.network.SchalOsAccountPayload;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import de.schal.spaceprogram.screen.ModScreenHandlers;
 import de.schal.spaceprogram.worldgen.MoonChunkGenerator;
 import de.schal.spaceprogram.worldgen.SpaceChunkGenerator;
@@ -36,6 +40,28 @@ public final class SchalSpaceProgram implements ModInitializer {
         Registry.register(Registries.CHUNK_GENERATOR,
                 Identifier.of(MOD_ID, "space"), SpaceChunkGenerator.CODEC);
         ModScreenHandlers.register();
+        PayloadTypeRegistry.playC2S().register(SchalOsAccountPayload.ID, SchalOsAccountPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(SchalOsAccountPayload.ID, (payload, context) ->
+                context.server().execute(() -> {
+                    var player = context.player();
+                    SchalOsAccountState accounts = SchalOsAccountState.get(context.server());
+                    if ("register".equals(payload.action())) {
+                        boolean created = accounts.createAccount(player.getUuid(), payload.username(),
+                                payload.password().toCharArray());
+                        player.sendMessage(net.minecraft.text.Text.translatable(created
+                                ? "message.schal_space_program.account_created"
+                                : "message.schal_space_program.account_creation_failed"), false);
+                    } else if ("login".equals(payload.action())) {
+                        boolean nameMatches = accounts.hasAccount(player.getUuid())
+                                && accounts.username(player.getUuid()).equals(payload.username().trim());
+                        boolean authenticated = nameMatches
+                                && accounts.authenticate(player.getUuid(), payload.password().toCharArray());
+                        player.sendMessage(net.minecraft.text.Text.translatable(authenticated
+                                ? "message.schal_space_program.login_success"
+                                : "message.schal_space_program.login_failed"), false);
+                    }
+                })
+        );
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(
                 entries -> {
                     entries.add(ModBlocks.JOB_TERMINAL_ITEM);
