@@ -278,7 +278,12 @@ public final class ZenithpolisGenerator {
             double altitude = baseY + 72.0D + i * 12.0D;
             shuttle.refreshPositionAndAngles(centerX + 0.5D, altitude, centerZ + 0.5D,
                     90.0F, 0.0F);
-            shuttle.setCustomName(Text.literal("Zenith Air Transit " + (i + 1)));
+            shuttle.setNpcShipClass(i);
+            shuttle.setCustomName(Text.literal(switch (i) {
+                case 0 -> "Zenith Defense | Fighter";
+                case 1 -> "Zenith Air Transit | Large Passenger";
+                default -> "Zenith Logistics | Cargo";
+            }));
             shuttle.setCustomNameVisible(false);
             shuttle.beginNpcPatrol(centerX + 150.0D, altitude, centerZ + 0.5D,
                     1200 + i * 180);
