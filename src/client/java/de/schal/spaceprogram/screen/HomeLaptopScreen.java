@@ -1,5 +1,6 @@
 package de.schal.spaceprogram.screen;
 
+import de.schal.spaceprogram.data.SchalGameRules;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
@@ -9,7 +10,7 @@ import net.minecraft.text.Text;
 
 public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandler> {
     private static final int STARTUP_TICKS = 50;
-    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP }
+    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP, MUSIC }
 
     private Stage stage = Stage.STARTUP;
     private int startupTicks;
@@ -19,6 +20,8 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
     private String createdUsername = "";
     private String createdPassword = "";
     private String notice = "";
+    private int selectedTrack = 0;
+    private boolean musicPlaying = false;
 
     public HomeLaptopScreen(HomeLaptopScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
@@ -35,9 +38,29 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         } else if (stage == Stage.LOGIN) {
             addAccountFields(false);
         } else if (stage == Stage.DESKTOP) {
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_open"),
+                    button -> { stage = Stage.MUSIC; notice = ""; init(); })
+                    .dimensions(width / 2 - 55, height / 2 + 48, 110, 20).build());
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.laptop_logout"),
                     button -> { stage = Stage.LOGIN; notice = ""; init(); })
-                    .dimensions(width / 2 - 48, height / 2 + 57, 96, 20).build());
+                    .dimensions(width / 2 - 48, height / 2 + 72, 96, 20).build());
+        } else if (stage == Stage.MUSIC) {
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
+                    button -> { stage = Stage.DESKTOP; musicPlaying = false; init(); })
+                    .dimensions(width / 2 - 130, height / 2 + 73, 62, 20).build());
+            for (int i = 0; i < 3; i++) {
+                final int track = i;
+                addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_track_" + (i + 1)),
+                        button -> { selectedTrack = track; musicPlaying = false; })
+                        .dimensions(width / 2 - 92, height / 2 - 29 + i * 27, 184, 22).build());
+            }
+            addDrawableChild(ButtonWidget.builder(Text.translatable(musicPlaying
+                    ? "screen.schal_space_program.music_pause" : "screen.schal_space_program.music_play"),
+                    button -> musicPlaying = !musicPlaying)
+                    .dimensions(width / 2 - 48, height / 2 + 42, 96, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_premium"),
+                    button -> notice = "screen.schal_space_program.music_premium_coming")
+                    .dimensions(width / 2 + 55, height / 2 + 73, 75, 20).build());
         }
     }
 
@@ -136,6 +159,12 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
             drawTile(context, left + 91, top + 53, Text.translatable("screen.schal_space_program.laptop_settings"));
             drawTile(context, left + 157, top + 53, Text.translatable("screen.schal_space_program.laptop_browser"));
             drawTile(context, left + 223, top + 53, Text.translatable("screen.schal_space_program.laptop_shop"));
+            context.drawText(textRenderer, Text.literal("Schal Music"), width / 2 - textRenderer.getWidth("Schal Music") / 2,
+                    top + 113, 0xFFFFFFFF, false);
+            return;
+        }
+        if (stage == Stage.MUSIC) {
+            drawMusicScreen(context, left, top);
             return;
         }
 
@@ -156,6 +185,29 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
             Text message = Text.translatable(notice);
             context.drawText(textRenderer, message, width / 2 - textRenderer.getWidth(message) / 2,
                     top + 153, 0xFF145477, false);
+        }
+    }
+
+    private void drawMusicScreen(DrawContext context, int left, int top) {
+        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF91D8F2);
+        context.fill(left + 8, top + 8, left + backgroundWidth - 8, top + backgroundHeight - 8, 0xFF1679C5);
+        Text title = Text.literal("Schal Music");
+        context.drawText(textRenderer, title, width / 2 - textRenderer.getWidth(title) / 2, top + 12, 0xFFFFFFFF, true);
+        Text library = Text.translatable("screen.schal_space_program.music_library");
+        context.drawText(textRenderer, library, left + 18, top + 34, 0xFFFFFFFF, false);
+        Text selected = Text.translatable("screen.schal_space_program.music_track_" + (selectedTrack + 1));
+        context.drawText(textRenderer, selected, width / 2 - textRenderer.getWidth(selected) / 2,
+                top + 119, 0xFFFFFFFF, false);
+        if (client != null && client.world != null && SchalGameRules.areMusicAdsEnabled(client.world)) {
+            Text ad = Text.translatable("screen.schal_space_program.music_ad_supported");
+            context.fill(left + 12, top + 146, left + backgroundWidth - 12, top + 164, 0xFF0D527E);
+            context.drawText(textRenderer, ad, width / 2 - textRenderer.getWidth(ad) / 2,
+                    top + 151, 0xFFFFFFFF, false);
+        }
+        if (!notice.isEmpty()) {
+            Text message = Text.translatable(notice);
+            context.drawText(textRenderer, message, width / 2 - textRenderer.getWidth(message) / 2,
+                    top + 169, 0xFFFFFFFF, false);
         }
     }
 
