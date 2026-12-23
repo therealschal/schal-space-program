@@ -38,9 +38,13 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
         root.addChild("upper_forward_deck", ModelPartBuilder.create().uv(0, 0)
                 .cuboid(-8, -7, -31, 16, 4, 22)
                 .cuboid(-6, -9, -25, 12, 3, 14), ModelTransform.NONE);
-        root.addChild("raised_passenger_cabin", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-9, -12, -9, 18, 8, 31)
-                .cuboid(-7, -14, -3, 14, 3, 20), ModelTransform.NONE);
+        root.addChild("raised_cargo_module", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-10, -12, -7, 20, 9, 28)
+                .cuboid(-8, -14, -1, 16, 3, 17)
+                .cuboid(-9, -4, 12, 18, 2, 9), ModelTransform.NONE);
+        root.addChild("cargo_bay_doors", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-10.5F, -10, 2, 1, 6, 14)
+                .cuboid(9.5F, -10, 2, 1, 6, 14), ModelTransform.NONE);
 
         root.addChild("left_inner_wing", ModelPartBuilder.create().uv(0, 0)
                 .cuboid(-30, -4, -7, 23, 3, 35), ModelTransform.NONE);
@@ -62,15 +66,9 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
     private static void addGlass(ModelPartData root) {
         root.addChild("front_cockpit", ModelPartBuilder.create().uv(0, 0)
                 .cuboid(-5, -9, -34, 10, 2, 13), ModelTransform.NONE);
-        root.addChild("panoramic_cabin_glass", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-8, -13, -6, 16, 2, 22), ModelTransform.NONE);
-        ModelPartBuilder sideWindows = ModelPartBuilder.create().uv(0, 0);
-        for (int i = 0; i < 4; i++) {
-            float z = -4 + i * 6;
-            sideWindows.cuboid(-9.5F, -10, z, 1, 4, 4);
-            sideWindows.cuboid(8.5F, -10, z, 1, 4, 4);
-        }
-        root.addChild("cabin_side_windows", sideWindows, ModelTransform.NONE);
+        root.addChild("cargo_module_panels", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-10.5F, -11, -4, 1, 7, 17)
+                .cuboid(9.5F, -11, -4, 1, 7, 17), ModelTransform.NONE);
     }
 
     private static void addCyanDetails(ModelPartData root) {
