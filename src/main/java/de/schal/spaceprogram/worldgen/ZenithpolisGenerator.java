@@ -1,0 +1,340 @@
+package de.schal.spaceprogram.worldgen;
+
+import de.schal.spaceprogram.entity.ModEntities;
+import de.schal.spaceprogram.entity.PassengerShuttleEntity;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.RailBlock;
+import net.minecraft.block.enums.RailShape;
+import net.minecraft.datafixer.DataFixTypes;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.passive.VillagerEntity;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.PersistentState;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Chunk-at-a-time first-pass city generator for Zenithpolis.
+ * The city centre is offset from world spawn; generated chunks are recorded so
+ * revisiting the city never rebuilds player-modified areas.
+ */
+public final class ZenithpolisGenerator {
+    public static final int CITY_CENTER_OFFSET = 350;
+    public static final int CITY_SIZE = 384;
+    private static final int HALF_SIZE = CITY_SIZE / 2;
+    private static final String STATE_ID = "schal_space_program_zenithpolis";
+
+    private ZenithpolisGenerator() {}
+
+    public static void register() {
+        ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
+            if (world.isClient() || world != world.getServer().getOverworld()) return;
+
+            BlockPos spawn = world.getSpawnPos();
+            int centerX = spawn.getX() + CITY_CENTER_OFFSET;
+            int centerZ = spawn.getZ();
+            int minX = chunk.getPos().getStartX();
+            int minZ = chunk.getPos().getStartZ();
+            int maxX = minX + 15;
+            int maxZ = minZ + 15;
+
+            if (maxX < centerX - HALF_SIZE || minX > centerX + HALF_SIZE
+                    || maxZ < centerZ - HALF_SIZE || minZ > centerZ + HALF_SIZE) return;
+
+            ZenithpolisState state = world.getPersistentStateManager()
+                    .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
+            long chunkKey = chunk.getPos().toLong();
+            if (!state.isGenerated(chunkKey)) {
+                int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+                generateChunk(world, minX, minZ, centerX, centerZ, baseY);
+                spawnShopkeepersForChunk(world, minX, minZ, maxX, maxZ, centerX, centerZ, baseY);
+                state.markGenerated(chunkKey);
+            }
+
+            // Start the city's autonomous air traffic once, when its central chunk is loaded.
+            if (!state.isTrafficSpawned()
+                    && centerX >= minX && centerX <= maxX
+                    && centerZ >= minZ && centerZ <= maxZ) {
+                spawnNpcShuttles(world, centerX, centerZ,
+                        world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ));
+                state.markTrafficSpawned();
+            }
+        });
+    }
+
+    private static void generateChunk(ServerWorld world, int startX, int startZ,
+                                       int centerX, int centerZ, int baseY) {
+        BlockPos.Mutable pos = new BlockPos.Mutable();
+        for (int x = startX; x < startX + 16; x++) {
+            for (int z = startZ; z < startZ + 16; z++) {
+                int dx = x - centerX;
+                int dz = z - centerZ;
+                if (Math.abs(dx) > HALF_SIZE || Math.abs(dz) > HALF_SIZE) continue;
+
+                // Level the city plot and remove trees/terrain above the chosen build plane.
+                place(world, pos, x, baseY - 1, z, Blocks.SMOOTH_STONE);
+                place(world, pos, x, baseY, z, Blocks.GRASS_BLOCK);
+                for (int y = baseY + 1; y <= baseY + 38; y++) {
+                    pos.set(x, y, z);
+                    if (!world.getBlockState(pos).isAir()) {
+                        world.setBlockState(pos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
+                    }
+                }
+
+                // City street grid: broad avenues, side streets and sidewalks.
+                int roadX = Math.floorMod(dx + 32, 64) - 32;
+                int roadZ = Math.floorMod(dz + 32, 64) - 32;
+                boolean avenue = Math.abs(roadX) <= 4 || Math.abs(roadZ) <= 4;
+                boolean sidewalk = (Math.abs(roadX) >= 5 && Math.abs(roadX) <= 7)
+                        || (Math.abs(roadZ) >= 5 && Math.abs(roadZ) <= 7);
+                if (avenue) {
+                    place(world, pos, x, baseY, z, Blocks.GRAY_CONCRETE);
+                    if (Math.abs(roadX) == 4 || Math.abs(roadZ) == 4) {
+                        place(world, pos, x, baseY + 1, z, Blocks.WHITE_CONCRETE);
+                    }
+                    if ((Math.abs(roadX) <= 1 && Math.abs(roadZ) > 5)
+                            || (Math.abs(roadZ) <= 1 && Math.abs(roadX) > 5)) {
+                        if (Math.floorMod(x + z, 12) < 4) {
+                            place(world, pos, x, baseY + 1, z, Blocks.YELLOW_CONCRETE);
+                        }
+                    }
+                } else if (sidewalk) {
+                    place(world, pos, x, baseY, z, Blocks.SMOOTH_STONE);
+                }
+
+                // East-west tram corridor through the downtown core.
+                if (dz == 0 && dx >= -180 && dx <= 180) {
+                    place(world, pos, x, baseY + 1, z,
+                            Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
+                }
+
+                // Regional railway leaves Zenithpolis on its eastern side toward Schal Industries.
+                if (dz == -100 && dx >= 150 && dx <= HALF_SIZE) {
+                    place(world, pos, x, baseY, z, Blocks.SMOOTH_STONE);
+                    place(world, pos, x, baseY + 1, z,
+                            Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
+                    if (Math.floorMod(dx, 10) == 0) {
+                        place(world, pos, x, baseY + 2, z - 3, Blocks.SEA_LANTERN);
+                    }
+                }
+
+                // Central plaza, station, shops, civic buildings and residential towers.
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -55, -5, -55, -5, 27,
+                        Blocks.WHITE_CONCRETE, Blocks.LIGHT_BLUE_STAINED_GLASS,
+                        Blocks.BLUE_CONCRETE, Blocks.GOLD_BLOCK, true);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -120, -76, -55, -15, 14,
+                        Blocks.WHITE_CONCRETE, Blocks.GREEN_STAINED_GLASS,
+                        Blocks.LIME_CONCRETE, Blocks.GREEN_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -120, -76, 15, 55, 12,
+                        Blocks.BROWN_TERRACOTTA, Blocks.ORANGE_STAINED_GLASS,
+                        Blocks.SPRUCE_PLANKS, Blocks.ORANGE_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        15, 55, -55, -15, 16,
+                        Blocks.WHITE_CONCRETE, Blocks.CYAN_STAINED_GLASS,
+                        Blocks.LIGHT_BLUE_CONCRETE, Blocks.CYAN_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        76, 120, -55, -15, 13,
+                        Blocks.WHITE_CONCRETE, Blocks.PINK_STAINED_GLASS,
+                        Blocks.MAGENTA_CONCRETE, Blocks.PINK_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        76, 125, 15, 65, 30,
+                        Blocks.SMOOTH_QUARTZ, Blocks.LIGHT_BLUE_STAINED_GLASS,
+                        Blocks.WHITE_CONCRETE, Blocks.BLUE_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -120, -76, 76, 120, 15,
+                        Blocks.LIGHT_GRAY_CONCRETE, Blocks.BLUE_STAINED_GLASS,
+                        Blocks.BLUE_CONCRETE, Blocks.CYAN_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -55, -15, 76, 125, 24,
+                        Blocks.WHITE_CONCRETE, Blocks.BLUE_STAINED_GLASS,
+                        Blocks.LIGHT_BLUE_CONCRETE, Blocks.BLUE_CONCRETE, false);
+
+                // Residential towers around the commercial centre.
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -160, -128, -55, -8, 36,
+                        Blocks.LIGHT_GRAY_CONCRETE, Blocks.LIGHT_BLUE_STAINED_GLASS,
+                        Blocks.GRAY_CONCRETE, Blocks.BLUE_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        128, 160, -55, -8, 40,
+                        Blocks.WHITE_CONCRETE, Blocks.CYAN_STAINED_GLASS,
+                        Blocks.BLUE_CONCRETE, Blocks.LIGHT_BLUE_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        -160, -128, 16, 65, 32,
+                        Blocks.WHITE_CONCRETE, Blocks.LIGHT_BLUE_STAINED_GLASS,
+                        Blocks.LIGHT_GRAY_CONCRETE, Blocks.BLUE_CONCRETE, false);
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        128, 160, 76, 125, 35,
+                        Blocks.LIGHT_GRAY_CONCRETE, Blocks.BLUE_STAINED_GLASS,
+                        Blocks.WHITE_CONCRETE, Blocks.CYAN_CONCRETE, false);
+
+                // Regional rail station at the eastern edge of the city.
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        145, 190, -140, -112, 12,
+                        Blocks.WHITE_CONCRETE, Blocks.LIGHT_BLUE_STAINED_GLASS,
+                        Blocks.BLUE_CONCRETE, Blocks.CYAN_CONCRETE, false);
+                if (dx >= 150 && dx <= 190 && dz >= -108 && dz <= -92) {
+                    place(world, pos, x, baseY, z, Blocks.SMOOTH_STONE);
+                    if (dz == -100) {
+                        place(world, pos, x, baseY + 1, z,
+                                Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
+                    }
+                }
+
+                // Metro entrance: a compact blue-and-white pavilion at the plaza's southern side.
+                buildRect(world, pos, x, z, dx, dz, baseY,
+                        15, 45, 76, 100, 7,
+                        Blocks.WHITE_CONCRETE, Blocks.CYAN_STAINED_GLASS,
+                        Blocks.BLUE_CONCRETE, Blocks.LIGHT_BLUE_CONCRETE, false);
+            }
+        }
+    }
+
+    private static void buildRect(ServerWorld world, BlockPos.Mutable pos, int x, int z,
+                                  int dx, int dz, int baseY,
+                                  int minX, int maxX, int minZ, int maxZ, int height,
+                                  Block wall, Block glass, Block roof, Block accent,
+                                  boolean bank) {
+        if (dx < minX || dx > maxX || dz < minZ || dz > maxZ) return;
+        boolean edge = dx == minX || dx == maxX || dz == minZ || dz == maxZ;
+        boolean entrance = dx == (minX + maxX) / 2 && dz == maxZ;
+        if (edge) {
+            for (int y = 1; y < height; y++) {
+                if (entrance && y <= 2) continue;
+                boolean window = y % 5 != 0 && (Math.floorMod(dx + dz, 8) <= 3);
+                place(world, pos, x, baseY + y, z,
+                        window ? glass : (y == height - 1 ? accent : wall));
+            }
+        }
+        place(world, pos, x, baseY + height, z,
+                (Math.floorMod(dx - minX, 10) == 0 && Math.floorMod(dz - minZ, 10) == 0)
+                        ? Blocks.SEA_LANTERN : roof);
+
+        if (bank && dz == maxZ && dx >= minX + 18 && dx <= minX + 22
+                && baseY + 17 <= world.getTopY() - 1) {
+            // A bright white block-letter B on the Bank of Zenith's blue entrance panel.
+            int letterX = dx - (minX + 18);
+            int letterY = 17;
+            boolean[][] b = {
+                    {true, true, false},
+                    {true, false, true},
+                    {true, true, false},
+                    {true, false, true},
+                    {true, true, false}
+            };
+            int row = Math.floorMod(baseY + letterY - (baseY + 17), 5);
+            if (letterX >= 0 && letterX < 3 && b[row][letterX]) {
+                place(world, pos, x, baseY + letterY, z, Blocks.WHITE_CONCRETE);
+            }
+        }
+    }
+
+    private static void spawnShopkeepersForChunk(ServerWorld world, int minX, int minZ,
+                                                  int maxX, int maxZ,
+                                                  int centerX, int centerZ, int baseY) {
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX - 30, centerZ - 4,
+                baseY, "Bank of Zenith | Berater");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX - 98, centerZ - 14,
+                baseY, "Zenith Market | Verkäufer");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX - 98, centerZ + 56,
+                baseY, "Bluebird Café | Barista");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX + 35, centerZ - 14,
+                baseY, "Zenith Tech | Techniker");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX + 96, centerZ - 14,
+                baseY, "Zenith Fashion | Verkäufer");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX + 100, centerZ + 66,
+                baseY, "Zenith Grand Hotel | Empfang");
+        spawnVillagerIfInside(world, minX, minZ, maxX, maxZ, centerX - 98, centerZ + 121,
+                baseY, "Schal Auto Service | Mechaniker");
+    }
+
+    private static void spawnVillagerIfInside(ServerWorld world, int minX, int minZ,
+                                               int maxX, int maxZ, int x, int z,
+                                               int baseY, String name) {
+        if (x < minX || x > maxX || z < minZ || z > maxZ) return;
+        VillagerEntity villager = EntityType.VILLAGER.create(world);
+        if (villager == null) return;
+        villager.refreshPositionAndAngles(x + 0.5D, baseY + 1.0D, z + 0.5D, 0.0F, 0.0F);
+        villager.setCustomName(Text.literal(name));
+        villager.setCustomNameVisible(true);
+        world.spawnEntity(villager);
+    }
+
+    private static void spawnNpcShuttles(ServerWorld world, int centerX, int centerZ, int baseY) {
+        for (int i = 0; i < 3; i++) {
+            PassengerShuttleEntity shuttle = ModEntities.PASSENGER_SHUTTLE.create(world);
+            if (shuttle == null) continue;
+            double altitude = baseY + 72.0D + i * 12.0D;
+            shuttle.refreshPositionAndAngles(centerX + 0.5D, altitude, centerZ + 0.5D,
+                    90.0F, 0.0F);
+            shuttle.setCustomName(Text.literal("Zenith Air Transit " + (i + 1)));
+            shuttle.setCustomNameVisible(false);
+            shuttle.beginNpcPatrol(centerX + 150.0D, altitude, centerZ + 0.5D,
+                    1200 + i * 180);
+            world.spawnEntity(shuttle);
+        }
+    }
+
+    private static void place(ServerWorld world, BlockPos.Mutable pos,
+                              int x, int y, int z, Block block) {
+        if (y >= world.getBottomY() && y < world.getTopY()) {
+            pos.set(x, y, z);
+            world.setBlockState(pos, block.getDefaultState(), Block.NOTIFY_ALL);
+        }
+    }
+
+    private static final class ZenithpolisState extends PersistentState {
+        private static final Type<ZenithpolisState> TYPE =
+                new Type<>(ZenithpolisState::new, ZenithpolisState::fromNbt, DataFixTypes.LEVEL);
+        private final Set<Long> generatedChunks = new HashSet<>();
+        private boolean trafficSpawned;
+
+        private static ZenithpolisState fromNbt(NbtCompound nbt,
+                                                 RegistryWrapper.WrapperLookup registries) {
+            ZenithpolisState state = new ZenithpolisState();
+            for (long value : nbt.getLongArray("generated_chunks")) {
+                state.generatedChunks.add(value);
+            }
+            state.trafficSpawned = nbt.getBoolean("traffic_spawned");
+            return state;
+        }
+
+        private boolean isGenerated(long key) {
+            return generatedChunks.contains(key);
+        }
+
+        private void markGenerated(long key) {
+            if (generatedChunks.add(key)) markDirty();
+        }
+
+        private boolean isTrafficSpawned() {
+            return trafficSpawned;
+        }
+
+        private void markTrafficSpawned() {
+            trafficSpawned = true;
+            markDirty();
+        }
+
+        @Override
+        public NbtCompound writeNbt(NbtCompound nbt,
+                                    RegistryWrapper.WrapperLookup registries) {
+            long[] values = new long[generatedChunks.size()];
+            int index = 0;
+            for (long value : generatedChunks) values[index++] = value;
+            nbt.putLongArray("generated_chunks", values);
+            nbt.putBoolean("traffic_spawned", trafficSpawned);
+            return nbt;
+        }
+    }
+}
