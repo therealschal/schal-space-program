@@ -15,6 +15,7 @@ import de.schal.spaceprogram.screen.ModScreenHandlers;
 import de.schal.spaceprogram.worldgen.MoonChunkGenerator;
 import de.schal.spaceprogram.worldgen.SpaceChunkGenerator;
 import de.schal.spaceprogram.worldgen.SchalIndustriesGenerator;
+import de.schal.spaceprogram.worldgen.ZenithpolisGenerator;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -84,6 +85,7 @@ public final class SchalSpaceProgram implements ModInitializer {
         CitizenCommands.register();
         CitizenSimulation.register();
         SchalIndustriesGenerator.register();
+        ZenithpolisGenerator.register();
 
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             if (MOON_WORLD.equals(world.getRegistryKey())) {
