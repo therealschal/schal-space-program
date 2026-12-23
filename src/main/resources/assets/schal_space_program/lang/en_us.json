@@ -44,5 +44,16 @@
   "screen.schal_space_program.account_created": "Account created! Please log in.",
   "screen.schal_space_program.login_failed": "Username or password is incorrect.",
   "screen.schal_space_program.account_hint": "Registration and login are temporary local prototypes.",
-  "screen.schal_space_program.laptop_logout": "Log out"
+  "screen.schal_space_program.laptop_logout": "Log out",
+  "screen.schal_space_program.music_open": "Open Schal Music",
+  "screen.schal_space_program.music_back": "Back",
+  "screen.schal_space_program.music_library": "Music library",
+  "screen.schal_space_program.music_track_1": "Orbital Dreams",
+  "screen.schal_space_program.music_track_2": "Blue Horizon",
+  "screen.schal_space_program.music_track_3": "Night over Lunaria",
+  "screen.schal_space_program.music_play": "Play",
+  "screen.schal_space_program.music_pause": "Pause",
+  "screen.schal_space_program.music_premium": "Premium",
+  "screen.schal_space_program.music_premium_coming": "Premium subscriptions are coming later.",
+  "screen.schal_space_program.music_ad_supported": "Schal Music Free – Ad space"
 }
