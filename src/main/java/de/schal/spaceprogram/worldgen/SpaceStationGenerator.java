@@ -104,26 +104,32 @@ public final class SpaceStationGenerator {
 
         // Passenger terminal and crew quarters on the upper side of the hub.
         if (inside(dx, dy - 13, dz, 12, 4, 8)) {
-            return roomBlock(dx, dy - 13, dz, 12, 4, 8, Blocks.LIGHT_BLUE_STAINED_GLASS);
+            BlockState room = roomBlock(dx, dy - 13, dz, 12, 4, 8, Blocks.LIGHT_BLUE_STAINED_GLASS);
+            if (room != null) return room;
         }
         if (inside(dx, dy + 13, dz, 10, 4, 8)) {
-            return roomBlock(dx, dy + 13, dz, 10, 4, 8, Blocks.WHITE_CONCRETE);
+            BlockState room = roomBlock(dx, dy + 13, dz, 10, 4, 8, Blocks.WHITE_CONCRETE);
+            if (room != null) return room;
         }
 
         // Cargo centre and workshop modules extending from the two ends.
         if (inside(dx - 18, dy, dz, 8, 5, 8)) {
-            return roomBlock(dx - 18, dy, dz, 8, 5, 8, Blocks.GRAY_CONCRETE);
+            BlockState room = roomBlock(dx - 18, dy, dz, 8, 5, 8, Blocks.GRAY_CONCRETE);
+            if (room != null) return room;
         }
         if (inside(dx + 18, dy, dz, 8, 5, 8)) {
-            return roomBlock(dx + 18, dy, dz, 8, 5, 8, Blocks.CYAN_TERRACOTTA);
+            BlockState room = roomBlock(dx + 18, dy, dz, 8, 5, 8, Blocks.CYAN_TERRACOTTA);
+            if (room != null) return room;
         }
 
         // Medical, shops and service pods around the central module.
         if (inside(dx, dy, dz - 22, 7, 4, 6)) {
-            return roomBlock(dx, dy, dz - 22, 7, 4, 6, Blocks.WHITE_CONCRETE);
+            BlockState room = roomBlock(dx, dy, dz - 22, 7, 4, 6, Blocks.WHITE_CONCRETE);
+            if (room != null) return room;
         }
         if (inside(dx, dy, dz + 22, 7, 4, 6)) {
-            return roomBlock(dx, dy, dz + 22, 7, 4, 6, Blocks.LIGHT_BLUE_CONCRETE);
+            BlockState room = roomBlock(dx, dy, dz + 22, 7, 4, 6, Blocks.LIGHT_BLUE_CONCRETE);
+            if (room != null) return room;
         }
 
         // Elevated control tower with a glass observation room.
