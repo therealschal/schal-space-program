@@ -10,6 +10,8 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 import net.minecraft.text.Text;
 
@@ -45,6 +47,8 @@ public final class CitizenCommands {
             dispatcher.register(literal("spp")
                     .then(literal("space").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToSpace(context.getSource())))
+                    .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
+                            .executes(context -> teleportToIndustries(context.getSource())))
                     .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                             .then(literal("create")
                                     .then(argument("name", StringArgumentType.string())
@@ -76,6 +80,21 @@ public final class CitizenCommands {
         var player = source.getPlayerOrThrow();
         player.teleport(space, 110.5, 96.0, 0.5, java.util.Set.of(), player.getYaw(), player.getPitch());
         source.sendFeedback(() -> Text.literal("Willkommen in der Weltraumdimension. ASTRAL SPACE HUB befindet sich in deiner Nähe."), false);
+        return 1;
+    }
+
+    private static int teleportToIndustries(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerWorld overworld = source.getServer().getOverworld();
+        BlockPos spawn = overworld.getSpawnPos();
+        int centerX = spawn.getX() + 602;
+        int centerZ = spawn.getZ();
+        int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+        var player = source.getPlayerOrThrow();
+        player.teleport(overworld, centerX + 0.5, groundY + 2.0, centerZ - 90 + 0.5,
+                java.util.Set.of(), player.getYaw(), player.getPitch());
+        source.sendFeedback(() -> Text.literal(
+                "Schal Industries: Der Campus wird beim Laden der umliegenden Chunks abschnittsweise generiert."
+        ), false);
         return 1;
     }
 
