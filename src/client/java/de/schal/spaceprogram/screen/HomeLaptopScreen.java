@@ -23,8 +23,8 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         context.fill(left + 12, top + 39, left + 274, top + 177, 0xFF172936);
 
         // Static desktop tiles are visual placeholders until the app system is implemented.
-        drawTile(context, left + 25, top + 53, "Files");
-        drawTile(context, left + 91, top + 53, "Settings");
+        drawTile(context, left + 25, top + 53, "Dateien");
+        drawTile(context, left + 91, top + 53, "Einstellungen");
         drawTile(context, left + 157, top + 53, "Browser");
         drawTile(context, left + 223, top + 53, "Shop");
         context.fill(left + 18, top + 160, left + 268, top + 173, 0xFF0B151D);
