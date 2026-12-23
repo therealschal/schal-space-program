@@ -3,6 +3,7 @@ package de.schal.spaceprogram.worldgen;
 import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.entity.PassengerShuttleEntity;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -17,9 +18,11 @@ import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.PersistentState;
 
+import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -33,10 +36,14 @@ public final class ZenithpolisGenerator {
     public static final int CITY_SIZE = 384;
     private static final int HALF_SIZE = CITY_SIZE / 2;
     private static final String STATE_ID = "schal_space_program_zenithpolis";
+    private static final ArrayDeque<ChunkPos> PENDING_CHUNKS = new ArrayDeque<>();
+    private static final Set<Long> QUEUED_CHUNKS = new HashSet<>();
 
     private ZenithpolisGenerator() {}
 
     public static void register() {
+        // Never build an entire city chunk inside CHUNK_LOAD: that callback runs on
+        // the server thread and can stall chunk delivery on mobile devices.
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
             if (world.isClient() || world != world.getServer().getOverworld()) return;
 
@@ -51,17 +58,41 @@ public final class ZenithpolisGenerator {
             if (maxX < centerX - HALF_SIZE || minX > centerX + HALF_SIZE
                     || maxZ < centerZ - HALF_SIZE || minZ > centerZ + HALF_SIZE) return;
 
+            long key = chunk.getPos().toLong();
             ZenithpolisState state = world.getPersistentStateManager()
                     .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
-            long chunkKey = chunk.getPos().toLong();
-            if (!state.isGenerated(chunkKey)) {
-                int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
-                generateChunk(world, minX, minZ, centerX, centerZ, baseY);
-                spawnShopkeepersForChunk(world, minX, minZ, maxX, maxZ, centerX, centerZ, baseY);
-                state.markGenerated(chunkKey);
+            if (!state.isGenerated(key) && QUEUED_CHUNKS.add(key)) {
+                PENDING_CHUNKS.addLast(chunk.getPos());
             }
+        });
 
-            // Start the city's autonomous air traffic once, when its central chunk is loaded.
+        // Build at most one city chunk per server tick. Minecraft can continue
+        // loading/rendering chunks instead of freezing while hundreds of blocks
+        // are placed synchronously during teleportation.
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            ServerWorld world = server.getOverworld();
+            ChunkPos next = PENDING_CHUNKS.pollFirst();
+            if (next == null) return;
+            long key = next.toLong();
+            QUEUED_CHUNKS.remove(key);
+            if (!world.isChunkLoaded(next.x, next.z)) return;
+
+            ZenithpolisState state = world.getPersistentStateManager()
+                    .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
+            if (state.isGenerated(key)) return;
+
+            int centerX = world.getSpawnPos().getX() + CITY_CENTER_OFFSET;
+            int centerZ = world.getSpawnPos().getZ();
+            int minX = next.getStartX();
+            int minZ = next.getStartZ();
+            int maxX = minX + 15;
+            int maxZ = minZ + 15;
+            int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+
+            generateChunk(world, minX, minZ, centerX, centerZ, baseY);
+            spawnShopkeepersForChunk(world, minX, minZ, maxX, maxZ, centerX, centerZ, baseY);
+            state.markGenerated(key);
+
             if (!state.isTrafficSpawned()
                     && centerX >= minX && centerX <= maxX
                     && centerZ >= minZ && centerZ <= maxZ) {
