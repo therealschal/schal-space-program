@@ -8,6 +8,8 @@ Die Welt soll auch dann weiterleben, wenn der Spieler gerade nichts unternimmt. 
 
 > **Wichtig:** Diese README beschreibt den vollständigen geplanten Funktionsumfang. Ein Feature gilt erst dann als implementiert, wenn es im Mod-Code vorhanden und getestet ist. Viele der hier beschriebenen Systeme sind noch in Planung.
 
+> **Aktueller Entwicklungsstatus:** Die Entwicklung von Home Laptop, SchalOS und den ersten Netzwerk-Komponenten ist in die erste Test- und Fehlerprüfungsphase übergegangen. Dabei werden die vorhandenen Prototypen auf Build-Fehler, Abstürze, Darstellungsprobleme und fehlerhafte Interaktionen untersucht. Noch nicht getestete oder nur als UI-Prototyp vorhandene Funktionen werden ausdrücklich nicht als fertig bestätigt.
+
 ---
 
 ## Entwicklungsziel: zuerst den vollständigen Funktionsumfang umsetzen
@@ -1436,6 +1438,34 @@ Dieser Abschnitt trennt vorhandenen Code von geplanten Features.
 - NPC-Testbefehle zum Erstellen und Auflisten von Bürgerdatensätzen.
 - Erster sichtbarer NPC-Prototyp auf Basis einer Minecraft-Villager-Entity mit eigenem Namen und Kennzeichnung.
 - Spawn-Befehl `/spp npc spawn "<name>" <profession>` für sichtbare Test-NPCs.
+
+## Aktuelle Testphase: Home Laptop, SchalOS und Netzwerk
+
+Die ersten Bestandteile des Home-Laptop- und SchalOS-Systems sind im Repository vorhanden. **Diese Systeme befinden sich jetzt in der ersten Test- und Fehlerprüfungsphase.** Dabei sollen Fehler im Code, beim Öffnen und Schließen, in den Menüs, bei der Darstellung und bei der späteren Verbindung der Netzwerk-Komponenten gesucht und behoben werden.
+
+### Bereits im Code vorhanden – noch nicht vollständig im Spiel bestätigt
+
+- **Home Laptop:** registrierter, platzierbarer Laptop-Block mit Zuständen für geöffnet und geschlossen sowie eigenen Blockmodellen.
+- **SchalOS-Oberfläche:** erster Startbildschirm mit SchalOS-Schriftzug, hellblauem Hintergrund und Ladeanzeige.
+- **Konto-Oberflächen-Prototyp:** Registrierungs- und Anmeldeansichten mit Eingabefeldern. Die Registrierung ist derzeit noch keine dauerhaft gespeicherte, gerätegebundene Kontofunktion.
+- **SchalOS-Desktop:** erste Desktop-Oberfläche mit App-Kacheln und anklickbaren Einträgen für Schal Music und Schal Settings.
+- **Schal Music:** erste App-Oberfläche mit Musikbibliothek, drei vorläufigen Titeln, Titelauswahl, Play/Pause-Schaltfläche und Premium-Platzhalter. Echte Audiowiedergabe und ein funktionierendes Premium-Abonnement sind noch nicht angeschlossen.
+- **Schal Settings:** Einstellungsübersicht mit den Kategorien WLAN & Netzwerk, Darstellung, Sprache und Konto. Die Kategorien zeigen derzeit teilweise nur Platzhalterhinweise.
+- **WLAN-Netzwerkseite:** erste Oberfläche mit Schaltern für WLAN und mobile Daten. Router-Erkennung, echte Signalstärke und automatische Verbindung sind noch nicht umgesetzt.
+- **WLAN-Router:** registrierter Router-Block mit eigenem 3D-Modell und einer blau-weißen Schal-Industries-Farbgestaltung samt Statusleuchten.
+- **SchalSIM:** registriertes SIM-Karten-Item mit eigener Pixeltextur. Einsetzen in den Laptop, Datentarif und tatsächliche mobile Datenverbindung fehlen noch.
+- **Schal-Music-Spielregel:** `/gamerule schalMusicAds` steuert den vorgesehenen Werbe-Schalter. Die eigentliche Werbeauslieferung und die Premium-Erkennung sind noch nicht verbunden.
+
+### Was in dieser Testphase geprüft wird
+
+- Ob die Mod mit den neuen Laptop-, SchalOS-, Router- und SIM-Komponenten fehlerfrei baut und startet.
+- Ob der Laptop korrekt platziert, geöffnet, geschlossen und wieder aufgenommen werden kann.
+- Ob Startbildschirm, Registrierung, Anmeldung, Desktop und App-Fenster ohne Darstellungs- oder Interaktionsfehler funktionieren.
+- Ob Router und SchalSIM korrekt im Spiel registriert und dargestellt werden.
+- Ob die Netzwerkoberfläche verlässlich zwischen Platzhalterzuständen unterscheidet und keine echte Verbindung vortäuscht.
+- Ob gefundene Fehler gezielt korrigiert und anschließend erneut geprüft werden.
+
+**Wichtig zum Status:** Die vorhandenen Oberflächen und Modelle sind teilweise Prototypen. Ein vorhandener Code oder ein erfolgreicher Build beweist noch nicht, dass die Funktion im Spiel korrekt arbeitet. Ingame-Bestätigung wird erst nach einem tatsächlichen Test eingetragen.
 
 ## Noch geplant / nicht implementiert
 
