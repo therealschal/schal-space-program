@@ -49,6 +49,8 @@ public final class CitizenCommands {
                             .executes(context -> teleportToSpace(context.getSource())))
                     .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToIndustries(context.getSource())))
+                    .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
+                            .executes(context -> teleportToZenithpolis(context.getSource())))
                     .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                             .then(literal("create")
                                     .then(argument("name", StringArgumentType.string())
@@ -86,14 +88,29 @@ public final class CitizenCommands {
     private static int teleportToIndustries(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerWorld overworld = source.getServer().getOverworld();
         BlockPos spawn = overworld.getSpawnPos();
-        int centerX = spawn.getX() + 602;
+        int centerX = spawn.getX() + 952;
         int centerZ = spawn.getZ();
-        int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+        int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX - 602, centerZ);
         var player = source.getPlayerOrThrow();
         player.teleport(overworld, centerX + 0.5, groundY + 2.0, centerZ - 90 + 0.5,
                 java.util.Set.of(), player.getYaw(), player.getPitch());
         source.sendFeedback(() -> Text.literal(
                 "Schal Industries: Der Campus wird beim Laden der umliegenden Chunks abschnittsweise generiert."
+        ), false);
+        return 1;
+    }
+
+    private static int teleportToZenithpolis(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerWorld overworld = source.getServer().getOverworld();
+        BlockPos spawn = overworld.getSpawnPos();
+        int centerX = spawn.getX() + 350;
+        int centerZ = spawn.getZ();
+        int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+        var player = source.getPlayerOrThrow();
+        player.teleport(overworld, centerX + 0.5D, groundY + 2.0D, centerZ + 0.5D,
+                java.util.Set.of(), player.getYaw(), player.getPitch());
+        source.sendFeedback(() -> Text.literal(
+                "Willkommen in Zenithpolis. Die Stadt wird abschnittsweise generiert; NPC-Bewohner und Luftverkehr starten im Zentrum."
         ), false);
         return 1;
     }
