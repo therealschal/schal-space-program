@@ -52,12 +52,12 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
                 final int track = i;
                 addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_track_" + (i + 1)),
                         button -> { selectedTrack = track; musicPlaying = false; })
-                        .dimensions(width / 2 - 92, height / 2 - 29 + i * 27, 184, 22).build());
+                        .dimensions(width / 2 - 92, height / 2 - 47 + i * 27, 184, 22).build());
             }
             addDrawableChild(ButtonWidget.builder(Text.translatable(musicPlaying
                     ? "screen.schal_space_program.music_pause" : "screen.schal_space_program.music_play"),
-                    button -> musicPlaying = !musicPlaying)
-                    .dimensions(width / 2 - 48, height / 2 + 42, 96, 20).build());
+                    button -> { musicPlaying = !musicPlaying; init(); })
+                    .dimensions(width / 2 - 48, height / 2 + 31, 96, 20).build());
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_premium"),
                     button -> notice = "screen.schal_space_program.music_premium_coming")
                     .dimensions(width / 2 + 55, height / 2 + 73, 75, 20).build());
@@ -195,9 +195,6 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         context.drawText(textRenderer, title, width / 2 - textRenderer.getWidth(title) / 2, top + 12, 0xFFFFFFFF, true);
         Text library = Text.translatable("screen.schal_space_program.music_library");
         context.drawText(textRenderer, library, left + 18, top + 34, 0xFFFFFFFF, false);
-        Text selected = Text.translatable("screen.schal_space_program.music_track_" + (selectedTrack + 1));
-        context.drawText(textRenderer, selected, width / 2 - textRenderer.getWidth(selected) / 2,
-                top + 119, 0xFFFFFFFF, false);
         if (client != null && client.world != null && SchalGameRules.areMusicAdsEnabled(client.world)) {
             Text ad = Text.translatable("screen.schal_space_program.music_ad_supported");
             context.fill(left + 12, top + 146, left + backgroundWidth - 12, top + 164, 0xFF0D527E);
