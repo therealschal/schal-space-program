@@ -10,6 +10,7 @@ import net.minecraft.block.enums.RailShape;
 import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.VillagerEntity;
+import net.minecraft.entity.vehicle.MinecartEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
@@ -220,11 +221,9 @@ public final class ZenithpolisGenerator {
                 (Math.floorMod(dx - minX, 10) == 0 && Math.floorMod(dz - minZ, 10) == 0)
                         ? Blocks.SEA_LANTERN : roof);
 
-        if (bank && dz == maxZ && dx >= minX + 18 && dx <= minX + 22
-                && baseY + 17 <= world.getTopY() - 1) {
+        if (bank && dz == maxZ && dx >= minX + 18 && dx <= minX + 20) {
             // A bright white block-letter B on the Bank of Zenith's blue entrance panel.
             int letterX = dx - (minX + 18);
-            int letterY = 17;
             boolean[][] b = {
                     {true, true, false},
                     {true, false, true},
@@ -232,9 +231,10 @@ public final class ZenithpolisGenerator {
                     {true, false, true},
                     {true, true, false}
             };
-            int row = Math.floorMod(baseY + letterY - (baseY + 17), 5);
-            if (letterX >= 0 && letterX < 3 && b[row][letterX]) {
-                place(world, pos, x, baseY + letterY, z, Blocks.WHITE_CONCRETE);
+            for (int row = 0; row < b.length; row++) {
+                if (b[row][letterX]) {
+                    place(world, pos, x, baseY + 16 + row, z, Blocks.WHITE_CONCRETE);
+                }
             }
         }
     }
@@ -282,6 +282,16 @@ public final class ZenithpolisGenerator {
             shuttle.beginNpcPatrol(centerX + 150.0D, altitude, centerZ + 0.5D,
                     1200 + i * 180);
             world.spawnEntity(shuttle);
+        }
+
+        MinecartEntity tram = EntityType.MINECART.create(world);
+        if (tram != null) {
+            tram.refreshPositionAndAngles(centerX + 0.5D, baseY + 1.0D, centerZ + 0.5D,
+                    90.0F, 0.0F);
+            tram.setCustomName(Text.literal("Zenith Tram 01"));
+            tram.setCustomNameVisible(true);
+            world.spawnEntity(tram);
+            tram.setVelocity(0.32D, 0.0D, 0.0D);
         }
     }
 
