@@ -1114,7 +1114,20 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 ### Home Laptop, WLAN-Router und mobiles Internet
 
-Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, das beim Benutzen direkt ein Menü öffnet. Spieler können ihn auf geeigneten Oberflächen, beispielsweise einem Schreibtisch, platzieren und als dauerhaftes Möbel- beziehungsweise Technikobjekt in ihrer Wohnung oder ihrem Hangar verwenden.
+Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, das beim Benutzen direkt ein Menü öffnet. Spieler können ihn auf geeigneten Oberflächen, beispielsweise einem Schreibtisch, platzieren und als dauerhaftes Möbel- beziehungsweise Technikobjekt in ihrer Wohnung oder ihrem Hangar verwenden. Er muss mit Spiel-Credits gekauft werden und ist nicht kostenlos zum Spielstart verfügbar.
+
+**Wie Spieler ihren ersten Home Laptop bekommen**
+
+- Spieler können den Schal-Industries-Shop bereits ohne eigenen Laptop erreichen: in Schal-Industries-Filialen, an Verkaufsautomaten für geeignete Produkte und an öffentlichen Bestellterminals, beispielsweise in Raumhäfen und auf Raumstationen.
+- Diese Verkaufs- und Bestellterminals bieten Zugriff auf den Shop, ohne dass der Spieler vorher einen Laptop besitzen oder eine eigene Internetverbindung einrichten muss.
+- Der Home Laptop wird dort gegen Credits gekauft und anschließend von Schal Industries geliefert. Die passende Lieferart richtet sich nach Größe und Lieferort; große Technikgeräte können zum Hangar geliefert werden.
+- Sobald der Spieler einen Home Laptop besitzt und ihn mit dem Internet verbunden hat, kann er denselben Schal-Industries-Shop bequem direkt über den Laptop öffnen und weitere Laptops sowie andere Produkte bestellen.
+- Damit gibt es zwei gleichwertige Zugangswege zum Shop: öffentliche Schal-Industries-Terminals für den Einstieg und den eigenen Home Laptop für spätere Online-Bestellungen.
+
+**Modell und Gestaltung**
+
+- Der Home Laptop erhält ein eigenes, speziell für SCHAL SPACE PROGRAM erstelltes 3D-Modell und wird nicht nur als umgefärbter Standardblock umgesetzt.
+- Spieler können die Farbe beziehungsweise das Farbschema des Laptops anpassen.
 
 - **Zwei sichtbare Zustände:** Der Laptop kann zugeklappt oder aufgeklappt sein. Beim Platzieren ist er standardmäßig zugeklappt.
 - **Rechtsklick auf den zugeklappten Laptop:** Klappt den Laptop auf.
