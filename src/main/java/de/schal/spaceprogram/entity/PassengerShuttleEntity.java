@@ -355,7 +355,7 @@ public final class PassengerShuttleEntity extends Entity {
             destination.getChunk(blockX >> 4, blockZ >> 4);
             int surfaceY = destination.getTopY(
                     Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-            landingY = surfaceY + 1.0D;
+            landingY = surfaceY;
         }
         double arrivalY = landingY + 42.0D;
 
