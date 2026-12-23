@@ -1116,6 +1116,8 @@ Rover sind Bodenfahrzeuge und getrennt von Raumschiffen. Entfernte NPC-Roverfahr
 
 Das Betriebssystem des Home Laptops heißt **SchalOS**. Es bildet die Desktop-Oberfläche und soll später eigene Apps, Einstellungen und Online-Funktionen bereitstellen.
 
+**Interaktive Laptop-Kameraansicht beim Öffnen von SchalOS:** Wenn der Spieler den eingeschalteten Laptop benutzt, fährt die Kamera weich näher an das Gerät heran. Der Laptop bleibt dabei sichtbar im Bild, während sein Bildschirm deutlich größer und gut lesbar dargestellt wird. Die Ansicht soll wie ein Blick auf den echten Laptop-Bildschirm wirken und nicht wie ein gewöhnliches Vollbild-Menü. Beim Schließen von SchalOS fährt die Kamera sanft zurück zur normalen Spielerperspektive. Die Kamerabewegung ist clientseitig und soll auch auf schwächerer Hardware leichtgewichtig bleiben. Diese Funktion ist geplant und noch nicht implementiert.
+
 Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, das beim Benutzen direkt ein Menü öffnet. Spieler können ihn auf geeigneten Oberflächen, beispielsweise einem Schreibtisch, platzieren und als dauerhaftes Möbel- beziehungsweise Technikobjekt in ihrer Wohnung oder ihrem Hangar verwenden. Er muss mit Spiel-Credits gekauft werden und ist nicht kostenlos zum Spielstart verfügbar.
 
 **Wie Spieler ihren ersten Home Laptop bekommen**
