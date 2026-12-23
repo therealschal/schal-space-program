@@ -1,24 +1,27 @@
 package de.schal.spaceprogram.block;
 
 import de.schal.spaceprogram.screen.HomeLaptopScreenHandler;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
-import net.minecraft.util.Hand;
+import net.minecraft.util.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraft.text.Text;
 
-public final class HomeLaptopBlock extends HorizontalFacingBlock {
+public final class HomeLaptopBlock extends Block {
+    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = BooleanProperty.of("open");
 
     public HomeLaptopBlock(Settings settings) {
@@ -29,7 +32,7 @@ public final class HomeLaptopBlock extends HorizontalFacingBlock {
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<net.minecraft.block.Block, BlockState> builder) {
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING, OPEN);
     }
 
@@ -44,7 +47,7 @@ public final class HomeLaptopBlock extends HorizontalFacingBlock {
     }
 
     @Override
-    public BlockState getPlacementState(net.minecraft.item.ItemPlacementContext ctx) {
+    public BlockState getPlacementState(ItemPlacementContext ctx) {
         return getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
     }
 
@@ -79,8 +82,8 @@ public final class HomeLaptopBlock extends HorizontalFacingBlock {
 
         player.openHandledScreen(new NamedScreenHandlerFactory() {
             @Override
-            public Text getDisplayName() {
-                return Text.translatable("block.schal_space_program.home_laptop");
+            public net.minecraft.text.Text getDisplayName() {
+                return net.minecraft.text.Text.translatable("block.schal_space_program.home_laptop");
             }
 
             @Override
