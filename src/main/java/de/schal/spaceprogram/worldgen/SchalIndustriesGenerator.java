@@ -75,7 +75,7 @@ public final class SchalIndustriesGenerator {
 
                 boolean campus = Math.abs(dx) <= CAMPUS_SIZE_X / 2
                         && Math.abs(dz) <= CAMPUS_SIZE_Z / 2;
-                boolean railApproach = dx >= -410 && dx < -CAMPUS_SIZE_X / 2
+                boolean railApproach = dx >= -410 && dx <= -150
                         && dz >= -103 && dz <= -99;
                 if (!campus && !railApproach) continue;
 
@@ -141,7 +141,7 @@ public final class SchalIndustriesGenerator {
                 if (inside(dx, dz, -150, -72, -130, -78)) {
                     if (dz >= -112 && dz <= -96) {
                         place(world, pos, x, baseY, z, Blocks.SMOOTH_STONE);
-                        if (Math.abs(dz + 104) <= 1) {
+                        if (Math.abs(dz + 100) <= 1) {
                             place(world, pos, x, baseY + 1, z, Blocks.RAIL.getDefaultState().with(RailBlock.SHAPE, RailShape.EAST_WEST));
                         }
                     }
