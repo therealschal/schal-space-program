@@ -30,5 +30,6 @@
   "screen.schal_space_program.laptop_files": "Dateien",
   "screen.schal_space_program.laptop_settings": "Einstellungen",
   "screen.schal_space_program.laptop_browser": "Browser",
-  "screen.schal_space_program.laptop_shop": "Shop"
+  "screen.schal_space_program.laptop_shop": "Shop",
+  "screen.schal_space_program.laptop_starting": "SchalOS wird gestartet..."
 }
