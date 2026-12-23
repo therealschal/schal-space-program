@@ -4,6 +4,7 @@ import de.schal.spaceprogram.block.ModBlocks;
 import de.schal.spaceprogram.command.CreditCommands;
 import de.schal.spaceprogram.command.CitizenCommands;
 import de.schal.spaceprogram.data.CitizenSimulation;
+import de.schal.spaceprogram.data.SchalGameRules;
 import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.item.ModItems;
 import de.schal.spaceprogram.data.SchalOsAccountState;
@@ -32,6 +33,7 @@ public final class SchalSpaceProgram implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        SchalGameRules.initialize();
         ModBlocks.register();
         ModEntities.register();
         ModItems.register();
