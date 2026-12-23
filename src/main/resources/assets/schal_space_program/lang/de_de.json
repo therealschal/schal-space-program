@@ -37,7 +37,7 @@
   "screen.schal_space_program.settings_wifi_info": "Netzwerkeinstellungen folgen mit dem WLAN-Router.",
   "screen.schal_space_program.settings_display_info": "Anzeigeoptionen kommen als Nächstes.",
   "screen.schal_space_program.settings_language_info": "Die Sprache folgt zunächst deiner Minecraft-Sprache.",
-  "screen.schal_space_program.settings_account_info": "Kontoeinstellungen werden später mit der Laptop-Registrierung verbunden."
+  "screen.schal_space_program.settings_account_info": "Kontoeinstellungen werden später mit der Laptop-Registrierung verbunden.",
   "screen.schal_space_program.laptop_browser": "Browser",
   "screen.schal_space_program.laptop_shop": "Shop",
   "screen.schal_space_program.laptop_starting": "SchalOS wird gestartet...",
@@ -65,7 +65,7 @@
   "screen.schal_space_program.music_pause": "Pause",
   "screen.schal_space_program.music_premium": "Premium",
   "screen.schal_space_program.music_premium_coming": "Premium-Abos kommen später.",
-  "screen.schal_space_program.music_ad_supported": "Schal Music Free – Werbeplatz"
+  "screen.schal_space_program.music_ad_supported": "Schal Music Free – Werbeplatz",
   "block.schal_space_program.wifi_router": "WLAN-Router",
   "item.schal_space_program.sim_card": "SIM-Karte",
   "screen.schal_space_program.network_title": "WLAN & Netzwerk",
@@ -77,4 +77,5 @@
   "screen.schal_space_program.network_wifi_on": "WLAN: Ein",
   "screen.schal_space_program.network_wifi_off": "WLAN: Aus",
   "screen.schal_space_program.network_mobile_on": "Mobile Daten: Ein",
-  "screen.schal_space_program.network_mobile_off": "Mobile Daten: Aus"\n}
+  "screen.schal_space_program.network_mobile_off": "Mobile Daten: Aus"
+}
