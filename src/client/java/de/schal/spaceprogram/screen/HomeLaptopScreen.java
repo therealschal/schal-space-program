@@ -42,7 +42,7 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         super.render(context, mouseX, mouseY, delta);
         int left = (width - backgroundWidth) / 2;
         int top = (height - backgroundHeight) / 2;
-        context.drawText(textRenderer, Text.literal("SCHAL OS"), left + 12, top + 9, 0xFFFFFF, false);
+        context.drawText(textRenderer, Text.literal("SchalOS"), left + 12, top + 9, 0xFFFFFF, false);
         context.drawText(textRenderer, Text.translatable("screen.schal_space_program.laptop_offline"),
                 left + 18, top + 145, 0xA8D9DF, false);
         context.drawText(textRenderer, Text.translatable("screen.schal_space_program.laptop_desktop"),
