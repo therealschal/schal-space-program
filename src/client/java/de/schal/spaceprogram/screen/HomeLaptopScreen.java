@@ -10,7 +10,7 @@ import net.minecraft.text.Text;
 
 public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandler> {
     private static final int STARTUP_TICKS = 50;
-    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP, MUSIC }
+    private enum Stage { STARTUP, REGISTER, LOGIN, DESKTOP, MUSIC, SETTINGS }
 
     private Stage stage = Stage.STARTUP;
     private int startupTicks;
@@ -40,12 +40,31 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         } else if (stage == Stage.DESKTOP) {
             int desktopLeft = (width - backgroundWidth) / 2;
             int desktopTop = (height - backgroundHeight) / 2;
+            addDrawableChild(ButtonWidget.builder(Text.literal("⚙"),
+                    button -> { stage = Stage.SETTINGS; notice = ""; init(); })
+                    .dimensions(desktopLeft + 91, desktopTop + 53, 48, 48).build());
             addDrawableChild(ButtonWidget.builder(Text.literal("♫"),
                     button -> { stage = Stage.MUSIC; notice = ""; init(); })
                     .dimensions(width / 2 - 24, desktopTop + 101, 48, 48).build());
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.laptop_logout"),
                     button -> { stage = Stage.LOGIN; notice = ""; init(); })
                     .dimensions(width / 2 - 48, height / 2 + 72, 96, 20).build());
+        } else if (stage == Stage.SETTINGS) {
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_wifi"),
+                    button -> notice = "screen.schal_space_program.settings_wifi_info")
+                    .dimensions(width / 2 - 82, height / 2 - 48, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_display"),
+                    button -> notice = "screen.schal_space_program.settings_display_info")
+                    .dimensions(width / 2 - 82, height / 2 - 22, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_language"),
+                    button -> notice = "screen.schal_space_program.settings_language_info")
+                    .dimensions(width / 2 - 82, height / 2 + 4, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.settings_account"),
+                    button -> notice = "screen.schal_space_program.settings_account_info")
+                    .dimensions(width / 2 - 82, height / 2 + 30, 164, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
+                    button -> { stage = Stage.DESKTOP; notice = ""; init(); })
+                    .dimensions(width / 2 - 42, height / 2 + 73, 84, 20).build());
         } else if (stage == Stage.MUSIC) {
             addDrawableChild(ButtonWidget.builder(Text.translatable("screen.schal_space_program.music_back"),
                     button -> { stage = Stage.DESKTOP; musicPlaying = false; init(); })
@@ -170,6 +189,10 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
             drawMusicScreen(context, left, top);
             return;
         }
+        if (stage == Stage.SETTINGS) {
+            drawSettingsScreen(context, left, top);
+            return;
+        }
 
         context.fill(left + 10, top + 10, left + backgroundWidth - 10, top + backgroundHeight - 10, 0xFF91D8F2);
         Text logo = Text.literal("SchalOS");
@@ -188,6 +211,22 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
             Text message = Text.translatable(notice);
             context.drawText(textRenderer, message, width / 2 - textRenderer.getWidth(message) / 2,
                     top + 153, 0xFF145477, false);
+        }
+    }
+
+    private void drawSettingsScreen(DrawContext context, int left, int top) {
+        context.fill(left, top, left + backgroundWidth, top + backgroundHeight, 0xFF91D8F2);
+        context.fill(left + 8, top + 8, left + backgroundWidth - 8, top + backgroundHeight - 8, 0xFF1679C5);
+        Text title = Text.translatable("screen.schal_space_program.laptop_settings");
+        context.drawText(textRenderer, title, width / 2 - textRenderer.getWidth(title) / 2,
+                top + 12, 0xFFFFFFFF, true);
+        Text subtitle = Text.translatable("screen.schal_space_program.settings_choose_category");
+        context.drawText(textRenderer, subtitle, width / 2 - textRenderer.getWidth(subtitle) / 2,
+                top + 34, 0xFFFFFFFF, false);
+        if (!notice.isEmpty()) {
+            Text message = Text.translatable(notice);
+            context.drawText(textRenderer, message, width / 2 - textRenderer.getWidth(message) / 2,
+                    top + 151, 0xFFFFFFFF, false);
         }
     }
 
