@@ -6,6 +6,8 @@ import de.schal.spaceprogram.command.CitizenCommands;
 import de.schal.spaceprogram.data.CitizenSimulation;
 import de.schal.spaceprogram.data.SchalGameRules;
 import de.schal.spaceprogram.entity.ModEntities;
+import de.schal.spaceprogram.entity.PassengerShuttleEntity;
+import de.schal.spaceprogram.network.ShuttleRoutePayload;
 import de.schal.spaceprogram.item.ModItems;
 import de.schal.spaceprogram.data.SchalOsAccountState;
 import de.schal.spaceprogram.network.SchalOsAccountPayload;
@@ -45,6 +47,21 @@ public final class SchalSpaceProgram implements ModInitializer {
                 Identifier.of(MOD_ID, "space"), SpaceChunkGenerator.CODEC);
         ModScreenHandlers.register();
         PayloadTypeRegistry.playC2S().register(SchalOsAccountPayload.ID, SchalOsAccountPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(ShuttleRoutePayload.ID, ShuttleRoutePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ShuttleRoutePayload.ID, (payload, context) ->
+                context.server().execute(() -> {
+                    var player = context.player();
+                    var entity = player.getWorld().getEntityById(payload.entityId());
+                    if (entity instanceof PassengerShuttleEntity shuttle
+                            && shuttle.requestRoute(player, payload.destination())) {
+                        player.sendMessage(net.minecraft.text.Text.literal(
+                                "Flug bestätigt. Bitte an Bord bleiben."), false);
+                    } else {
+                        player.sendMessage(net.minecraft.text.Text.literal(
+                                "Flug konnte nicht gestartet werden. Prüfe, ob das Shuttle gelandet ist."), false);
+                    }
+                })
+        );
         ServerPlayNetworking.registerGlobalReceiver(SchalOsAccountPayload.ID, (payload, context) ->
                 context.server().execute(() -> {
                     var player = context.player();
