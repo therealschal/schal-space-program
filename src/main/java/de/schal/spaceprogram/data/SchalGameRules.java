@@ -3,6 +3,7 @@ package de.schal.spaceprogram.data;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.minecraft.world.GameRules;
+import net.minecraft.world.World;
 
 /**
  * Gamerules used by SchalOS services.
@@ -27,4 +28,11 @@ public final class SchalGameRules {
                     GameRules.Category.MISC,
                     GameRuleFactory.createBooleanRule(true)
             );
+
+    /**
+     * Returns whether Schal Music is allowed to display advertisements in this world.
+     */
+    public static boolean areMusicAdsEnabled(World world) {
+        return world.getGameRules().getBoolean(SCHAL_MUSIC_ADS);
+    }
 }
