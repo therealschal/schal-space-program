@@ -4,6 +4,7 @@ import de.schal.spaceprogram.entity.ModEntities;
 import de.schal.spaceprogram.entity.PassengerShuttleEntity;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.RailBlock;
 import net.minecraft.block.enums.RailShape;
@@ -297,9 +298,14 @@ public final class ZenithpolisGenerator {
 
     private static void place(ServerWorld world, BlockPos.Mutable pos,
                               int x, int y, int z, Block block) {
+        place(world, pos, x, y, z, block.getDefaultState());
+    }
+
+    private static void place(ServerWorld world, BlockPos.Mutable pos,
+                              int x, int y, int z, BlockState state) {
         if (y >= world.getBottomY() && y < world.getTopY()) {
             pos.set(x, y, z);
-            world.setBlockState(pos, block.getDefaultState(), Block.NOTIFY_ALL);
+            world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
     }
 
