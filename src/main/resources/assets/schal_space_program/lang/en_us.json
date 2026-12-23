@@ -31,5 +31,18 @@
   "screen.schal_space_program.laptop_settings": "Settings",
   "screen.schal_space_program.laptop_browser": "Browser",
   "screen.schal_space_program.laptop_shop": "Shop",
-  "screen.schal_space_program.laptop_starting": "Starting SchalOS..."
+  "screen.schal_space_program.laptop_starting": "Starting SchalOS...",
+  "screen.schal_space_program.username": "Username",
+  "screen.schal_space_program.password": "Password",
+  "screen.schal_space_program.repeat_password": "Repeat password",
+  "screen.schal_space_program.create_account": "Create account",
+  "screen.schal_space_program.login": "Log in",
+  "screen.schal_space_program.welcome_back": "Welcome back",
+  "screen.schal_space_program.fill_fields": "Please fill in both fields.",
+  "screen.schal_space_program.password_too_short": "Password must be at least 6 characters.",
+  "screen.schal_space_program.password_mismatch": "Passwords do not match.",
+  "screen.schal_space_program.account_created": "Account created! Please log in.",
+  "screen.schal_space_program.login_failed": "Username or password is incorrect.",
+  "screen.schal_space_program.account_hint": "Registration and login are temporary local prototypes.",
+  "screen.schal_space_program.laptop_logout": "Log out"
 }
