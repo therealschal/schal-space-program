@@ -23,17 +23,20 @@ public final class HomeLaptopScreen extends HandledScreen<HomeLaptopScreenHandle
         context.fill(left + 12, top + 39, left + 274, top + 177, 0xFF172936);
 
         // Static desktop tiles are visual placeholders until the app system is implemented.
-        drawTile(context, left + 25, top + 53, "Dateien");
-        drawTile(context, left + 91, top + 53, "Einstellungen");
-        drawTile(context, left + 157, top + 53, "Browser");
-        drawTile(context, left + 223, top + 53, "Shop");
+        drawTile(context, left + 25, top + 53, Text.translatable("screen.schal_space_program.laptop_files"));
+        drawTile(context, left + 91, top + 53, Text.translatable("screen.schal_space_program.laptop_settings"));
+        drawTile(context, left + 157, top + 53, Text.translatable("screen.schal_space_program.laptop_browser"));
+        drawTile(context, left + 223, top + 53, Text.translatable("screen.schal_space_program.laptop_shop"));
         context.fill(left + 18, top + 160, left + 268, top + 173, 0xFF0B151D);
     }
 
-    private void drawTile(DrawContext context, int x, int y, String ignored) {
+    private void drawTile(DrawContext context, int x, int y, Text label) {
         context.fill(x, y, x + 48, y + 48, 0xFF294653);
-        context.fill(x + 13, y + 10, x + 35, y + 31, 0xFF20C8D8);
-        context.fill(x + 8, y + 37, x + 40, y + 39, 0xFF9BCBD3);
+        context.fill(x + 13, y + 7, x + 35, y + 27, 0xFF20C8D8);
+        context.fill(x + 8, y + 31, x + 40, y + 33, 0xFF9BCBD3);
+        int labelWidth = textRenderer.getWidth(label);
+        int labelX = x + (48 - labelWidth) / 2;
+        context.drawText(textRenderer, label, labelX, y + 37, 0xFFFFFFFF, false);
     }
 
     @Override
