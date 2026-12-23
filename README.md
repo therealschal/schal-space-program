@@ -1118,8 +1118,9 @@ Der **Home Laptop** ist ein platzierbarer Laptop-Block und kein bloßes Item, da
 
 **Wie Spieler ihren ersten Home Laptop bekommen**
 
-- Spieler können den Schal-Industries-Shop bereits ohne eigenen Laptop erreichen: in Schal-Industries-Filialen, an Verkaufsautomaten für geeignete Produkte und an öffentlichen Bestellterminals, beispielsweise in Raumhäfen und auf Raumstationen.
-- Diese Verkaufs- und Bestellterminals bieten Zugriff auf den Shop, ohne dass der Spieler vorher einen Laptop besitzen oder eine eigene Internetverbindung einrichten muss.
+- In der Hauptstadt **ZENITHPOLIS** auf der Overworld gibt es öffentliche Schal-Industries-Bestellgeräte. Spieler können dort den Shop öffnen und Produkte bestellen, auch wenn sie noch keinen eigenen Laptop besitzen.
+- Diese Bestellgeräte stehen an den **Schal-Industries-Landepads**. Die Landepads dienen als ausgewiesene Anlaufstellen für Schal-Industries-Cargo-Ships und deren Lieferbetrieb.
+- Die Bestellgeräte bieten Zugriff auf den Shop, ohne dass der Spieler vorher einen Laptop besitzen oder eine eigene Internetverbindung einrichten muss.
 - Der Home Laptop wird dort gegen Credits gekauft und anschließend von Schal Industries geliefert. Die passende Lieferart richtet sich nach Größe und Lieferort; große Technikgeräte können zum Hangar geliefert werden.
 - Sobald der Spieler einen Home Laptop besitzt und ihn mit dem Internet verbunden hat, kann er denselben Schal-Industries-Shop bequem direkt über den Laptop öffnen und weitere Laptops sowie andere Produkte bestellen.
 - Damit gibt es zwei gleichwertige Zugangswege zum Shop: öffentliche Schal-Industries-Terminals für den Einstieg und den eigenen Home Laptop für spätere Online-Bestellungen.
