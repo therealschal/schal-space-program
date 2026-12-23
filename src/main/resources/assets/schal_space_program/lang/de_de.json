@@ -44,5 +44,16 @@
   "screen.schal_space_program.account_created": "Konto erstellt! Bitte melde dich an.",
   "screen.schal_space_program.login_failed": "Benutzername oder Passwort ist falsch.",
   "screen.schal_space_program.account_hint": "Registrierung und Anmeldung sind vorläufige lokale Prototypen.",
-  "screen.schal_space_program.laptop_logout": "Abmelden"
+  "screen.schal_space_program.laptop_logout": "Abmelden",
+  "screen.schal_space_program.music_open": "Schal Music öffnen",
+  "screen.schal_space_program.music_back": "Zurück",
+  "screen.schal_space_program.music_library": "Musikbibliothek",
+  "screen.schal_space_program.music_track_1": "Orbitale Träume",
+  "screen.schal_space_program.music_track_2": "Blauer Horizont",
+  "screen.schal_space_program.music_track_3": "Nacht über Lunaria",
+  "screen.schal_space_program.music_play": "Abspielen",
+  "screen.schal_space_program.music_pause": "Pause",
+  "screen.schal_space_program.music_premium": "Premium",
+  "screen.schal_space_program.music_premium_coming": "Premium-Abos kommen später.",
+  "screen.schal_space_program.music_ad_supported": "Schal Music Free – Werbeplatz"
 }
