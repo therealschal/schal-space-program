@@ -68,6 +68,8 @@ public final class SchalSpaceProgram implements ModInitializer {
                 entries -> {
                     entries.add(ModBlocks.JOB_TERMINAL_ITEM);
                     entries.add(ModBlocks.HOME_LAPTOP_ITEM);
+                    entries.add(ModBlocks.WIFI_ROUTER_ITEM);
+                    entries.add(ModItems.SIM_CARD);
                     entries.add(ModItems.SHUTTLE_CALL);
                 }
         );
