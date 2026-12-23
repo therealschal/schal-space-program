@@ -3,7 +3,6 @@ package de.schal.spaceprogram.worldgen;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.enums.RailShape;
 import net.minecraft.block.RailBlock;
@@ -27,9 +26,10 @@ public final class SchalIndustriesGenerator {
     private static final String STATE_ID = "schal_space_program_industries_campus";
     private static final int CAMPUS_SIZE_X = 320;
     private static final int CAMPUS_SIZE_Z = 280;
-    private static final int CITY_HALF_SIZE = 192; // planned 384 x 384 Zenithpolis footprint
+    private static final int CITY_HALF_SIZE = ZenithpolisGenerator.CITY_SIZE / 2;
     private static final int DESIRED_GAP = 250;
-    private static final int CAMPUS_CENTER_OFFSET = CITY_HALF_SIZE + DESIRED_GAP + CAMPUS_SIZE_X / 2;
+    private static final int CAMPUS_CENTER_OFFSET = ZenithpolisGenerator.CITY_CENTER_OFFSET
+            + CITY_HALF_SIZE + DESIRED_GAP + CAMPUS_SIZE_X / 2;
 
     private SchalIndustriesGenerator() {}
 
@@ -47,7 +47,7 @@ public final class SchalIndustriesGenerator {
             int chunkMaxZ = chunkMinZ + 15;
 
             // Include the campus and the regional-rail approach leading back toward the city.
-            if (chunkMaxX < centerX - 320 || chunkMinX > centerX + 160
+            if (chunkMaxX < centerX - 410 || chunkMinX > centerX + 160
                     || chunkMaxZ < centerZ - 145 || chunkMinZ > centerZ + 145) return;
 
             CampusState state = world.getPersistentStateManager()
@@ -55,7 +55,8 @@ public final class SchalIndustriesGenerator {
             long key = chunk.getPos().toLong();
             if (state.isGenerated(key)) return;
 
-            int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
+            int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE,
+                    centerX - (CAMPUS_CENTER_OFFSET - ZenithpolisGenerator.CITY_CENTER_OFFSET), centerZ);
             generateChunk(world, chunkMinX, chunkMinZ, centerX, centerZ, baseY);
             state.markGenerated(key);
         });
@@ -74,7 +75,7 @@ public final class SchalIndustriesGenerator {
 
                 boolean campus = Math.abs(dx) <= CAMPUS_SIZE_X / 2
                         && Math.abs(dz) <= CAMPUS_SIZE_Z / 2;
-                boolean railApproach = dx >= -320 && dx < -CAMPUS_SIZE_X / 2
+                boolean railApproach = dx >= -410 && dx < -CAMPUS_SIZE_X / 2
                         && dz >= -103 && dz <= -99;
                 if (!campus && !railApproach) continue;
 
