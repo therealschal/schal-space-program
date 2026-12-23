@@ -11,12 +11,9 @@ import net.minecraft.client.render.entity.model.SinglePartEntityModel;
 
 public final class PassengerShuttleModel extends SinglePartEntityModel<PassengerShuttleEntity> {
     public enum Part { HULL, GLASS, CYAN, DARK }
-
     private final ModelPart root;
 
-    public PassengerShuttleModel(ModelPart root) {
-        this.root = root;
-    }
+    public PassengerShuttleModel(ModelPart root) { this.root = root; }
 
     public static TexturedModelData getTexturedModelData(Part part) {
         ModelData data = new ModelData();
@@ -30,70 +27,61 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
         return TexturedModelData.of(data, 64, 64);
     }
 
+    // Compact commuter craft with a tapered nose, swept wings and twin engines.
+    // Forward direction is negative Z.
     private static void addHull(ModelPartData root) {
-        ModelPartBuilder hull = ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-38.0F, -10.0F, -92.0F, 76.0F, 22.0F, 174.0F)
-                .cuboid(-29.0F, -15.0F, -62.0F, 58.0F, 8.0F, 112.0F)
-                .cuboid(-29.0F, -9.0F, -128.0F, 58.0F, 18.0F, 38.0F)
-                .cuboid(-20.0F, -7.0F, -145.0F, 40.0F, 14.0F, 20.0F)
-                .cuboid(-6.0F, -42.0F, 60.0F, 12.0F, 34.0F, 32.0F);
-        root.addChild("main_hull", hull, ModelTransform.NONE);
-        root.addChild("rear_ramp",
-                ModelPartBuilder.create().uv(0, 0)
-                        .cuboid(-24.0F, -8.0F, 65.0F, 48.0F, 8.0F, 28.0F),
-                ModelTransform.NONE);
+        root.addChild("main_hull", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-10, -5, -34, 20, 10, 62)
+                .cuboid(-8, -7, -23, 16, 2, 43)
+                .cuboid(-7, -4, -42, 14, 7, 14)
+                .cuboid(-5, -2, -47, 10, 4, 8), ModelTransform.NONE);
         root.addChild("left_wing", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-102.0F, -5.0F, -43.0F, 66.0F, 7.0F, 82.0F), ModelTransform.NONE);
+                .cuboid(-43, -2, -13, 34, 3, 27), ModelTransform.NONE);
         root.addChild("right_wing", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(36.0F, -5.0F, -43.0F, 66.0F, 7.0F, 82.0F), ModelTransform.NONE);
-        root.addChild("left_tailplane", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-55.0F, -8.0F, 70.0F, 34.0F, 6.0F, 22.0F), ModelTransform.NONE);
-        root.addChild("right_tailplane", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(21.0F, -8.0F, 70.0F, 34.0F, 6.0F, 22.0F), ModelTransform.NONE);
+                .cuboid(9, -2, -13, 34, 3, 27), ModelTransform.NONE);
+        root.addChild("tail_fin", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-1.5F, -13, 17, 3, 11, 12), ModelTransform.NONE);
+        root.addChild("left_tail", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-16, -2, 18, 15, 2, 8), ModelTransform.NONE);
+        root.addChild("right_tail", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(1, -2, 18, 15, 2, 8), ModelTransform.NONE);
     }
 
     private static void addGlass(ModelPartData root) {
-        root.addChild("cockpit_glazing", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-25.0F, -23.0F, -119.0F, 50.0F, 5.0F, 31.0F)
-                .cuboid(-21.0F, -17.0F, -132.0F, 42.0F, 5.0F, 12.0F), ModelTransform.NONE);
+        root.addChild("cockpit_glass", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-6, -6, -38, 12, 3, 12), ModelTransform.NONE);
         ModelPartBuilder windows = ModelPartBuilder.create().uv(0, 0);
-        for (int i = 0; i < 6; i++) {
-            float z = -48.0F + i * 17.0F;
-            windows.cuboid(-39.0F, -7.0F, z, 3.0F, 7.0F, 10.0F);
-            windows.cuboid(36.0F, -7.0F, z, 3.0F, 7.0F, 10.0F);
+        for (int i = 0; i < 4; i++) {
+            float z = -17 + i * 9;
+            windows.cuboid(-10.5F, -2, z, 1, 4, 5);
+            windows.cuboid(9.5F, -2, z, 1, 4, 5);
         }
-        root.addChild("passenger_windows", windows, ModelTransform.NONE);
+        root.addChild("cabin_windows", windows, ModelTransform.NONE);
     }
 
     private static void addCyanDetails(ModelPartData root) {
         root.addChild("engine_glow", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-61.0F, -5.0F, 88.0F, 22.0F, 10.0F, 5.0F)
-                .cuboid(39.0F, -5.0F, 88.0F, 22.0F, 10.0F, 5.0F), ModelTransform.NONE);
-        root.addChild("wing_strips", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-100.0F, -6.0F, -4.0F, 25.0F, 2.0F, 3.0F)
-                .cuboid(75.0F, -6.0F, -4.0F, 25.0F, 2.0F, 3.0F), ModelTransform.NONE);
+                .cuboid(-7, -3, 27, 5, 6, 2)
+                .cuboid(2, -3, 27, 5, 6, 2), ModelTransform.NONE);
+        root.addChild("wing_markings", ModelPartBuilder.create().uv(0, 0)
+                .cuboid(-39, -3, -4, 23, 1, 3)
+                .cuboid(16, -3, -4, 23, 1, 3), ModelTransform.NONE);
         root.addChild("navigation_lights", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-103.0F, -4.0F, 29.0F, 4.0F, 4.0F, 4.0F)
-                .cuboid(99.0F, -4.0F, 29.0F, 4.0F, 4.0F, 4.0F), ModelTransform.NONE);
+                .cuboid(-43, -1, 12, 3, 3, 3)
+                .cuboid(40, -1, 12, 3, 3, 3), ModelTransform.NONE);
     }
 
     private static void addDarkHardware(ModelPartData root) {
         root.addChild("engine_nacelles", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-70.0F, -13.0F, 42.0F, 28.0F, 22.0F, 62.0F)
-                .cuboid(42.0F, -13.0F, 42.0F, 28.0F, 22.0F, 62.0F), ModelTransform.NONE);
+                .cuboid(-15, -5, 12, 7, 7, 18)
+                .cuboid(8, -5, 12, 7, 7, 18), ModelTransform.NONE);
         root.addChild("landing_gear", ModelPartBuilder.create().uv(0, 0)
-                .cuboid(-28.0F, 10.0F, -42.0F, 7.0F, 25.0F, 7.0F)
-                .cuboid(21.0F, 10.0F, -42.0F, 7.0F, 25.0F, 7.0F)
-                .cuboid(-4.0F, 10.0F, 69.0F, 8.0F, 25.0F, 8.0F)
-                .cuboid(-38.0F, 32.0F, -46.0F, 26.0F, 5.0F, 14.0F)
-                .cuboid(12.0F, 32.0F, -46.0F, 26.0F, 5.0F, 14.0F)
-                .cuboid(-15.0F, 32.0F, 66.0F, 30.0F, 5.0F, 15.0F), ModelTransform.NONE);
+                .cuboid(-8, 4, -17, 3, 7, 3)
+                .cuboid(5, 4, -17, 3, 7, 3)
+                .cuboid(-2, 4, 20, 4, 7, 4), ModelTransform.NONE);
     }
 
-    @Override
-    public ModelPart getPart() {
-        return this.root;
-    }
+    @Override public ModelPart getPart() { return this.root; }
 
     @Override
     public void setAngles(PassengerShuttleEntity entity, float limbAngle, float limbDistance,
@@ -113,10 +101,7 @@ public final class PassengerShuttleModel extends SinglePartEntityModel<Passenger
             ramp = phase == 1 ? 1.0F : Math.max(0.0F, Math.min(1.0F, (tick - 62.0F) / 28.0F));
         }
         if (this.root.hasChild("landing_gear")) {
-            this.root.getChild("landing_gear").pivotY = -22.0F * (1.0F - gear);
-        }
-        if (this.root.hasChild("rear_ramp")) {
-            this.root.getChild("rear_ramp").pitch = -1.15F * ramp;
+            this.root.getChild("landing_gear").pivotY = -7.0F * (1.0F - gear);
         }
     }
 }
