@@ -62,7 +62,15 @@ public final class ZenithpolisGenerator {
             ZenithpolisState state = world.getPersistentStateManager()
                     .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
             if (!state.isGenerated(key) && QUEUED_CHUNKS.add(key)) {
-                PENDING_CHUNKS.addLast(chunk.getPos());
+                ChunkPos cityCenterChunk = new ChunkPos(Math.floorDiv(centerX, 16),
+                        Math.floorDiv(centerZ, 16));
+                if (chunk.getPos().equals(cityCenterChunk)) {
+                    // Generate the destination chunk first so teleporting players
+                    // do not arrive in an empty city while the queue catches up.
+                    PENDING_CHUNKS.addFirst(chunk.getPos());
+                } else {
+                    PENDING_CHUNKS.addLast(chunk.getPos());
+                }
             }
         });
 
