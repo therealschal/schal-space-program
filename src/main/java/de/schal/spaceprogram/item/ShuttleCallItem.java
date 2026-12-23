@@ -32,7 +32,7 @@ public final class ShuttleCallItem extends Item {
                     BlockPos.ofFloored(x, user.getY(), z).getX(),
                     BlockPos.ofFloored(x, user.getY(), z).getZ()
             );
-            double targetY = surfaceY;
+            double targetY = surfaceY - 0.55D;
             PassengerShuttleEntity shuttle = new PassengerShuttleEntity(ModEntities.PASSENGER_SHUTTLE, world);
             shuttle.refreshPositionAndAngles(x, targetY + 12.0D, z, user.getYaw(), 0.0F);
             shuttle.beginLanding(targetY);
