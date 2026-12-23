@@ -23,6 +23,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
+import net.minecraft.text.Text;
 
 import java.util.List;
 
@@ -50,6 +51,7 @@ public final class PassengerShuttleEntity extends Entity {
     private boolean landingStarted;
     private boolean hadPassengers;
     private boolean departureArmed;
+    private String requestedDestination = "";
     private double npcStartX;
     private double npcStartY;
     private double npcStartZ;
@@ -115,6 +117,7 @@ public final class PassengerShuttleEntity extends Entity {
         this.landingStarted = nbt.getBoolean("LandingStarted");
         this.hadPassengers = nbt.getBoolean("HadPassengers");
         this.departureArmed = nbt.getBoolean("DepartureArmed");
+        this.requestedDestination = nbt.getString("RequestedDestination");
         this.npcStartX = nbt.getDouble("NpcStartX");
         this.npcStartY = nbt.getDouble("NpcStartY");
         this.npcStartZ = nbt.getDouble("NpcStartZ");
@@ -135,6 +138,7 @@ public final class PassengerShuttleEntity extends Entity {
         nbt.putBoolean("LandingStarted", this.landingStarted);
         nbt.putBoolean("HadPassengers", this.hadPassengers);
         nbt.putBoolean("DepartureArmed", this.departureArmed);
+        nbt.putString("RequestedDestination", this.requestedDestination);
         nbt.putDouble("NpcStartX", this.npcStartX);
         nbt.putDouble("NpcStartY", this.npcStartY);
         nbt.putDouble("NpcStartZ", this.npcStartZ);
@@ -154,21 +158,27 @@ public final class PassengerShuttleEntity extends Entity {
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (this.getWorld().isClient) {
-            return ActionResult.SUCCESS;
+        // The client opens the destination menu. The server waits for the
+        // validated route request instead of boarding immediately.
+        return this.getFlightPhase() == PHASE_LANDED
+                ? ActionResult.SUCCESS : ActionResult.PASS;
+    }
+
+    public boolean requestRoute(ServerPlayerEntity player, String destination) {
+        if (this.getWorld().isClient || this.getFlightPhase() != PHASE_LANDED
+                || player.hasVehicle() || this.squaredDistanceTo(player) > 64.0D
+                || (!"moon".equals(destination) && !"station".equals(destination))) {
+            return false;
         }
-        if (this.getFlightPhase() != PHASE_LANDED) {
-            return ActionResult.PASS;
-        }
-        if (player.hasVehicle()) {
-            return ActionResult.PASS;
-        }
-        if (player.startRiding(this)) {
-            this.departureArmed = true;
-            this.dataTracker.set(ANIMATION_TICK, 0);
-            return ActionResult.SUCCESS;
-        }
-        return ActionResult.PASS;
+        RegistryKey<World> target = "moon".equals(destination)
+                ? MOON_WORLD_KEY
+                : RegistryKey.of(RegistryKeys.WORLD, Identifier.of("schal_space_program", "space"));
+        if (this.getWorld().getRegistryKey().equals(target)) return false;
+        if (!player.startRiding(this)) return false;
+        this.requestedDestination = destination;
+        this.departureArmed = true;
+        this.dataTracker.set(ANIMATION_TICK, 0);
+        return true;
     }
 
     @Override
@@ -293,14 +303,16 @@ public final class PassengerShuttleEntity extends Entity {
             return;
         }
 
-        RegistryKey<World> sourceKey = source.getRegistryKey();
         RegistryKey<World> destinationKey;
-        if (sourceKey == World.OVERWORLD) {
+        if ("moon".equals(this.requestedDestination)) {
             destinationKey = MOON_WORLD_KEY;
-        } else if (sourceKey == MOON_WORLD_KEY) {
-            destinationKey = World.OVERWORLD;
+        } else if ("station".equals(this.requestedDestination)) {
+            destinationKey = RegistryKey.of(RegistryKeys.WORLD,
+                    Identifier.of("schal_space_program", "space"));
         } else {
-            return;
+            // Backward-compatible fallback for shuttles saved before route selection.
+            destinationKey = source.getRegistryKey() == World.OVERWORLD
+                    ? MOON_WORLD_KEY : World.OVERWORLD;
         }
 
         ServerWorld destination = server.getWorld(destinationKey);
@@ -310,10 +322,19 @@ public final class PassengerShuttleEntity extends Entity {
 
         double x = this.getX();
         double z = this.getZ();
-        int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
-        int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
-        int surfaceY = destination.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-        double landingY = surfaceY - 0.55D;
+        double landingY;
+        if ("station".equals(this.requestedDestination)) {
+            // ASTRAL SPACE HUB's east hangar floor is at Y=94, X=149, Z=0.
+            x = 149.5D;
+            z = 0.5D;
+            landingY = 94.5D;
+        } else {
+            int blockX = BlockPos.ofFloored(x, 0.0D, z).getX();
+            int blockZ = BlockPos.ofFloored(x, 0.0D, z).getZ();
+            int surfaceY = destination.getTopY(
+                    Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
+            landingY = surfaceY - 0.55D;
+        }
         double arrivalY = landingY + 42.0D;
 
         PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
