@@ -379,8 +379,8 @@ public final class PassengerShuttleEntity extends Entity {
         for (Entity passenger : passengers) {
             passenger.stopRiding();
             if (passenger instanceof ServerPlayerEntity player) {
-                boolean moved = player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
-                if (moved && !player.startRiding(arrival)) {
+                player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
+                if (!player.startRiding(arrival)) {
                     player.teleport(destination, x + 2.0D, landingY + 1.0D, z,
                             this.getYaw(), 0.0F);
                 }

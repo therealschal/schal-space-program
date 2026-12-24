@@ -19,17 +19,16 @@ import java.util.Set;
 
 /**
  * One-time, chunk-at-a-time generator for the Schal Industries headquarters campus.
- * Zenithpolis is planned around the Overworld spawn. The campus is positioned so
- * its nearest edge is approximately 250 blocks beyond the planned city's edge.
+ * TestCity is generated near the Overworld spawn. The existing campus location is
+ * kept stable so previously generated Schal Industries builds are not duplicated.
  */
 public final class SchalIndustriesGenerator {
     private static final String STATE_ID = "schal_space_program_industries_campus";
     private static final int CAMPUS_SIZE_X = 320;
     private static final int CAMPUS_SIZE_Z = 280;
-    private static final int CITY_HALF_SIZE = ZenithpolisGenerator.CITY_SIZE / 2;
+    private static final int CITY_HALF_SIZE = TestCityGenerator.CITY_SIZE / 2;
     private static final int DESIRED_GAP = 250;
-    private static final int CAMPUS_CENTER_OFFSET = ZenithpolisGenerator.CITY_CENTER_OFFSET
-            + CITY_HALF_SIZE + DESIRED_GAP + CAMPUS_SIZE_X / 2;
+    private static final int CAMPUS_CENTER_OFFSET = 952;
 
     private SchalIndustriesGenerator() {}
 
@@ -56,7 +55,7 @@ public final class SchalIndustriesGenerator {
             if (state.isGenerated(key)) return;
 
             int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE,
-                    centerX - (CAMPUS_CENTER_OFFSET - ZenithpolisGenerator.CITY_CENTER_OFFSET), centerZ);
+                    centerX - (CAMPUS_CENTER_OFFSET - TestCityGenerator.CITY_CENTER_OFFSET), centerZ);
             generateChunk(world, chunkMinX, chunkMinZ, centerX, centerZ, baseY);
             state.markGenerated(key);
         });
