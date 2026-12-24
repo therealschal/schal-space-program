@@ -164,7 +164,46 @@ public final class SchalIndustriesGenerator {
                         place(world, pos, x, baseY + 1, z, Blocks.SEA_LANTERN);
                     }
                 }
+
+                // Two dedicated surface landing pads, kept clear of the main buildings.
+                if (isLandingPad(dx, dz)) {
+                    landingPad(world, pos, x, z, dx, dz, baseY);
+                }
             }
+        }
+    }
+
+    private static boolean isLandingPad(int dx, int dz) {
+        return inside(dx, dz, -50, -20, -130, -100)
+                || inside(dx, dz, -50, -20, 100, 130);
+    }
+
+    private static void landingPad(ServerWorld world, BlockPos.Mutable pos,
+                                   int x, int z, int dx, int dz, int baseY) {
+        int centerZ = dz < 0 ? -115 : 115;
+        int localX = dx + 35;
+        int localZ = dz - centerZ;
+        int ax = Math.abs(localX);
+        int az = Math.abs(localZ);
+
+        // A 31 x 31 reinforced pad with a cyan perimeter and a clear central H.
+        if (ax == 15 || az == 15) {
+            place(world, pos, x, baseY, z, Blocks.CYAN_CONCRETE);
+        } else if (ax <= 14 && az <= 14) {
+            Block surface = ((ax == 4 && az <= 6)
+                    || (az == 0 && ax <= 4))
+                    ? Blocks.WHITE_CONCRETE : Blocks.SMOOTH_STONE;
+            place(world, pos, x, baseY, z, surface);
+        }
+
+        // Low-profile approach lights at the four corners.
+        if ((ax == 13 || ax == 14) && (az == 13 || az == 14)) {
+            place(world, pos, x, baseY + 1, z, Blocks.SEA_LANTERN);
+        }
+
+        // Numbered cyan guide stripes on the approach side.
+        if (localZ == -10 && ax >= 7 && ax <= 11) {
+            place(world, pos, x, baseY, z, Blocks.LIGHT_BLUE_CONCRETE);
         }
     }
 
