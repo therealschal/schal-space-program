@@ -308,21 +308,62 @@ public final class SpaceStationGenerator {
             return null;
         }
 
-        // Hangar floor, roof and side walls.
+        // Two clearly marked shuttle berths sit side by side inside each hangar.
         if (dy == -6) {
-            if (Math.floorMod(xor(localX, dz), 9) == 0) return Blocks.YELLOW_CONCRETE.getDefaultState();
+            int berth = dz < 0 ? -8 : 8;
+            int berthOffset = Math.abs(dz - berth);
+            if (Math.abs(localX) <= 7 && berthOffset <= 5) {
+                if (Math.abs(localX) == 7 || berthOffset == 5) {
+                    return Blocks.CYAN_CONCRETE.getDefaultState();
+                }
+                if (localX == 0 || berthOffset == 0) {
+                    return Blocks.WHITE_CONCRETE.getDefaultState();
+                }
+                if (Math.abs(localX) == 6 || berthOffset == 4) {
+                    return Blocks.YELLOW_CONCRETE.getDefaultState();
+                }
+                return Blocks.SMOOTH_STONE.getDefaultState();
+            }
+
+            // A central taxi lane guides ships between the hangar mouth and corridor.
+            if (dz == 0) return Blocks.YELLOW_CONCRETE.getDefaultState();
+            if (Math.abs(dz) == 2 && Math.floorMod(localX, 3) == 0) {
+                return Blocks.CYAN_TERRACOTTA.getDefaultState();
+            }
+            if (Math.floorMod(xor(localX, dz), 13) == 0) {
+                return Blocks.YELLOW_CONCRETE.getDefaultState();
+            }
             return Blocks.SMOOTH_STONE.getDefaultState();
         }
+
+        // Roof and side walls.
         if (dy == 6 || Math.abs(dz) == 17) {
+            // Recessed control panels are visible from the hangar floor.
+            if (Math.abs(dz) == 17 && Math.abs(localX) <= 2 && dy >= -2 && dy <= 1) {
+                if (dy == 0) return Blocks.CYAN_STAINED_GLASS.getDefaultState();
+                return Blocks.BLACK_CONCRETE.getDefaultState();
+            }
             return Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
         }
 
-        // Hangar interior lights and structural ribs.
-        if (dy == 5 && Math.floorMod(dx, 6) == 0 && Math.floorMod(dz, 8) == 0) {
+        // Ceiling lights and structural ribs.
+        if (dy == 5 && Math.floorMod(localX, 6) == 0 && Math.floorMod(dz, 8) == 0) {
             return Blocks.SEA_LANTERN.getDefaultState();
         }
-        if (Math.floorMod(dx, 7) == 0 && Math.abs(dz) == 16) {
+        if (dy == 4 && Math.floorMod(localX, 5) == 0 && Math.abs(dz) <= 15) {
+            return Blocks.IRON_BLOCK.getDefaultState();
+        }
+        if (Math.floorMod(localX, 7) == 0 && Math.abs(dz) == 16) {
             return Blocks.IRON_BARS.getDefaultState();
+        }
+
+        // Safety lights beside the taxi lane and illuminated berth identifiers.
+        if (dy == -5 && (Math.abs(dz) == 3 || Math.abs(dz) == 14)
+                && Math.floorMod(localX, 4) == 0) {
+            return Blocks.SEA_LANTERN.getDefaultState();
+        }
+        if (dy == -4 && Math.abs(localX) == 6 && (dz == -8 || dz == 8)) {
+            return Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState();
         }
         return null;
     }
