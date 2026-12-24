@@ -22,7 +22,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Compact test town generated one chunk per server tick.
+ * Compact test town generated one chunk per server tick; kept deliberately small for mobile testing.
  * It intentionally avoids traffic entities and large structures so basic
  * world, NPC, chunk-loading and block-placement tests stay lightweight.
  */
