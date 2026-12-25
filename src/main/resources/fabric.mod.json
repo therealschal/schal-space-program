@@ -3,7 +3,7 @@
   "id": "schal_space_program",
   "version": "${version}",
   "name": "Schal Space Program",
-  "description": "A Minecraft 1.21.1 space simulation project. First module: player credits, careers and the Job Terminal.",
+  "description": "A Minecraft 1.21.11 space simulation project. First module: player credits, careers and the Job Terminal.",
   "authors": ["therealschal"],
   "license": "All-Rights-Reserved",
   "environment": "*",
@@ -13,9 +13,9 @@
     "client": ["de.schal.spaceprogram.client.SchalSpaceProgramClient"]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": ">=0.141.7"
   }
 }
