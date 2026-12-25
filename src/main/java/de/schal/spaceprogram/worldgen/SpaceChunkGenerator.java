@@ -64,7 +64,7 @@ public final class SpaceChunkGenerator extends ChunkGenerator {
     @Override
     public void carve(ChunkRegion chunkRegion, long seed, NoiseConfig noiseConfig,
                       BiomeAccess biomeAccess, StructureAccessor structureAccessor,
-                      Chunk chunk, ) {
+                      Chunk chunk) {
     }
 
     @Override
