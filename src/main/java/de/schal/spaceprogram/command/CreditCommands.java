@@ -4,6 +4,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import de.schal.spaceprogram.data.PlayerDataState;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.command.CommandManager;
 import net.minecraft.text.Text;
 
 import static net.minecraft.server.command.CommandManager.argument;
@@ -22,7 +23,7 @@ public final class CreditCommands {
                                     () -> Text.translatable("command.schal_space_program.balance", balance), false);
                             return balance;
                         })
-                        .then(literal("add").requires(source -> source.hasPermission(2))
+                        .then(literal("add").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                                 .then(argument("amount", IntegerArgumentType.integer(1, 1_000_000))
                                         .executes(context -> {
                                             ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
