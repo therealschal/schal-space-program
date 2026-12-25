@@ -6,7 +6,8 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
@@ -110,28 +111,28 @@ public final class PassengerShuttleEntity extends Entity {
     }
 
     @Override
-    protected void readCustomDataFromNbt(NbtCompound nbt) {
-        this.landingStartY = nbt.getDouble("LandingStartY");
-        this.landingTargetY = nbt.getDouble("LandingTargetY");
-        this.takeoffStartY = nbt.getDouble("TakeoffStartY");
-        this.landingStarted = nbt.getBoolean("LandingStarted");
-        this.hadPassengers = nbt.getBoolean("HadPassengers");
-        this.departureArmed = nbt.getBoolean("DepartureArmed");
-        this.requestedDestination = nbt.getString("RequestedDestination");
-        this.npcStartX = nbt.getDouble("NpcStartX");
-        this.npcStartY = nbt.getDouble("NpcStartY");
-        this.npcStartZ = nbt.getDouble("NpcStartZ");
-        this.npcEndX = nbt.getDouble("NpcEndX");
-        this.npcEndY = nbt.getDouble("NpcEndY");
-        this.npcEndZ = nbt.getDouble("NpcEndZ");
-        this.npcRouteDuration = Math.max(200, nbt.getInt("NpcRouteDuration"));
-        this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick"));
-        this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase"));
-        this.dataTracker.set(NPC_SHIP_CLASS, nbt.getInt("NpcShipClass"));
+    protected void readCustomData(ReadView nbt) {
+        this.landingStartY = nbt.getDouble("LandingStartY", 0.0D);
+        this.landingTargetY = nbt.getDouble("LandingTargetY", 0.0D);
+        this.takeoffStartY = nbt.getDouble("TakeoffStartY", 0.0D);
+        this.landingStarted = nbt.getBoolean("LandingStarted", false);
+        this.hadPassengers = nbt.getBoolean("HadPassengers", false);
+        this.departureArmed = nbt.getBoolean("DepartureArmed", false);
+        this.requestedDestination = nbt.getString("RequestedDestination", "");
+        this.npcStartX = nbt.getDouble("NpcStartX", 0.0D);
+        this.npcStartY = nbt.getDouble("NpcStartY", 0.0D);
+        this.npcStartZ = nbt.getDouble("NpcStartZ", 0.0D);
+        this.npcEndX = nbt.getDouble("NpcEndX", 0.0D);
+        this.npcEndY = nbt.getDouble("NpcEndY", 0.0D);
+        this.npcEndZ = nbt.getDouble("NpcEndZ", 0.0D);
+        this.npcRouteDuration = Math.max(200, nbt.getInt("NpcRouteDuration", 0));
+        this.dataTracker.set(ANIMATION_TICK, nbt.getInt("AnimationTick", 0));
+        this.dataTracker.set(FLIGHT_PHASE, nbt.getInt("FlightPhase", 0));
+        this.dataTracker.set(NPC_SHIP_CLASS, nbt.getInt("NpcShipClass", 0));
     }
 
     @Override
-    protected void writeCustomDataToNbt(NbtCompound nbt) {
+    protected void writeCustomData(WriteView nbt) {
         nbt.putDouble("LandingStartY", this.landingStartY);
         nbt.putDouble("LandingTargetY", this.landingTargetY);
         nbt.putDouble("TakeoffStartY", this.takeoffStartY);
@@ -165,7 +166,7 @@ public final class PassengerShuttleEntity extends Entity {
     }
 
     public boolean requestRoute(ServerPlayerEntity player, String destination) {
-        if (this.getWorld().isClient || this.getFlightPhase() != PHASE_LANDED
+        if (this.getEntityWorld().isClient || this.getFlightPhase() != PHASE_LANDED
                 || player.hasVehicle() || this.squaredDistanceTo(player) > 64.0D
                 || (!"moon".equals(destination) && !"station".equals(destination))) {
             return false;
@@ -176,7 +177,7 @@ public final class PassengerShuttleEntity extends Entity {
         if (this.getWorld().getRegistryKey().equals(target)) return false;
         // Validate the target before boarding so a missing dimension can never
         // leave the player attached to a shuttle that climbs forever.
-        MinecraftServer server = this.getServer();
+        MinecraftServer server = ((ServerWorld) this.getEntityWorld()).getServer();
         if (server == null || server.getWorld(target) == null) {
             player.sendMessage(Text.literal("Ziel nicht verfügbar. Die Dimension wurde nicht geladen."), false);
             return false;
@@ -332,7 +333,7 @@ public final class PassengerShuttleEntity extends Entity {
                             Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
                             BlockPos.ofFloored(this.getX(), this.getY(), this.getZ()).getX(),
                             BlockPos.ofFloored(this.getX(), this.getY(), this.getZ()).getZ()) + 1.0D,
-                            this.getZ(), this.getYaw(), 0.0F);
+                            this.getZ(), java.util.Set.of(), this.getYaw(), 0.0F, false);
                     player.sendMessage(Text.literal("Flug abgebrochen: Ziel-Dimension nicht verfügbar."), false);
                 }
             }
@@ -360,7 +361,7 @@ public final class PassengerShuttleEntity extends Entity {
         double arrivalY = landingY + 42.0D;
 
         PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
-        arrival.refreshPositionAndAngles(x, arrivalY, z, this.getYaw(), 0.0F);
+        arrival.refreshPositionAndAngles(x, arrivalY, z, java.util.Set.of(), this.getYaw(), 0.0F, false);
         arrival.beginLanding(landingY);
         if (!destination.spawnEntity(arrival)) {
             for (Entity passenger : List.copyOf(this.getPassengerList())) {
