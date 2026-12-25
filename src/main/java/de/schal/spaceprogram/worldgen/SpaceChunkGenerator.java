@@ -88,6 +88,11 @@ public final class SpaceChunkGenerator extends ChunkGenerator {
     }
 
     @Override
+    public void populateEntities(ChunkRegion region) {
+        // The orbital void intentionally spawns no entities.
+    }
+
+    @Override
     public int getMinimumY() {
         return MIN_Y;
     }
