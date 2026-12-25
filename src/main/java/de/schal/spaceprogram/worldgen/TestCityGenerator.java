@@ -38,7 +38,7 @@ public final class TestCityGenerator {
 
     public static void register() {
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.isClient()() || world != world.getServer().getOverworld()) return;
+            if (world.isClient() || world != world.getServer().getOverworld()) return;
 
             BlockPos spawn = world.getSpawnPoint().getPos();
             int centerX = spawn.getX() + CITY_CENTER_OFFSET;
