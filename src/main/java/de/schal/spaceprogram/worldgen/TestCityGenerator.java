@@ -7,6 +7,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -192,7 +193,7 @@ public final class TestCityGenerator {
                                       int maxX, int maxZ, int x, int z,
                                       int baseY, String name) {
         if (x < minX || x > maxX || z < minZ || z > maxZ) return;
-        VillagerEntity villager = EntityType.VILLAGER.create(world);
+        VillagerEntity villager = EntityType.VILLAGER.create(world, SpawnReason.CHUNK_GENERATION);
         if (villager == null) return;
         villager.refreshPositionAndAngles(x + 0.5D, baseY + 1.0D, z + 0.5D,
                 0.0F, 0.0F);
