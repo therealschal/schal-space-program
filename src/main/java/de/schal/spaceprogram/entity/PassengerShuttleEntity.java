@@ -306,7 +306,7 @@ public final class PassengerShuttleEntity extends Entity {
     }
 
     private void travelToOtherWorld() {
-        MinecraftServer server = this.getServer();
+        MinecraftServer server = ((ServerWorld) this.getEntityWorld()).getServer();
         if (server == null || !(this.getEntityWorld() instanceof ServerWorld source)) {
             return;
         }
@@ -361,14 +361,14 @@ public final class PassengerShuttleEntity extends Entity {
         double arrivalY = landingY + 42.0D;
 
         PassengerShuttleEntity arrival = new PassengerShuttleEntity(this.getType(), destination);
-        arrival.refreshPositionAndAngles(x, arrivalY, z, java.util.Set.of(), this.getYaw(), 0.0F, false);
+        arrival.refreshPositionAndAngles(x, arrivalY, z, this.getYaw(), 0.0F);
         arrival.beginLanding(landingY);
         if (!destination.spawnEntity(arrival)) {
             for (Entity passenger : List.copyOf(this.getPassengerList())) {
                 passenger.stopRiding();
                 if (passenger instanceof ServerPlayerEntity player) {
                     player.teleport(source, this.getX(), this.getY() + 2.0D, this.getZ(),
-                            this.getYaw(), 0.0F);
+                            java.util.Set.of(), this.getYaw(), 0.0F, false);
                     player.sendMessage(Text.literal("Flug abgebrochen: Shuttle konnte nicht erstellt werden."), false);
                 }
             }
@@ -380,10 +380,10 @@ public final class PassengerShuttleEntity extends Entity {
         for (Entity passenger : passengers) {
             passenger.stopRiding();
             if (passenger instanceof ServerPlayerEntity player) {
-                player.teleport(destination, x, arrivalY, z, this.getYaw(), 0.0F);
+                player.teleport(destination, x, arrivalY, z, java.util.Set.of(), this.getYaw(), 0.0F, false);
                 if (!player.startRiding(arrival)) {
                     player.teleport(destination, x + 2.0D, landingY + 1.0D, z,
-                            this.getYaw(), 0.0F);
+                            java.util.Set.of(), this.getYaw(), 0.0F, false);
                 }
             }
         }
