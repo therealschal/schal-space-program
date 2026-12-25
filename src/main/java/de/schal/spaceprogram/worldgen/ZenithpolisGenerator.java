@@ -91,7 +91,7 @@ public final class ZenithpolisGenerator {
             if (!world.isChunkLoaded(next.x, next.z)) return;
 
             ZenithpolisState state = world.getPersistentStateManager()
-                    .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
+                    .getOrCreate(ZenithpolisState.TYPE);
             if (state.isGenerated(key)) return;
 
             int centerX = world.getSpawnPoint().getPos().getX() + CITY_CENTER_OFFSET;
