@@ -45,13 +45,13 @@ public final class CitizenCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(literal("spp")
-                    .then(literal("space").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("space").requires(source -> source.hasPermission(2))
                             .executes(context -> teleportToSpace(context.getSource())))
-                    .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("industries").requires(source -> source.hasPermission(2))
                             .executes(context -> teleportToIndustries(context.getSource())))
-                    .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("zenithpolis").requires(source -> source.hasPermission(2))
                             .executes(context -> teleportToZenithpolis(context.getSource())))
-                    .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("npc").requires(source -> source.hasPermission(2))
                             .then(literal("create")
                                     .then(argument("name", StringArgumentType.string())
                                             .then(argument("profession", StringArgumentType.word())
@@ -87,7 +87,7 @@ public final class CitizenCommands {
 
     private static int teleportToIndustries(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerWorld overworld = source.getServer().getOverworld();
-        BlockPos spawn = overworld.getSpawnPos();
+        BlockPos spawn = overworld.getSpawnPoint().getPos();
         int centerX = spawn.getX() + 952;
         int centerZ = spawn.getZ();
         int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX - 602, centerZ);
@@ -102,7 +102,7 @@ public final class CitizenCommands {
 
     private static int teleportToZenithpolis(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerWorld overworld = source.getServer().getOverworld();
-        BlockPos spawn = overworld.getSpawnPos();
+        BlockPos spawn = overworld.getSpawnPoint().getPos();
         int centerX = spawn.getX() + 350;
         int centerZ = spawn.getZ();
         int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
