@@ -16,6 +16,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
+import net.minecraft.nbt.NbtOps;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.Dynamic;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -52,7 +56,7 @@ public final class TestCityGenerator {
 
             long key = chunk.getPos().toLong();
             TestCityState state = world.getPersistentStateManager()
-                    .getOrCreate(TestCityState.TYPE, STATE_ID);
+                    .getOrCreate(TestCityState.TYPE);
             if (!state.isGenerated(key) && QUEUED_CHUNKS.add(key)) {
                 ChunkPos centreChunk = new ChunkPos(Math.floorDiv(centerX, 16),
                         Math.floorDiv(centerZ, 16));
@@ -211,14 +215,18 @@ public final class TestCityGenerator {
     }
 
     private static final class TestCityState extends PersistentState {
-        private static final Type<TestCityState> TYPE =
-                new Type<>(TestCityState::new, TestCityState::fromNbt, DataFixTypes.LEVEL);
+        private static final Codec<TestCityState> CODEC = Codec.PASSTHROUGH.xmap(
+                dynamic -> TestCityState.fromNbt((NbtCompound) dynamic.convert(NbtOps.INSTANCE).getValue(), null),
+                state -> new Dynamic<>(NbtOps.INSTANCE, state.writeNbt(new NbtCompound(), null))
+        );
+        private static final PersistentStateType<TestCityState> TYPE =
+                new PersistentStateType<>("schal_space_program_test_city", TestCityState::new, CODEC, DataFixTypes.LEVEL);
         private final Set<Long> generatedChunks = new HashSet<>();
 
         private static TestCityState fromNbt(NbtCompound nbt,
                                              RegistryWrapper.WrapperLookup registries) {
             TestCityState state = new TestCityState();
-            for (long value : nbt.getLongArray("generated_chunks")) {
+            for (long value : nbt.getLongArray("generated_chunks").orElse(new long[0])) {
                 state.generatedChunks.add(value);
             }
             return state;
@@ -232,7 +240,6 @@ public final class TestCityGenerator {
             if (generatedChunks.add(key)) markDirty();
         }
 
-        @Override
         public NbtCompound writeNbt(NbtCompound nbt,
                                     RegistryWrapper.WrapperLookup registries) {
             nbt.putLongArray("generated_chunks",
