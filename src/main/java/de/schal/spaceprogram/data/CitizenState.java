@@ -5,6 +5,10 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
+import net.minecraft.nbt.NbtOps;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.Dynamic;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,37 +23,41 @@ import java.util.UUID;
  */
 public final class CitizenState extends PersistentState {
     private static final String STATE_ID = "schal_space_program_citizens";
-    private static final Type<CitizenState> TYPE =
-            new Type<>(CitizenState::new, CitizenState::fromNbt, DataFixTypes.LEVEL);
+    private static final Codec<CitizenState> CODEC = Codec.PASSTHROUGH.xmap(
+                dynamic -> CitizenState.fromNbt((NbtCompound) dynamic.convert(NbtOps.INSTANCE).getValue(), null),
+                state -> new Dynamic<>(NbtOps.INSTANCE, state.writeNbt(new NbtCompound(), null))
+        );
+        private static final PersistentStateType<CitizenState> TYPE =
+                new PersistentStateType<>("schal_space_program_citizens", CitizenState::new, CODEC, DataFixTypes.LEVEL);
 
     private final Map<UUID, CitizenRecord> citizens = new HashMap<>();
     private final List<UUID> citizenOrder = new ArrayList<>();
     private int simulationCursor;
 
     public static CitizenState get(MinecraftServer server) {
-        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE, STATE_ID);
+        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE);
     }
 
     public static CitizenState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         CitizenState state = new CitizenState();
-        NbtCompound stored = nbt.getCompound("citizens");
+        NbtCompound stored = nbt.getCompound("citizens").orElseGet(NbtCompound::new);
         for (String key : stored.getKeys()) {
             try {
                 UUID id = UUID.fromString(key);
-                NbtCompound data = stored.getCompound(key);
+                NbtCompound data = stored.getCompound(key).orElseGet(NbtCompound::new);
                 CitizenRecord citizen = new CitizenRecord(
                         id,
-                        data.getString("name"),
-                        data.getString("profession"),
-                        Math.max(1, data.getInt("level")),
-                        Math.max(0, data.getInt("experience")),
-                        data.getString("activity"),
-                        Math.max(0L, data.getLong("last_simulated_tick")),
-                        data.contains("personality") ? data.getString("personality") : CitizenSchedule.personality(id),
-                        data.contains("sociability") ? data.getInt("sociability") : CitizenSchedule.sociability(id),
-                        data.contains("curiosity") ? data.getInt("curiosity") : CitizenSchedule.curiosity(id),
-                        data.contains("ambition") ? data.getInt("ambition") : CitizenSchedule.ambition(id),
-                        data.contains("helpfulness") ? data.getInt("helpfulness") : CitizenSchedule.helpfulness(id)
+                        data.getString("name").orElse(""),
+                        data.getString("profession").orElse(""),
+                        Math.max(1, data.getInt("level").orElse(1)),
+                        Math.max(0, data.getInt("experience").orElse(0)),
+                        data.getString("activity").orElse("working"),
+                        Math.max(0L, data.getLong("last_simulated_tick").orElse(0L)),
+                        data.contains("personality") ? data.getString("personality").orElse(CitizenSchedule.personality(id)) : CitizenSchedule.personality(id),
+                        data.contains("sociability") ? data.getInt("sociability").orElse(CitizenSchedule.sociability(id)) : CitizenSchedule.sociability(id),
+                        data.contains("curiosity") ? data.getInt("curiosity").orElse(CitizenSchedule.curiosity(id)) : CitizenSchedule.curiosity(id),
+                        data.contains("ambition") ? data.getInt("ambition").orElse(CitizenSchedule.ambition(id)) : CitizenSchedule.ambition(id),
+                        data.contains("helpfulness") ? data.getInt("helpfulness").orElse(CitizenSchedule.helpfulness(id)) : CitizenSchedule.helpfulness(id)
                 );
                 state.citizens.put(id, citizen);
                 state.citizenOrder.add(id);
@@ -57,11 +65,10 @@ public final class CitizenState extends PersistentState {
                 // Ignore malformed citizen IDs so one bad record cannot block world loading.
             }
         }
-        state.simulationCursor = Math.max(0, nbt.getInt("simulation_cursor"));
+        state.simulationCursor = Math.max(0, nbt.getInt("simulation_cursor").orElse(0));
         return state;
     }
 
-    @Override
     public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         NbtCompound stored = new NbtCompound();
         citizens.forEach((id, citizen) -> {
