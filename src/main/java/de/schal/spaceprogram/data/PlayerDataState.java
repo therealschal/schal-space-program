@@ -4,6 +4,7 @@ import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.PersistentStateType;
@@ -26,7 +27,7 @@ public final class PlayerDataState extends PersistentState {
     private final Map<UUID, PlayerRecord> players = new HashMap<>();
 
     public static PlayerDataState get(ServerPlayerEntity player) {
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = ((ServerWorld) player.getEntityWorld()).getServer();
         return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE);
     }
 
