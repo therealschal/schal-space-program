@@ -32,7 +32,7 @@ public final class SpaceStationGenerator {
                     BlockState state = earthBlock(x, y, z);
                     if (state == null) state = stationBlock(x, y, z);
                     if (state != null) {
-                        chunk.setBlockState(new BlockPos(x, y, z), state, false);
+                        chunk.setBlockState(new BlockPos(x, y, z), state, 0);
                     }
                 }
             }
