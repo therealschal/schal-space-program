@@ -79,7 +79,7 @@ public final class ModBlocks {
         @Override
         public ActionResult onUse(BlockState state, World world, BlockPos pos,
                                   PlayerEntity player, BlockHitResult hit) {
-            if (!world.isClient) {
+            if (!world.isClient()) {
                 player.openHandledScreen(new NamedScreenHandlerFactory() {
                     @Override
                     public Text getDisplayName() {
