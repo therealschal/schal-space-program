@@ -6,7 +6,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
@@ -18,9 +18,9 @@ public final class ShuttleCallItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (!world.isClient) {
+        if (!world.isClient()) {
             Vec3d look = user.getRotationVec(1.0F);
             double x = user.getX() + look.x * 10.0D;
             double z = user.getZ() + look.z * 10.0D;
@@ -38,6 +38,6 @@ public final class ShuttleCallItem extends Item {
             shuttle.beginLanding(targetY);
             world.spawnEntity(shuttle);
         }
-        return TypedActionResult.success(stack, world.isClient);
+        return ActionResult.SUCCESS;
     }
 }
