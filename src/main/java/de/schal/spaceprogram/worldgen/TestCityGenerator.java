@@ -79,7 +79,7 @@ public final class TestCityGenerator {
             if (!world.isChunkLoaded(next.x, next.z)) return;
 
             TestCityState state = world.getPersistentStateManager()
-                    .getOrCreate(TestCityState.TYPE, STATE_ID);
+                    .getOrCreate(TestCityState.TYPE);
             if (state.isGenerated(key)) return;
 
             int centerX = world.getSpawnPoint().getPos().getX() + CITY_CENTER_OFFSET;
