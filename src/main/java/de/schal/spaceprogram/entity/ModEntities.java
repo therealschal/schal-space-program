@@ -5,6 +5,8 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 public final class ModEntities {
@@ -15,7 +17,7 @@ public final class ModEntities {
                     .dimensions(14.0F, 5.0F)
                     .maxTrackingRange(128)
                     .trackingTickInterval(3)
-                    .build("schal_space_program:passenger_shuttle")
+                    .build(RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(SchalSpaceProgram.MOD_ID, "passenger_shuttle")))
     );
 
     private ModEntities() {
