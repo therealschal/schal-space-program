@@ -10,7 +10,6 @@ import net.minecraft.world.Heightmap;
 import net.minecraft.world.biome.source.BiomeAccess;
 import net.minecraft.world.biome.source.BiomeSource;
 import net.minecraft.world.ChunkRegion;
-import net.minecraft.world.gen.GenerationStep;
 import net.minecraft.world.gen.StructureAccessor;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
@@ -65,7 +64,7 @@ public final class SpaceChunkGenerator extends ChunkGenerator {
     @Override
     public void carve(ChunkRegion chunkRegion, long seed, NoiseConfig noiseConfig,
                       BiomeAccess biomeAccess, StructureAccessor structureAccessor,
-                      Chunk chunk, GenerationStep.Carver carverStep) {
+                      Chunk chunk, ) {
     }
 
     @Override
@@ -84,12 +83,8 @@ public final class SpaceChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void getDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
+    public void appendDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
         text.add("SCHAL Space: empty orbital dimension");
-    }
-
-    @Override
-    public void populateEntities(ChunkRegion region) {
     }
 
     @Override
