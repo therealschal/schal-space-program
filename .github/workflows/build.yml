@@ -20,22 +20,22 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Set up Gradle (no wrapper required)
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10.2"
+          gradle-version: "9.2.1"
       - name: Build mod
         run: gradle build --no-daemon
       - name: Prepare installable JAR
         shell: bash
         run: |
           mkdir -p build/artifacts
-          find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -exec cp {} build/artifacts/ \;
+          find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -exec cp {} build/artifacts/ \\;
           test -n "$(find build/artifacts -maxdepth 1 -name '*.jar' -print -quit)"
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: schal-space-program-1.21.1
+          name: schal-space-program-1.21.11
           path: build/artifacts/*.jar
           if-no-files-found: error
           retention-days: 14
