@@ -34,9 +34,9 @@ public final class SchalIndustriesGenerator {
 
     public static void register() {
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.isClient() || world != world.getServer().getOverworld()) return;
+            if (world.isClient()() || world != world.getServer().getOverworld()) return;
 
-            BlockPos spawn = world.getSpawnPos();
+            BlockPos spawn = world.getSpawnPoint().getPos();
             int centerX = spawn.getX() + CAMPUS_CENTER_OFFSET;
             int centerZ = spawn.getZ();
 
@@ -131,7 +131,7 @@ public final class SchalIndustriesGenerator {
                 if (inside(dx, dz, 48, 145, -118, -38)) {
                     building(world, pos, x, z, dx - 96, dz + 78, baseY, 16,
                             Blocks.LIGHT_GRAY_CONCRETE, Blocks.BLUE_STAINED_GLASS);
-                    if (Math.floorMod(dx + dz, 13) == 0 && baseY + 17 < world.getTopY() - 1) {
+                    if (Math.floorMod(dx + dz, 13) == 0 && baseY + 17 < (world.getBottomY() + world.getHeight()) - 1) {
                         place(world, pos, x, baseY + 17, z, Blocks.SEA_LANTERN);
                     }
                 }
@@ -303,7 +303,7 @@ public final class SchalIndustriesGenerator {
 
     private static void place(ServerWorld world, BlockPos.Mutable pos,
                               int x, int y, int z, BlockState state) {
-        if (y >= world.getBottomY() && y < world.getTopY()) {
+        if (y >= world.getBottomY() && y < (world.getBottomY() + world.getHeight())) {
             pos.set(x, y, z);
             world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
