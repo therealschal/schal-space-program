@@ -13,6 +13,10 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
+import net.minecraft.nbt.NbtOps;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.Dynamic;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -50,7 +54,7 @@ public final class SchalIndustriesGenerator {
                     || chunkMaxZ < centerZ - 145 || chunkMinZ > centerZ + 145) return;
 
             CampusState state = world.getPersistentStateManager()
-                    .getOrCreate(CampusState.TYPE, STATE_ID);
+                    .getOrCreate(CampusState.TYPE);
             long key = chunk.getPos().toLong();
             if (state.isGenerated(key)) return;
 
@@ -310,13 +314,17 @@ public final class SchalIndustriesGenerator {
     }
 
     private static final class CampusState extends PersistentState {
-        private static final Type<CampusState> TYPE =
-                new Type<>(CampusState::new, CampusState::fromNbt, DataFixTypes.LEVEL);
+        private static final Codec<CampusState> CODEC = Codec.PASSTHROUGH.xmap(
+                dynamic -> CampusState.fromNbt((NbtCompound) dynamic.convert(NbtOps.INSTANCE).getValue(), null),
+                state -> new Dynamic<>(NbtOps.INSTANCE, state.writeNbt(new NbtCompound(), null))
+        );
+        private static final PersistentStateType<CampusState> TYPE =
+                new PersistentStateType<>("schal_space_program_schal_industries", CampusState::new, CODEC, DataFixTypes.LEVEL);
         private final Set<Long> generatedChunks = new HashSet<>();
 
         private static CampusState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
             CampusState state = new CampusState();
-            for (long value : nbt.getLongArray("generated_chunks")) {
+            for (long value : nbt.getLongArray("generated_chunks").orElse(new long[0])) {
                 state.generatedChunks.add(value);
             }
             return state;
@@ -330,7 +338,6 @@ public final class SchalIndustriesGenerator {
             if (generatedChunks.add(chunkKey)) markDirty();
         }
 
-        @Override
         public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
             long[] values = new long[generatedChunks.size()];
             int index = 0;
