@@ -91,7 +91,7 @@ public final class MoonChunkGenerator extends ChunkGenerator {
     @Override
     public void carve(ChunkRegion chunkRegion, long seed, NoiseConfig noiseConfig,
                       BiomeAccess biomeAccess, StructureAccessor structureAccessor,
-                      Chunk chunk, ) {
+                      Chunk chunk) {
         // This first pass intentionally generates craters only; no caves yet.
     }
 
