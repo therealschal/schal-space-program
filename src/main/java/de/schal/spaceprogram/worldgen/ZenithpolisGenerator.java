@@ -45,7 +45,7 @@ public final class ZenithpolisGenerator {
         // Never build an entire city chunk inside CHUNK_LOAD: that callback runs on
         // the server thread and can stall chunk delivery on mobile devices.
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.isClient()() || world != world.getServer().getOverworld()) return;
+            if (world.isClient() || world != world.getServer().getOverworld()) return;
 
             BlockPos spawn = world.getSpawnPoint().getPos();
             int centerX = spawn.getX() + CITY_CENTER_OFFSET;
