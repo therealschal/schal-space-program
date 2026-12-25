@@ -32,7 +32,7 @@ public final class SchalGameRules {
      */
     public static boolean areMusicAdsEnabled(World world) {
         return world instanceof ServerWorld serverWorld
-                ? serverWorld.getGameRules().get(SCHAL_MUSIC_ADS)
+                ? serverWorld.getGameRules().getValue(SCHAL_MUSIC_ADS)
                 : true;
     }
 }
