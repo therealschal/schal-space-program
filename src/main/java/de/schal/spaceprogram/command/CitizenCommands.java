@@ -45,13 +45,13 @@ public final class CitizenCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(literal("spp")
-                    .then(literal("space").requires(source -> source.hasPermission(2))
+                    .then(literal("space").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToSpace(context.getSource())))
-                    .then(literal("industries").requires(source -> source.hasPermission(2))
+                    .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToIndustries(context.getSource())))
-                    .then(literal("zenithpolis").requires(source -> source.hasPermission(2))
+                    .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToZenithpolis(context.getSource())))
-                    .then(literal("npc").requires(source -> source.hasPermission(2))
+                    .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                             .then(literal("create")
                                     .then(argument("name", StringArgumentType.string())
                                             .then(argument("profession", StringArgumentType.word())
@@ -80,7 +80,7 @@ public final class CitizenCommands {
             return 0;
         }
         var player = source.getPlayerOrThrow();
-        player.teleport(space, 110.5, 96.0, 0.5, java.util.Set.of(), player.getYaw(), player.getPitch());
+        player.teleport(space, 110.5, 96.0, 0.5, java.util.Set.of(), player.getYaw(), player.getPitch(), false);
         source.sendFeedback(() -> Text.literal("Willkommen in der Weltraumdimension. ASTRAL SPACE HUB befindet sich in deiner Nähe."), false);
         return 1;
     }
@@ -93,7 +93,7 @@ public final class CitizenCommands {
         int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX - 602, centerZ);
         var player = source.getPlayerOrThrow();
         player.teleport(overworld, centerX + 0.5, groundY + 2.0, centerZ - 90 + 0.5,
-                java.util.Set.of(), player.getYaw(), player.getPitch());
+                java.util.Set.of(), player.getYaw(), player.getPitch(), false);
         source.sendFeedback(() -> Text.literal(
                 "Schal Industries: Der Campus wird beim Laden der umliegenden Chunks abschnittsweise generiert."
         ), false);
