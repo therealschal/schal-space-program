@@ -5,6 +5,10 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
+import net.minecraft.nbt.NbtOps;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.Dynamic;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
@@ -27,25 +31,29 @@ public final class SchalOsAccountState extends PersistentState {
     private static final int ITERATIONS = 120_000;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private static final Type<SchalOsAccountState> TYPE =
-            new Type<>(SchalOsAccountState::new, SchalOsAccountState::fromNbt, DataFixTypes.LEVEL);
+    private static final Codec<SchalOsAccountState> CODEC = Codec.PASSTHROUGH.xmap(
+                dynamic -> SchalOsAccountState.fromNbt((NbtCompound) dynamic.convert(NbtOps.INSTANCE).getValue(), null),
+                state -> new Dynamic<>(NbtOps.INSTANCE, state.writeNbt(new NbtCompound(), null))
+        );
+        private static final PersistentStateType<SchalOsAccountState> TYPE =
+                new PersistentStateType<>("schal_space_program_schal_os_accounts", SchalOsAccountState::new, CODEC, DataFixTypes.LEVEL);
 
     private final Map<UUID, AccountRecord> accounts = new HashMap<>();
 
     public static SchalOsAccountState get(MinecraftServer server) {
-        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE, STATE_ID);
+        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE);
     }
 
     public static SchalOsAccountState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         SchalOsAccountState state = new SchalOsAccountState();
-        NbtCompound stored = nbt.getCompound("accounts");
+        NbtCompound stored = nbt.getCompound("accounts").orElseGet(NbtCompound::new);
         for (String key : stored.getKeys()) {
             try {
                 UUID playerId = UUID.fromString(key);
-                NbtCompound data = stored.getCompound(key);
-                String username = data.getString("username");
-                String salt = data.getString("salt");
-                String hash = data.getString("password_hash");
+                NbtCompound data = stored.getCompound(key).orElseGet(NbtCompound::new);
+                String username = data.getString("username").orElse("");
+                String salt = data.getString("salt").orElse("");
+                String hash = data.getString("password_hash").orElse("");
                 if (!username.isBlank() && !salt.isBlank() && !hash.isBlank()) {
                     state.accounts.put(playerId, new AccountRecord(username, salt, hash));
                 }
@@ -56,7 +64,6 @@ public final class SchalOsAccountState extends PersistentState {
         return state;
     }
 
-    @Override
     public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         NbtCompound stored = new NbtCompound();
         accounts.forEach((playerId, account) -> {
