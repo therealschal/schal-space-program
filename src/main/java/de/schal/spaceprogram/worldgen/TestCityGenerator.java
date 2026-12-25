@@ -38,9 +38,9 @@ public final class TestCityGenerator {
 
     public static void register() {
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.isClient() || world != world.getServer().getOverworld()) return;
+            if (world.isClient()() || world != world.getServer().getOverworld()) return;
 
-            BlockPos spawn = world.getSpawnPos();
+            BlockPos spawn = world.getSpawnPoint().getPos();
             int centerX = spawn.getX() + CITY_CENTER_OFFSET;
             int centerZ = spawn.getZ();
             int minX = chunk.getPos().getStartX();
@@ -77,8 +77,8 @@ public final class TestCityGenerator {
                     .getOrCreate(TestCityState.TYPE, STATE_ID);
             if (state.isGenerated(key)) return;
 
-            int centerX = world.getSpawnPos().getX() + CITY_CENTER_OFFSET;
-            int centerZ = world.getSpawnPos().getZ();
+            int centerX = world.getSpawnPoint().getPos().getX() + CITY_CENTER_OFFSET;
+            int centerZ = world.getSpawnPoint().getPos().getZ();
             int baseY = world.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
             int minX = next.getStartX();
             int minZ = next.getStartZ();
@@ -204,7 +204,7 @@ public final class TestCityGenerator {
 
     private static void place(ServerWorld world, BlockPos.Mutable pos,
                               int x, int y, int z, BlockState state) {
-        if (y >= world.getBottomY() && y < world.getTopY()) {
+        if (y >= world.getBottomY() && y < (world.getBottomY() + world.getHeight())) {
             pos.set(x, y, z);
             world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
