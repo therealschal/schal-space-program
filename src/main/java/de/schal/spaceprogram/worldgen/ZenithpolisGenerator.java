@@ -11,6 +11,7 @@ import net.minecraft.block.RailBlock;
 import net.minecraft.block.enums.RailShape;
 import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.vehicle.MinecartEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -306,7 +307,7 @@ public final class ZenithpolisGenerator {
                                                int maxX, int maxZ, int x, int z,
                                                int baseY, String name) {
         if (x < minX || x > maxX || z < minZ || z > maxZ) return;
-        VillagerEntity villager = EntityType.VILLAGER.create(world);
+        VillagerEntity villager = EntityType.VILLAGER.create(world, SpawnReason.CHUNK_GENERATION);
         if (villager == null) return;
         villager.refreshPositionAndAngles(x + 0.5D, baseY + 1.0D, z + 0.5D, 0.0F, 0.0F);
         villager.setCustomName(Text.literal(name));
@@ -316,7 +317,7 @@ public final class ZenithpolisGenerator {
 
     private static void spawnNpcShuttles(ServerWorld world, int centerX, int centerZ, int baseY) {
         for (int i = 0; i < 3; i++) {
-            PassengerShuttleEntity shuttle = ModEntities.PASSENGER_SHUTTLE.create(world);
+            PassengerShuttleEntity shuttle = ModEntities.PASSENGER_SHUTTLE.create(world, SpawnReason.CHUNK_GENERATION);
             if (shuttle == null) continue;
             double altitude = baseY + 72.0D + i * 12.0D;
             shuttle.refreshPositionAndAngles(centerX + 0.5D, altitude, centerZ + 0.5D,
@@ -333,7 +334,7 @@ public final class ZenithpolisGenerator {
             world.spawnEntity(shuttle);
         }
 
-        MinecartEntity tram = EntityType.MINECART.create(world);
+        MinecartEntity tram = EntityType.MINECART.create(world, SpawnReason.CHUNK_GENERATION);
         if (tram != null) {
             tram.refreshPositionAndAngles(centerX + 0.5D, baseY + 1.0D, centerZ + 0.5D,
                     90.0F, 0.0F);
