@@ -22,7 +22,7 @@ public final class CreditCommands {
                                     () -> Text.translatable("command.schal_space_program.balance", balance), false);
                             return balance;
                         })
-                        .then(literal("add").requires(source -> source.hasPermissionLevel(2))
+                        .then(literal("add").requires(source -> source.hasPermission(2))
                                 .then(argument("amount", IntegerArgumentType.integer(1, 1_000_000))
                                         .executes(context -> {
                                             ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
