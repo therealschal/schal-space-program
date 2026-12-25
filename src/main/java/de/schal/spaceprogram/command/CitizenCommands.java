@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.command.CommandManager;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
@@ -45,7 +46,7 @@ public final class CitizenCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(literal("spp")
-                    .then(literal("space").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("space").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                             .executes(context -> teleportToSpace(context.getSource())))
                     .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToIndustries(context.getSource())))
@@ -144,7 +145,7 @@ public final class CitizenCommands {
 
         // A vanilla villager gives the first citizen implementation a visible body
         // and normal Minecraft navigation without introducing expensive custom AI.
-        VillagerEntity villager = EntityType.VILLAGER.create(source.getWorld());
+        VillagerEntity villager = EntityType.VILLAGER.create(source.getWorld(), net.minecraft.entity.SpawnReason.COMMAND);
         if (villager == null) {
             source.sendError(Text.literal("Der Bewohner konnte nicht erstellt werden."));
             return 0;
