@@ -166,7 +166,7 @@ public final class PassengerShuttleEntity extends Entity {
     }
 
     public boolean requestRoute(ServerPlayerEntity player, String destination) {
-        if (this.getEntityWorld().isClient || this.getFlightPhase() != PHASE_LANDED
+        if (this.getEntityWorld().isClient() || this.getFlightPhase() != PHASE_LANDED
                 || player.hasVehicle() || this.squaredDistanceTo(player) > 64.0D
                 || (!"moon".equals(destination) && !"station".equals(destination))) {
             return false;
@@ -174,7 +174,7 @@ public final class PassengerShuttleEntity extends Entity {
         RegistryKey<World> target = "moon".equals(destination)
                 ? MOON_WORLD_KEY
                 : RegistryKey.of(RegistryKeys.WORLD, Identifier.of("schal_space_program", "space"));
-        if (this.getWorld().getRegistryKey().equals(target)) return false;
+        if (this.getEntityWorld().getRegistryKey().equals(target)) return false;
         // Validate the target before boarding so a missing dimension can never
         // leave the player attached to a shuttle that climbs forever.
         MinecraftServer server = ((ServerWorld) this.getEntityWorld()).getServer();
@@ -215,7 +215,7 @@ public final class PassengerShuttleEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (this.getWorld().isClient) {
+        if (this.getEntityWorld().isClient()) {
             return;
         }
 
@@ -307,7 +307,7 @@ public final class PassengerShuttleEntity extends Entity {
 
     private void travelToOtherWorld() {
         MinecraftServer server = this.getServer();
-        if (server == null || !(this.getWorld() instanceof ServerWorld source)) {
+        if (server == null || !(this.getEntityWorld() instanceof ServerWorld source)) {
             return;
         }
 
