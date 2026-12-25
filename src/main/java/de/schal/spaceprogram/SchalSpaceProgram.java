@@ -51,7 +51,7 @@ public final class SchalSpaceProgram implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(ShuttleRoutePayload.ID, (payload, context) ->
                 context.server().execute(() -> {
                     var player = context.player();
-                    var entity = player.getWorld().getEntityById(payload.entityId());
+                    var entity = player.getEntityWorld().getEntityById(payload.entityId());
                     if (entity instanceof PassengerShuttleEntity shuttle
                             && shuttle.requestRoute(player, payload.destination())) {
                         player.sendMessage(net.minecraft.text.Text.literal(
