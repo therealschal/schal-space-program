@@ -74,7 +74,7 @@ public final class MoonChunkGenerator extends ChunkGenerator {
 
                 for (int y = MIN_Y; y <= topY; y++) {
                     mutablePos.set(x, y, z);
-                    chunk.setBlockState(mutablePos, blockAt(y, surfaceY), false);
+                    chunk.setBlockState(mutablePos, blockAt(y, surfaceY), 0);
                 }
             }
         }
@@ -122,6 +122,11 @@ public final class MoonChunkGenerator extends ChunkGenerator {
     @Override
     public void appendDebugHudText(List<String> text, NoiseConfig noiseConfig, BlockPos pos) {
         text.add("SCHAL Moon: crater-only terrain");
+    }
+
+    @Override
+    public void populateEntities(ChunkRegion region) {
+        // Lunar terrain intentionally spawns no entities.
     }
 
     @Override
