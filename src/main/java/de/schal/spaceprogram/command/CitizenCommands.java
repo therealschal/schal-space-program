@@ -48,7 +48,7 @@ public final class CitizenCommands {
             dispatcher.register(literal("spp")
                     .then(literal("space").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                             .executes(context -> teleportToSpace(context.getSource())))
-                    .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("industries").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                             .executes(context -> teleportToIndustries(context.getSource())))
                     .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToZenithpolis(context.getSource())))
@@ -109,7 +109,7 @@ public final class CitizenCommands {
         int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
         var player = source.getPlayerOrThrow();
         player.teleport(overworld, centerX + 0.5D, groundY + 2.0D, centerZ + 0.5D,
-                java.util.Set.of(), player.getYaw(), player.getPitch());
+                java.util.Set.of(), player.getYaw(), player.getPitch(), false);
         source.sendFeedback(() -> Text.literal(
                 "Willkommen in Zenithpolis. Die Stadt wird abschnittsweise generiert; NPC-Bewohner und Luftverkehr starten im Zentrum."
         ), false);
