@@ -15,7 +15,7 @@ public final class JobTerminalScreenHandler extends ScreenHandler {
 
     @Override
     public boolean onButtonClick(PlayerEntity player, int id) {
-        if (player.getWorld().isClient || !(player instanceof ServerPlayerEntity serverPlayer)) return false;
+        if (player.getEntityWorld().isClient() || !(player instanceof ServerPlayerEntity serverPlayer)) return false;
         PlayerDataState data = PlayerDataState.get(serverPlayer);
         switch (id) {
             case 0 -> {
