@@ -50,7 +50,7 @@ public final class CitizenCommands {
                             .executes(context -> teleportToSpace(context.getSource())))
                     .then(literal("industries").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                             .executes(context -> teleportToIndustries(context.getSource())))
-                    .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
+                    .then(literal("zenithpolis").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                             .executes(context -> teleportToZenithpolis(context.getSource())))
                     .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                             .then(literal("create")
