@@ -49,8 +49,8 @@ public final class CitizenCommands {
                             .executes(context -> teleportToSpace(context.getSource())))
                     .then(literal("industries").requires(source -> source.hasPermissionLevel(2))
                             .executes(context -> teleportToIndustries(context.getSource())))
-                    .then(literal("testcity").requires(source -> source.hasPermissionLevel(2))
-                            .executes(context -> teleportToTestCity(context.getSource())))
+                    .then(literal("zenithpolis").requires(source -> source.hasPermissionLevel(2))
+                            .executes(context -> teleportToZenithpolis(context.getSource())))
                     .then(literal("npc").requires(source -> source.hasPermissionLevel(2))
                             .then(literal("create")
                                     .then(argument("name", StringArgumentType.string())
@@ -100,17 +100,17 @@ public final class CitizenCommands {
         return 1;
     }
 
-    private static int teleportToTestCity(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+    private static int teleportToZenithpolis(ServerCommandSource source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerWorld overworld = source.getServer().getOverworld();
         BlockPos spawn = overworld.getSpawnPos();
-        int centerX = spawn.getX() + 160;
+        int centerX = spawn.getX() + 350;
         int centerZ = spawn.getZ();
         int groundY = overworld.getTopY(Heightmap.Type.WORLD_SURFACE, centerX, centerZ);
         var player = source.getPlayerOrThrow();
         player.teleport(overworld, centerX + 0.5D, groundY + 2.0D, centerZ + 0.5D,
                 java.util.Set.of(), player.getYaw(), player.getPitch());
         source.sendFeedback(() -> Text.literal(
-                "Willkommen in der Teststadt. Die kleine Stadt wird abschnittsweise generiert."
+                "Willkommen in Zenithpolis. Die Stadt wird abschnittsweise generiert; NPC-Bewohner und Luftverkehr starten im Zentrum."
         ), false);
         return 1;
     }
