@@ -2,6 +2,7 @@ package de.schal.spaceprogram.entity;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
@@ -200,6 +201,11 @@ public final class PassengerShuttleEntity extends Entity {
     @Override
     public Vec3d getPassengerRidingPos(Entity passenger) {
         return new Vec3d(this.getX(), this.getY() + 0.72D, this.getZ());
+    }
+
+    @Override
+    public boolean damage(ServerWorld world, DamageSource source, float amount) {
+        return false;
     }
 
     @Override
