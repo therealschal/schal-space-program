@@ -45,9 +45,9 @@ public final class ZenithpolisGenerator {
         // Never build an entire city chunk inside CHUNK_LOAD: that callback runs on
         // the server thread and can stall chunk delivery on mobile devices.
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.isClient() || world != world.getServer().getOverworld()) return;
+            if (world.isClient()() || world != world.getServer().getOverworld()) return;
 
-            BlockPos spawn = world.getSpawnPos();
+            BlockPos spawn = world.getSpawnPoint().getPos();
             int centerX = spawn.getX() + CITY_CENTER_OFFSET;
             int centerZ = spawn.getZ();
             int minX = chunk.getPos().getStartX();
@@ -89,8 +89,8 @@ public final class ZenithpolisGenerator {
                     .getOrCreate(ZenithpolisState.TYPE, STATE_ID);
             if (state.isGenerated(key)) return;
 
-            int centerX = world.getSpawnPos().getX() + CITY_CENTER_OFFSET;
-            int centerZ = world.getSpawnPos().getZ();
+            int centerX = world.getSpawnPoint().getPos().getX() + CITY_CENTER_OFFSET;
+            int centerZ = world.getSpawnPoint().getPos().getZ();
             int minX = next.getStartX();
             int minZ = next.getStartZ();
             int maxX = minX + 15;
@@ -347,7 +347,7 @@ public final class ZenithpolisGenerator {
 
     private static void place(ServerWorld world, BlockPos.Mutable pos,
                               int x, int y, int z, BlockState state) {
-        if (y >= world.getBottomY() && y < world.getTopY()) {
+        if (y >= world.getBottomY() && y < (world.getBottomY() + world.getHeight())) {
             pos.set(x, y, z);
             world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
