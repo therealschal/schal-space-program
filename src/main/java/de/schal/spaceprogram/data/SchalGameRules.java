@@ -1,9 +1,10 @@
 package de.schal.spaceprogram.data;
 
-import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
-import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
-import net.minecraft.world.GameRules;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
+import net.minecraft.world.rule.GameRule;
 
 /**
  * Gamerules used by SchalOS services.
@@ -22,17 +23,16 @@ public final class SchalGameRules {
      * When enabled, the free tier of Schal Music may show in-game advertisements.
      * Premium remains ad-free regardless of this setting.
      */
-    public static final GameRules.Key<GameRules.BooleanRule> SCHAL_MUSIC_ADS =
-            GameRuleRegistry.register(
-                    "schalMusicAds",
-                    GameRules.Category.MISC,
-                    GameRuleFactory.createBooleanRule(true)
-            );
+    public static final GameRule<Boolean> SCHAL_MUSIC_ADS =
+            GameRuleBuilder.forBoolean(true)
+                    .buildAndRegister(Identifier.of("schal_space_program", "schal_music_ads"));
 
     /**
      * Returns whether Schal Music is allowed to display advertisements in this world.
      */
     public static boolean areMusicAdsEnabled(World world) {
-        return world.getGameRules().getBoolean(SCHAL_MUSIC_ADS);
+        return world instanceof ServerWorld serverWorld
+                ? serverWorld.getGameRules().get(SCHAL_MUSIC_ADS)
+                : true;
     }
 }
